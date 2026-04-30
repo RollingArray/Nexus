@@ -1,19 +1,34 @@
-"""
-Handles JSON metadata read/write
-"""
-
 import json
 import os
 
 
 def load_json(path):
+    """
+    Safely loads JSON.
+    Returns empty list if file is missing, empty, or corrupted.
+    """
     if not os.path.exists(path):
         return []
-    with open(path, "r") as f:
-        return json.load(f)
+
+    try:
+        with open(path, "r") as f:
+            content = f.read().strip()
+
+            if not content:
+                return []
+
+            return json.loads(content)
+
+    except json.JSONDecodeError:
+        print(f"[WARNING] Corrupted JSON at {path}, resetting.")
+        return []
 
 
 def save_json(path, data):
+    """
+    Saves JSON data safely
+    """
     os.makedirs(os.path.dirname(path), exist_ok=True)
+
     with open(path, "w") as f:
         json.dump(data, f, indent=4)

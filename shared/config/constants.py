@@ -6,7 +6,7 @@ REQUIRED_COLUMNS = [
     "Technical Field Name",
     "Business Friendly Term Name",
     "Definition",
-    "Label"
+    "Tag"
 ]
 
 DATASET_METADATA_PATH = "storage/metadata/datasets.json"
