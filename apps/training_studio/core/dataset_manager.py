@@ -36,10 +36,17 @@ def generate_versioned_filename(dataset_name: str) -> str:
 
     return f"{clean_name}__v{timestamp}.xlsx"
 
-def register_dataset(file, df):
+def register_dataset(file, df, dataset_type):
+    """
+    Registers dataset with explicit type (Tech / Non-Tech)
+    """
+
     metadata = load_json(DATASET_METADATA_PATH)
 
-    dataset_name = file.name.replace(".xlsx", "")
+    # -----------------------------
+    # Controlled dataset naming
+    # -----------------------------
+    dataset_name = dataset_type  # 👈 NO file name dependency
 
     filename = generate_versioned_filename(dataset_name)
     path = os.path.join(DATASET_STORAGE_PATH, filename)
@@ -47,11 +54,19 @@ def register_dataset(file, df):
     os.makedirs(DATASET_STORAGE_PATH, exist_ok=True)
     df.to_excel(path, index=False)
 
+    # Version (clean display)
+    version = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    display_name = f"{dataset_name} (v{version})"
+
     record = {
-        "name": dataset_name,
+        "name": dataset_name,            # logical name
+        "type": "tech" if dataset_type == "Tech Data" else "nontech",
         "file_name": filename,
         "file_path": path,
         "rows": len(df),
+        "version": version,
+        "display_name": display_name,
         "created_at": datetime.now().isoformat(),
         "status": "active"
     }

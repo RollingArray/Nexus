@@ -64,6 +64,12 @@ def render_dataset_screen():
     with col1:
         st.subheader("Upload Dataset")
 
+        # NEW: dataset type selection
+        dataset_type = st.radio(
+            "Select Dataset Type",
+            options=["Tech Data", "No Tech Data"]
+        )
+
         file = st.file_uploader("Upload Excel", type=["xlsx"])
 
         if file:
@@ -79,8 +85,14 @@ def render_dataset_screen():
             st.dataframe(df.head(), use_container_width=True)
 
             if st.button("Save Dataset"):
-                record = register_dataset(file, df)
-                st.success(f"Saved {record['name']}")
+
+                record = register_dataset(
+                    file=file,
+                    df=df,
+                    dataset_type=dataset_type   # 👈 NEW
+                )
+
+                st.success(f"Saved {record['display_name']}")
                 st.rerun()
 
     # ========================================================
@@ -133,7 +145,7 @@ def render_dataset_screen():
 
             cols = st.columns([3, 2, 3, 2])
 
-            cols[0].write(row["name"])
+            cols[0].write(row.get("display_name", row["name"]))
             cols[1].write(row["rows"])
             cols[2].write(row["created_at"])
 
