@@ -52,7 +52,8 @@ def register_dataset(file, df):
         "file_name": filename,
         "file_path": path,
         "rows": len(df),
-        "created_at": datetime.now().isoformat()
+        "created_at": datetime.now().isoformat(),
+        "status": "active"
     }
 
     metadata.append(record)
