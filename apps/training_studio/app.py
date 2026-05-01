@@ -1,27 +1,61 @@
-"""
-Training Studio Entry Point
-"""
-
+# ============================================================
+# STEP 1: BOOTSTRAP ROOT (MINIMAL)
+# ============================================================
 import sys
 import os
 
-# --------------------------------------------------
-# BOOTSTRAP: Make project root visible to Python
-# --------------------------------------------------
-ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)   # insert at 0 = higher priority
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, "../../"))
 
-# --------------------------------------------------
-# NOW safe to import shared modules
-# --------------------------------------------------
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+# ============================================================
+# STEP 2: USE SHARED PATH SETUP (OPTIONAL BUT CLEAN)
+# ============================================================
 from shared.config.path_setup import setup_project_path
 setup_project_path()
 
+# ============================================================
+# NORMAL IMPORTS
+# ============================================================
 import streamlit as st
+
 from apps.training_studio.ui.dataset_screen import render_dataset_screen
+from apps.training_studio.ui.training_screen import render_training_screen
 
 
+# ============================================================
+# PAGE CONFIG
+# ============================================================
 st.set_page_config(page_title="Training Studio", layout="wide")
 
-render_dataset_screen()
+
+# ============================================================
+# NAVIGATION
+# ============================================================
+def render_navigation():
+    st.sidebar.title("🧠 Training Studio")
+
+    return st.sidebar.radio(
+        "Navigate",
+        ["Dataset Studio", "Training Engine"]
+    )
+
+
+# ============================================================
+# MAIN
+# ============================================================
+def main():
+
+    page = render_navigation()
+
+    if page == "Dataset Studio":
+        render_dataset_screen()
+
+    elif page == "Training Engine":
+        render_training_screen()
+
+
+if __name__ == "__main__":
+    main()

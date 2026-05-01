@@ -2,75 +2,166 @@
 Training Engine
 
 Handles:
-- Data loading
+--------
+- Data preparation
 - Model training
-- Metric calculation
+- Metric computation
+- Model persistence
+
+Design:
+-------
+- Accepts pre-combined dataset (Tech + Non-Tech)
+- Uses 'Tag' as label column
+- Algorithm-agnostic (extensible)
 """
 
-import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, precision_score, recall_score, confusion_matrix
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+from datetime import datetime
+import os
+import joblib
 
+from shared.config.constants import MODEL_STORAGE_PATH
+from apps.training_studio.models.lr_tfidf import train_lr_tfidf, fit_and_evaluate
+import json
+from sklearn.preprocessing import LabelEncoder
+from shared.config.storage import load_json, save_json
+from shared.config.constants import MODEL_STORAGE_PATH, MODEL_REGISTRY_PATH, TEXT_COLUMNS, TARGET_COLUMN, TEXT_FIELD_NAME
 
-def train_model(dataset_path, algorithm, threshold):
+def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=None):
 
-    df = pd.read_excel(dataset_path)
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import LabelEncoder
 
-    # -----------------------------
-    # Build text
-    # -----------------------------
-    df["text"] = (
-        df["Technical Field Name"].astype(str) + " " +
-        df["Business Friendly Term Name"].astype(str) + " " +
-        df["Definition"].astype(str)
+    params = params or {}
+
+    # ================= TEXT =================
+    df[TEXT_FIELD_NAME] = (
+        df[TEXT_COLUMNS]
+        .fillna("")
+        .astype(str)
+        .agg(" ".join, axis=1)
     )
 
-    X = df["text"]
-    y = df["Tech Data Indicator (GT)"]
+    X = df[TEXT_FIELD_NAME]
+    y = df[TARGET_COLUMN]
 
-    # -----------------------------
-    # Vectorization
-    # -----------------------------
-    vectorizer = TfidfVectorizer(max_features=5000)
-    X_vec = vectorizer.fit_transform(X)
-
-    # -----------------------------
-    # Split
-    # -----------------------------
+    # ================= SPLIT (FIRST!) =================
     X_train, X_test, y_train, y_test = train_test_split(
-        X_vec, y, test_size=0.2, random_state=42
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
     )
 
-    # -----------------------------
-    # Model (only LR for now)
-    # -----------------------------
-    model = LogisticRegression()
-    model.fit(X_train, y_train)
+    # ================= MODEL ROUTING =================
+    if algorithm == "Logistic Regression":
 
-    # -----------------------------
-    # Predict
-    # -----------------------------
-    preds = model.predict(X_test)
+        model, vectorizer, X_train_vec, X_test_vec = train_lr_tfidf(
+            X_train,
+            X_test,
+            y_train,
+            params
+        )
 
-    accuracy = accuracy_score(y_test, preds)
-    precision = precision_score(y_test, preds, pos_label="No Tech Data", zero_division=0)
-    recall = recall_score(y_test, preds, pos_label="No Tech Data", zero_division=0)
+    else:
+        raise NotImplementedError(f"{algorithm} not implemented")
 
-    cm = confusion_matrix(y_test, preds)
+    # ================= EVALUATION =================
+    results = fit_and_evaluate(
+        model,
+        vectorizer,
+        X_train_vec,
+        X_test_vec,
+        y_train,
+        y_test,
+        params
+    )
 
-    # -----------------------------
-    # Save function
-    # -----------------------------
+    # ================= SAVE =================
     def save_model():
-        import joblib
-        joblib.dump(model, "storage/models/model_latest.pkl")
+
+        os.makedirs(MODEL_STORAGE_PATH, exist_ok=True)
+
+        timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+        algo_map = {
+            "Logistic Regression": "lr"
+        }
+
+        algo_short = algo_map.get(algorithm, "model")
+
+        model_id = f"model_{algo_short}_{timestamp}"
+        model_dir = os.path.join(MODEL_STORAGE_PATH, model_id)
+
+        os.makedirs(model_dir, exist_ok=True)
+
+        # -------- FILE PATHS --------
+        model_path = os.path.join(model_dir, "model.pkl")
+        vectorizer_path = os.path.join(model_dir, "vectorizer.pkl")
+        encoder_path = os.path.join(model_dir, "label_encoder.pkl")
+        metadata_path = os.path.join(model_dir, "metadata.json")
+
+        # -------- SAVE ARTIFACTS --------
+        joblib.dump(model, model_path)
+        joblib.dump(vectorizer, vectorizer_path)
+
+        # Label encoder (consistent)
+        le = LabelEncoder()
+        le.fit(["Tech Data", "No Tech Data"])
+        joblib.dump(le, encoder_path)
+
+        # -------- METADATA --------
+        metadata = {
+            "model_id": model_id,
+            "algorithm": algorithm,
+            "created_at": timestamp,
+
+            "metrics": {
+                "accuracy": float(results["accuracy"]),
+                "precision": float(results["precision"]),
+                "recall": float(results["recall"])
+            },
+
+            "params": params,
+
+            "training_data": dataset_info if dataset_info else {},
+
+            "evaluation_info": {
+                "test_size": 0.2,
+                "random_state": 42,
+                "stratified": True
+            },
+
+            "artifacts": {
+                "model": "model.pkl",
+                "vectorizer": "vectorizer.pkl",
+                "label_encoder": "label_encoder.pkl"
+            }
+        }
+
+        with open(metadata_path, "w") as f:
+            json.dump(metadata, f, indent=4)
+
+        # -------- UPDATE REGISTRY --------
+        registry = load_json(MODEL_REGISTRY_PATH)
+
+        registry.append({
+            "model_id": model_id,
+            "algorithm": algorithm,
+            "accuracy": metadata["metrics"]["accuracy"],
+            "created_at": timestamp,
+            "path": model_dir
+        })
+
+        save_json(MODEL_REGISTRY_PATH, registry)
+
+        return {
+            "model_dir": model_dir,
+            "metadata": metadata
+        }
 
     return {
-        "accuracy": accuracy,
-        "precision": precision,
-        "recall": recall,
-        "confusion_matrix": cm,
+        **results,
         "save_model": save_model
     }

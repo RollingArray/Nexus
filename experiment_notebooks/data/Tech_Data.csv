@@ -1,0 +1,444 @@
+﻿Technical Field Name,Business Friendly Term Name,Definition,Tag
+stktx,Alternative BOM Text,Alternative BOM Text,Tech Data
+potx1,BOM Item Text (Line 1),BOM Item Text (Line 1),Tech Data
+potx2,BOM item text (line 2),BOM item text (line 2),Tech Data
+ztext,ZTEXT,ZTEXT,Tech Data
+txz01,Short Text,Short Text,Tech Data
+ktextlos,Short Text,Short Text,Tech Data
+ls_route,Route,Route,Tech Data
+gesstichpr,Target Value for a Quantitative Characteristic,Target Value for a Quantitative Characteristic,Tech Data
+maktx,Material Description,Material Description,Tech Data
+arktx,Short text for sales order item,Short text for sales order item,Tech Data
+ktext,General Name,General Name,Tech Data
+legal_contract,Updated information in related user data field,Updated information in related user data field,Tech Data
+zzcid_cots,CID / COTS,CID / COTS,Tech Data
+zznaics,NAICS Code,NAICS Code,Tech Data
+ltxa1,Operation Short Text,Operation Short Text,Tech Data
+qmtxt,Short Text,Short Text,Tech Data
+vtext,Description,Description,Tech Data
+zzxclassid,XClass Identifier,XClass Identifier,Tech Data
+parnr,Number of contact person,Number of contact person,Tech Data
+fetxt,Notification Item Short Text,Notification Item Short Text,Tech Data
+text1,Text,Text,Tech Data
+text2,Text,Text,Tech Data
+text4,"Text field, length 4","Text field, length 4",Tech Data
+dktxt,Document description,Document description,Tech Data
+tdobject,Texts: application object,Texts: application object,Tech Data
+clustd,Application Log: INDX tables data cluster,Application Log: INDX tables data cluster,Tech Data
+kurztext,Short text/description of the object,Short text/description of the object,Tech Data
+ktextmat,Short Text for Inspection object,Short Text for Inspection object,Tech Data
+potx2_rc29p,"Text, 40 Characters Long","Text, 40 Characters Long",Tech Data
+potx1_rc29p,"Text, 40 Characters Long","Text, 40 Characters Long",Tech Data
+kzltx,Indicator: More long text exists,Indicator: More long text exists,Tech Data
+ltextkz,X and Blank,X and Blank,Tech Data
+ltextekz,X and Blank,X and Blank,Tech Data
+smtxt,Short Field Label,Short Field Label,Tech Data
+stlbez,Material Number,Material Number,Tech Data
+konnr,Number of principal purchase agreement,Number of principal purchase agreement,Tech Data
+matxt,Short Text for Task,Short Text for Task,Tech Data
+vagrp,Responsible planner group/department,Responsible planner group/department,Tech Data
+zmmwichglog_desc,Indicator: Long Text Exists,Indicator: Long Text Exists,Tech Data
+zznsn,National Stock Number,National Stock Number,Tech Data
+ekgrp,Purchasing Group,Purchasing Group,Tech Data
+fevor,Production Supervisor,Production Supervisor,Tech Data
+prctr,Profit Center,Profit Center,Tech Data
+prctl,Profit Center,Profit Center,Tech Data
+mvgr4,Airline or FMS Code,Airline or FMS Code,Tech Data
+mvgr5,Material Category,Material Category,Tech Data
+usnam,User Name,User Name,Tech Data
+usnam_mkpf,User Name in User Master Record,User Name in User Master Record,Tech Data
+/bev2/ed_user,User Name in User Master Record,User Name in User Master Record,Tech Data
+disub_owner,Account Number of Vendor or Creditor,Account Number of Vendor or Creditor,Tech Data
+iupoz,Subitem Number,Subitem Number,Tech Data
+vertn,"Distr.cap.reqmts (plant maint.,process order, network)","Distr.cap.reqmts (plant maint.,process order, network)",Tech Data
+busab,Accounting Clerk Abbreviation,Accounting Clerk Abbreviation,Tech Data
+pernr,Personnel Assignment,Personnel Assignment,Tech Data
+zsabe,Clerk at vendor,Clerk at vendor,Tech Data
+ernam,Name of Person Responsible for Creating the Object,Name of Person Responsible for Creating the Object,Tech Data
+ekgrp_allow,Updated information in related user data field,Updated information in related user data field,Tech Data
+ihrez,Your Reference,Your Reference,Tech Data
+lblif,Field not used,Field not used,Tech Data
+adrnr,Address,Address,Tech Data
+telf1,First telephone number,First telephone number,Tech Data
+adrn2,Number of delivery address,Number of delivery address,Tech Data
+afnam,Name of requisitioner/requester,Name of requisitioner/requester,Tech Data
+regio,"Region (State, Province, County)","Region (State, Province, County)",Tech Data
+zzmtlnote1,Material Requirement Note 1,Material Requirement Note 1,Tech Data
+zzmtlnote2,Material Requirement Note 2,Material Requirement Note 2,Tech Data
+zzmtlnote3,Material Requirement Note 3,Material Requirement Note 3,Tech Data
+zzmtlnote4,Material Requirement Note 4,Material Requirement Note 4,Tech Data
+zzmtlnote5,Material Requirement Note 5,Material Requirement Note 5,Tech Data
+zzmtlnote6,Material Requirement Note 6,Material Requirement Note 6,Tech Data
+zzmtlnote7,Material Requirement Note 7,Material Requirement Note 7,Tech Data
+zzmtlnote8,Material Requirement Note 8,Material Requirement Note 8,Tech Data
+zzmtlnote9,Material Requirement Note 9,Material Requirement Note 9,Tech Data
+zzmtlnote10,Material Requirement Note 10,Material Requirement Note 10,Tech Data
+zzmtlnote11,Material Requirement Note 11,Material Requirement Note 11,Tech Data
+zzmtlnote12,Material Requirement Note 12,Material Requirement Note 12,Tech Data
+zzmtlnote13,Material Requirement Note 13,Material Requirement Note 13,Tech Data
+zzmtlnote14,Material Requirement Note 14,Material Requirement Note 14,Tech Data
+zzmtlnote15,Material Requirement Note 15,Material Requirement Note 15,Tech Data
+zzmtlnote16,Material Requirement Note 16,Material Requirement Note 16,Tech Data
+zzmtlnote17,Material Requirement Note 17,Material Requirement Note 17,Tech Data
+zzmtlnote18,Material Requirement Note 18,Material Requirement Note 18,Tech Data
+zzmtlnote19,Material Requirement Note 19,Material Requirement Note 19,Tech Data
+zzmtlnote20,Material Requirement Note 20,Material Requirement Note 20,Tech Data
+pstyv,Sales Document Item Category,Sales Document Item Category,Tech Data
+btext,"Text, 76 characters","Text, 76 characters",Tech Data
+exidv,External Handling Unit Identification,External Handling Unit Identification,Tech Data
+tel_number,First Telephone No.: Dialing Code + Number,First Telephone No.: Dialing Code + Number,Tech Data
+field_contents,Field contents (new)/(old),Field contents (new)/(old),Tech Data
+uii,Unique Item Identifier,Unique Item Identifier,Tech Data
+bautx,Description of PM Assembly,Description of PM Assembly,Tech Data
+eqktx,Description of Technical Object,Description of Technical Object,Tech Data
+f_old,Old contents of changed field,Old contents of changed field,Tech Data
+f_new,New contents of changed field,New contents of changed field,Tech Data
+txt_tplnr,Description of functional location,Description of functional location,Tech Data
+object_text,Description of all objects in Product Structure Browser,Description of all objects in Product Structure Browser,Tech Data
+txmat,Material Description,Material Description,Tech Data
+obktx,Object Description,Object Description,Tech Data
+stxldummy2,SAPscript: LONG RAW field for table STXL,SAPscript: LONG RAW field for table STXL,Tech Data
+ch_proc,Process that has lead to the change of an object,Process that has lead to the change of an object,Tech Data
+dispo,MRP controller for the order,MRP controller for the order,Tech Data
+kschl,Print Preview,Message type,Tech Data
+externalreferenceid,Ext Refernece ID,External Reference ID,Tech Data
+aufpl,Routing number of operations in the order,Routing number of operations in the order,Tech Data
+profid,Order information sytem: overall profile,Order information sytem: overall profile,Tech Data
+textline1,Confirmation Prompt,Confirmation Prompt,Tech Data
+kunnr,Ship-To Party,Ship-To Party,Tech Data
+vstat,Processing status of message,Processing status of message,Tech Data
+nacha,Message transmission medium,Message transmission medium,Tech Data
+bstnk,Customer purchase order number,Customer purchase order number,Tech Data
+parvw,Partner function (for example SH for ship-to party),Partner function (for example SH for ship-to party),Tech Data
+partner,Partner: export (ship-to party) / import (vendor),Partner: export (ship-to party) / import (vendor),Tech Data
+zzaestyp,AES License Type,AES License Type,Tech Data
+zzcust_ddate,Customer on Doc Date,Customer on Doc Date,Tech Data
+statusicon,Processing status of output as traffic light,Processing status of output as traffic light,Tech Data
+street,Street,Street,Tech Data
+city1,City,City,Tech Data
+ktsch,Standard text key,Standard text key,Tech Data
+name1,Text (15 characters),Text (15 characters),Tech Data
+sort1,Text (15 characters),Text (15 characters),Tech Data
+field_changed,Changed Field,Changed Field,Tech Data
+prgrp,Name of the product group,Name of the product group,Tech Data
+venum,Internal Handling Unit Number,Internal Handling Unit Number,Tech Data
+edort01,Destination,Destination,Tech Data
+shtyp,Shipment type,Shipment type,Tech Data
+add03,Suppl. 3,Suppl. 3,Tech Data
+add04,Suppl. 4,Suppl. 4,Tech Data
+msgna,Output description,Output description,Tech Data
+datvr,Processing date,Processing date,Tech Data
+uhrvr,Processing time,Processing time,Tech Data
+vsztp,Dispatch time,Dispatch time,Tech Data
+tdobname,Name,Name,Tech Data
+tdid,Text ID,Text ID,Tech Data
+tdname,Name,Name,Tech Data
+zcomments,Comments,Comments,Tech Data
+zrevprev,Rev letter previously installed,Rev letter previously installed,Tech Data
+zreworkprev,Rework revs previously installed,Rework revs previously installed,Tech Data
+rmel,,,Tech Data
+ezu,,,Tech Data
+aenr,,,Tech Data
+at,,,Tech Data
+intv,,,Tech Data
+ltxt,Long Text,Long Text,Tech Data
+z305,,,Tech Data
+best,,,Tech Data
+zh01,,,Tech Data
+ztxt,Custom Text,Custom Text,Tech Data
+st,,,Tech Data
+z200,,,Tech Data
+z215,,,Tech Data
+z315,,,Tech Data
+z610,,,Tech Data
+ztec,,,Tech Data
+kopf,,,Tech Data
+atbez,Characteristic Description,Text/description of the characteristic,Tech Data
+atflv,Characteristic Value(Numeric),Numeric value of the characteristic,Tech Data
+atnam,Characteristic Name,"Serves as the unique name for a 
+ Characteristic",Tech Data
+atwrt,Characteristic Value (Character),Value assigned to the characteristic (text format),Tech Data
+bautl,Assembly,Component/assembly material used in equipment or BOM,Tech Data
+class,Class,Class to which an object (material/equipment) is assigned,Tech Data
+dstxt,Description Text,Short description of an object (general text field),Tech Data
+indtx,Text Indicator,Flag indicating whether text/description is maintained,Tech Data
+klart,Class Type,Defines type of classification,Tech Data
+ltext,Long text,long text,Tech Data
+ltxa2,Short Text,Short Text,Tech Data
+ltxin,Long Text Indicator,Flag indicator for long text,Tech Data
+mdtxt,Measurement document text,Measurement document text,Tech Data
+objek,Object Key,key linking object to classification,Tech Data
+prltextkz,Inspection Characteristic Long Text Exists,flag indicator for long text inspection results,Tech Data
+pruefbemkt,Short Text,Short Text,Tech Data
+pttxt,Description of a Measuring Point,Description of a Measuring Point,Tech Data
+readg,Reading Indicator,Indicates how a reading is taken,Tech Data
+txtbz,Long text,Long text,Tech Data
+txtz1,Short text of Purchasing documents,Short text of Purchasing documents,Tech Data
+urtxt,Cause Text,Cause Text,Tech Data
+vcode,Usage Decision Code¬†,Used to define whether an inspection lot is accepted or rejected.,Tech Data
+EQUNR,Equipment Number,Equipment Number,Tech Data
+ZSERNR_IN,Serial Number,Serial Number,Tech Data
+ZSERGE_IN,Manufacturer serial number,Manufacturer serial number,Tech Data
+ZETMIL_IN,Equipment Type,Equipment Type,Tech Data
+ZSERNR_OUT,Serial Number,Serial Number,Tech Data
+ZSERGE_OUT,Manufacturer serial number,Manufacturer serial number,Tech Data
+ZETMIL_OUT,Equipment Type,Equipment Type,Tech Data
+ZMODSPREV1,Mod Statuses/Service Bulletins previously installed,Mod Statuses/Service Bulletins previously installed,Tech Data
+ZMODSPREV2,Mod Statuses/Service Bulletins previously installed,Mod Statuses/Service Bulletins previously installed,Tech Data
+ZMODSPREV3,Mod Statuses/Service Bulletins previously installed,Mod Statuses/Service Bulletins previously installed,Tech Data
+ZMODSPREV4,Mod Statuses/Service Bulletins previously installed,Mod Statuses/Service Bulletins previously installed,Tech Data
+ZMODSPREV5,Mod Statuses/Service Bulletins previously installed,Mod Statuses/Service Bulletins previously installed,Tech Data
+ZREVPREV,Rev letter previously installed,Rev letter previously installed,Tech Data
+ZREWORKPREV,Rework revs previously installed,Rework revs previously installed,Tech Data
+ERNAM,Name of Person Responsible for Creating the Object,Name of Person Responsible for Creating the Object,Tech Data
+AENAM,Name of Person Who Changed Object,Name of Person Who Changed Object,Tech Data
+ZCOMMENTS,Comments,Comments,Tech Data
+ZZMTLNOTE21,Material Requirement Note 21,Material Requirement Note 21,Tech Data
+ZZMTLNOTE22,Material Requirement Note 22,Material Requirement Note 22,Tech Data
+ZZMTLNOTE23,Material Requirement Note 23,Material Requirement Note 33,Tech Data
+ZZMTLNOTE24,Material Requirement Note 24,Material Requirement Note 24,Tech Data
+ZZMTLNOTE25,Material Requirement Note 25,Material Requirement Note 25,Tech Data
+ZZMTLNOTE21,Material Requirement Note 21,Material Requirement Note 21,Tech Data
+ZZMTLNOTE22,Material Requirement Note 22,Material Requirement Note 22,Tech Data
+MAKTX,Material Description,Material Description,Tech Data
+ZZMTLNOTE23,Material Requirement Note 23,Material Requirement Note 33,Tech Data
+ZZMTLNOTE24,Material Requirement Note 24,Material Requirement Note 24,Tech Data
+MAKTG,Material Description for Matchcodes,Material Description in Uppercase for Matchcodes,Tech Data
+ZZMTLNOTE25,Material Requirement Note 25,Material Requirement Note 25,Tech Data
+kunr,Account number of customer,"Uniquely identifies a customer. 
+ USE: You use this for the number of a customer, for whom customer special stock is managed.",Tech Data
+vbeln,Sales Document,"The number that uniquely identifies the sales document. 
+ USE: If, for example, you want to display or change a sales document and you have only the purchase order number from the customer, you can use a matchcode to find the document. 
+ EXAMPLE: You created a sales order which refers to customer purchase order number 12544-D. To locate the sales order, you can enter =a.12544-D in the sales document field. NOTES The document number can be proposed from a user parameter. The following parameters are available for the individual document types: AFN - Inquiry number AGN - Quotation number AUN - Order number LPN - Scheduling agreement number KTN - Contract number AMN - Assortment number",Tech Data
+posnr,Sales Document Item,The number that uniquely identifies the item in the sales document.,Tech Data
+/SAPMP/AHO,No. Vertical Layers,Maximum Number of Vertical Layers,Tech Data
+AENAM,Changed by,Name of person who changed object,Tech Data
+BLANZ,Number of sheets,Number of sheets (without Document Management system),Tech Data
+BLATT,Page number,Page number of document (without Document Management system),Tech Data
+BMATN,Int. material number,Number of firm's own (internal) inventory-managed material,Tech Data
+ETIAR,Label type,Label type,Tech Data
+HUTYP,Handling Unit Type,Handling Unit Type,Tech Data
+HUTYP_DFLT,Standard HU Type,Standard HU Type,Tech Data
+KUNNR,Competitor,Competitor,Tech Data
+MFRNR,Manufacturer,Manufacturer number,Tech Data
+MTART,Material Type,Material Type,Tech Data
+NORMT,Industry Std Desc.,Industry Standard Description (such as ANSI or ISO),Tech Data
+NSNID,NATO Item ID Number,NATO Item Identification Number,Tech Data
+PS_SMARTFORM,Form Name,Form Name,Tech Data
+WESCH,Number of GR slips,Quantity: Number of GR/GI slips to be printed,Tech Data
+ZZDPCOMMENT,ZZDPCOMMENTS,DP Comments,Tech Data
+ZZGRCCTEXT,Z_GRCCTEXT,Goodrich Commodity Code Text,Tech Data
+ZZRR_DESC,ZRR_DESC,RR Description,Tech Data
+ZZRR_TYPE,ZRR_TYPE,RR Type,Tech Data
+ZZSWIP,Z_SWIP,Free Text,Tech Data
+msgar,Message Type,"Message type (E,I,W,...)",Tech Data
+msgnr,Batch input message number,Batch input/log error message,Tech Data
+msgv1,Message Variable,Text for message placeholders.,Tech Data
+msgv2,Message Variable,Text for message placeholders.,Tech Data
+msgv3,Message Variable,Text for message placeholders.,Tech Data
+msgv4,Message Variable,Text for message placeholders.,Tech Data
+aeszn,Document change number (without document management system),Number that indicates the change status of the drawing. EXAMPLES,Tech Data
+ktext,Task list description,"Describes the routing. 
+ DEPENDENCIES: This text is transferred to the first line of the long text for the task list.",Tech Data
+plnnr_alt,Old number,"Number of the routing replaced by this routing. 
+ WHAT_TO_DO: Enter the number of the routing in the ""old system"".",Tech Data
+ktsch,Standard text key,"Key which identifies a text that is frequently used to describe certain processes (for example, turning or milling). 
+ USE: You can assign a standard text to an operation by entering the standard text key in the operation. By changing this text within the operation long text, you can then create an individual operation description. Standard texts can also be assigned to network activities.",Tech Data
+ltxa1,Operation short text,"Describes the operation or sub-operation. 
+ DEPENDENCIES: This text is copied into the first line of the long text for the operation or sub-operation.",Tech Data
+ltxa2,Second line of the description,"Second line of the descriptive text. 
+ DEPENDENCIES: The system can save up to 40 characters on the first two text lines. If the description covers more than two lines, the text is saved in the text database.",Tech Data
+anzma,Number of employees,Number of employees needed to carry out the operation.,Tech Data
+anzzl,Number of capacities required,Number of the capacities required of the capacity category to carry out the operation.,Tech Data
+classid,Classification Identifier,Identifier of an agreement classification. Agreements (combination of agreement class and rule identifier) are assigned to a classification. Classifications can be assigned to filters.,Tech Data
+packno,Package number,"Specifies an internal package number grouping together all services belonging to an item of a purchasing document. 
+ USE: Via the package number, the program accesses the data in the individual service lines of a set of service specifications. Example A purchase requisition contains an item with the short text Pipelaying. This item comprises 250 individual service lines (the service specifications) detailing the services to be performed (work to be done) under this heading. Internally, the system groups together these 250 service lines under a package number.",Tech Data
+ebeln,Purchasing Document Number,,Tech Data
+ebelp,Item Number of Purchasing Document,,Tech Data
+flg_captxt,Ind: CAPP text exists,Indicates that the system generated a CAPP text for this operation.,Tech Data
+zaehl,Internal counter,Identifies the activity posting.,Tech Data
+ktsch,Standard text key,"Key which identifies a text that is frequently used to describe certain processes (for example, turning or milling).",Tech Data
+ltxa1,Operation short text,Describes the operation or sub-operation.,Tech Data
+ltxa2,Second line of the description,Second line of the descriptive text.,Tech Data
+txa50,Asset description,Enter a name for the asset in this field.,Tech Data
+txa50,Additional asset description,You enter a description for the asset in this field.,Tech Data
+mcoa1,Search term for matchcode search,"This data element is only used for fields in matchcode IDs. You change the text of the data element in the maintenance of table TFMC, and activate the data element. Please do not use this data element for other fields !!!",Tech Data
+anlhtxt,Asset main number text,"In this field, you can enter any desired name for an asset main number. The text is then used, for example, in reporting, and in the display values transaction when accessing totals per asset main number.",Tech Data
+ktext,Description,"Short description of the order (language-independent). You can enter longer language-dependent texts, using the ""Long text"" function.",Tech Data
+ltext,Long Text Exists,Indicates whether a long text exists for the order (in one or more languages). You can create and display the long text with the appropriate function in the order master.,Tech Data
+zztext,Long Text,A text that describes the object to which it refers in greater detail.,Tech Data
+atflv,Internal floating point from,,Tech Data
+sgtext,Item Text,"Contains an explanatory text on the line item. 
+ USE: Line item texts can be used internally and externally. To be able to distinguish between these, you must begin texts for external use with ""*"". These texts can then be printed on all correspondence, dunning notices, payment advice notes, etc. The asterisk is removed when the text is printed. 
+ DEPENDENCIES: This function is only available in the FI component. It cannot be used in Materials Management.",Tech Data
+namtext,Text Name,"This is the name of a SAPscript text. It can be up to 32 characters long. The symbols ',' and '*' are not valid for text names. The text name also can not be left empty.",Tech Data
+atnam,Characteristic Name,Name that uniquely identifies a characteristic.,Tech Data
+atbez,Characteristic description,Language-dependent description of characteristic.,Tech Data
+ktext,General Name,General description of the object.,Tech Data
+ltext,Long Text,A text that describes the object to which it refers in greater detail.,Tech Data
+ktext,General Name,General description of the object.,Tech Data
+ltext,Description,,Tech Data
+mctxt,Search term for matchcode use,,Tech Data
+ktext,General Name,General description of the object.,Tech Data
+ltext,Description,,Tech Data
+KONNR,Number of principal purchase agreement,Number of principal purchase agreement,Tech Data
+TXZ01,Short Text,Short Text,Tech Data
+txz01,Short Text,Short description of the material.,Tech Data
+konnr,Number of principal purchase agreement,Specifies the number of the outline agreement that this purchase order or purchase requisition refers to.,Tech Data
+txz01,Short Text,Short description of the material.,Tech Data
+konnr,Number of principal purchase agreement,Specifies the number of the outline agreement that this purchase order or purchase requisition refers to.,Tech Data
+legal_contract,Legal Contract Number,Legal contract number of an SRM central contract.,Tech Data
+konnr,Number of principal purchase agreement,Specifies the number of the outline agreement that this purchase order or purchase requisition refers to.,Tech Data
+txz01,Short Text,Short description of the material.,Tech Data
+zzcid_cots,CID / COTS,"The CID-Commercial Item Determination / COTS-Customer Off The Shelf field is considered Enterprise-wide data. The Commercial Item Advisory Board is accountable for identifying the applicable value for the Material Master based on specific Government and Small Business requirements. 
+ USE: Upon Material Master creation, unless the value is already determined, it should default to an ìUndeterminedî selection; otherwise select from the dropdown options the appropriate value communicated from the Commercial Item Advisory Board. A formal determination from the Commercial Item Advisory Board must take place prior to selecting any value other than the default ìUndeterminedî. 
+ EXAMPLE: If a Material Master is deemed to be commercial off the shelf, select COTS from the dropdown selection.",Tech Data
+zznaics,NAICS Code,"The North American Industry Classification System (NAICS) is updated and rescheduled every five years. NAICS was originally developed to provide a consistent framework for the collection, analysis, and dissemination of industrial statistics used by government policy analysts, by academics and researchers, by the business community, and by the public. NAICS divides the economy into 20 sectors. Industries within these sectors are grouped according to the production criterion. 
+ USE: Upon Material Master creation, unless the value is already determined, it should default as blank. Otherwise, select from the dropdown options the appropriate value communicated from the Small Business Unit. A formal determination from the Small Business Unit must take place prior to selecting any value other than the blank default. 
+ EXAMPLE: If a Material Master is deemed to be within the Manufacturing sector, select from the dropdown selection 336411 - Aircraft Manufacturing.",Tech Data
+konnr,Number of principal purchase agreement,Specifies the number of the outline agreement that this purchase order or purchase requisition refers to.,Tech Data
+konnr,Number of principal purchase agreement,Specifies the number of the outline agreement that this purchase order or purchase requisition refers to.,Tech Data
+txz01,Short Text,Short description of the material.,Tech Data
+txz01,Short Text,Short description of the material.,Tech Data
+zzcid_cots,CID / COTS,"The CID-Commercial Item Determination / COTS-Customer Off The Shelf field is considered Enterprise-wide data. The Commercial Item Advisory Board is accountable for identifying the applicable value for the Material Master based on specific Government and Small Business requirements.
+ USE: Upon Material Master creation, unless the value is already determined, it should default to an ìUndeterminedî selection; otherwise select from the dropdown options the appropriate value communicated from the Commercial Item Advisory Board. A formal determination from the Commercial Item Advisory Board must take place prior to selecting any value other than the default ìUndeterminedî.
+ EXAMPLE: If a Material Master is deemed to be commercial off the shelf, select COTS from the dropdown selection.",Tech Data
+zzcid_cots,CID / COTS,"The CID-Commercial Item Determination / COTS-Customer Off The Shelf field is considered Enterprise-wide data. The Commercial Item Advisory Board is accountable for identifying the applicable value for the Material Master based on specific Government and Small Business requirements.
+ USE: Upon Material Master creation, unless the value is already determined, it should default to an ìUndeterminedî selection; otherwise select from the dropdown options the appropriate value communicated from the Commercial Item Advisory Board. A formal determination from the Commercial Item Advisory Board must take place prior to selecting any value other than the default ìUndeterminedî.
+ EXAMPLE: If a Material Master is deemed to be commercial off the shelf, select COTS from the dropdown selection.",Tech Data
+zznaics,NAICS Code,"The North American Industry Classification System (NAICS) is updated and rescheduled every five years. NAICS was originally developed to provide a consistent framework for the collection, analysis, and dissemination of industrial statistics used by government policy analysts, by academics and researchers, by the business community, and by the public. NAICS divides the economy into 20 sectors. Industries within these sectors are grouped according to the production criterion.
+ USE: Upon Material Master creation, unless the value is already determined, it should default as blank. Otherwise, select from the dropdown options the appropriate value communicated from the Small Business Unit. A formal determination from the Small Business Unit must take place prior to selecting any value other than the blank default.
+ EXAMPLE: If a Material Master is deemed to be within the Manufacturing sector, select from the dropdown selection 336411 - Aircraft Manufacturing.",Tech Data
+zznaics,NAICS Code,"The North American Industry Classification System (NAICS) is updated and rescheduled every five years. NAICS was originally developed to provide a consistent framework for the collection, analysis, and dissemination of industrial statistics used by government policy analysts, by academics and researchers, by the business community, and by the public. NAICS divides the economy into 20 sectors. Industries within these sectors are grouped according to the production criterion.
+ USE: Upon Material Master creation, unless the value is already determined, it should default as blank. Otherwise, select from the dropdown options the appropriate value communicated from the Small Business Unit. A formal determination from the Small Business Unit must take place prior to selecting any value other than the blank default.
+ EXAMPLE: If a Material Master is deemed to be within the Manufacturing sector, select from the dropdown selection 336411 - Aircraft Manufacturing.",Tech Data
+arktx,Short text for sales order item,"A short description of the item.
+ USE: Short texts are used throughout sales order processing, shipping, and billing. They also appear on printed order confirmations.
+ WHAT_TO_DO: The system proposes the short text from the material master record. If you have included a short text in a customer-material info record, it replaces the material master text during sales document processing. You can change the text at the item level in the sales document or during delivery processing.",Tech Data
+MAKTX,Material Description,Material Description,Tech Data
+zaehl,Internal counter,Identifies the activity posting.,Tech Data
+ZZCID_COTS,Z_CID_COTS,CID / COTS,Tech Data
+ZZNAICS,Z_NAICS,NAICS Code,Tech Data
+ZZMTLNOTE1,Material Requirement Note 1,Material Requirement Note 1,Tech Data
+ZZMTLNOTE10,Material Requirement Note 10,Material Requirement Note 10,Tech Data
+ZZMTLNOTE11,Material Requirement Note 11,Material Requirement Note 11,Tech Data
+ZZMTLNOTE12,Material Requirement Note 12,Material Requirement Note 12,Tech Data
+ZZMTLNOTE13,Material Requirement Note 13,Material Requirement Note 13,Tech Data
+ZZMTLNOTE14,Material Requirement Note 14,Material Requirement Note 14,Tech Data
+ZZMTLNOTE15,Material Requirement Note 15,Material Requirement Note 15,Tech Data
+ZZMTLNOTE16,Material Requirement Note 16,Material Requirement Note 16,Tech Data
+ZZMTLNOTE17,Material Requirement Note 17,Material Requirement Note 17,Tech Data
+ZZMTLNOTE18,Material Requirement Note 18,Material Requirement Note 18,Tech Data
+ZZMTLNOTE19,Material Requirement Note 19,Material Requirement Note 19,Tech Data
+ZZMTLNOTE2,Material Requirement Note 2,Material Requirement Note 2,Tech Data
+ZZMTLNOTE20,Material Requirement Note 20,Material Requirement Note 20,Tech Data
+ZZMTLNOTE3,Material Requirement Note 3,Material Requirement Note 3,Tech Data
+ZZMTLNOTE4,Material Requirement Note 4,Material Requirement Note 4,Tech Data
+ZZMTLNOTE5,Material Requirement Note 5,Material Requirement Note 5,Tech Data
+ZZMTLNOTE6,Material Requirement Note 6,Material Requirement Note 6,Tech Data
+ZZMTLNOTE7,Material Requirement Note 7,Material Requirement Note 7,Tech Data
+ZZMTLNOTE8,Material Requirement Note 8,Material Requirement Note 8,Tech Data
+ZZMTLNOTE9,Material Requirement Note 9,Material Requirement Note 9,Tech Data
+ktext,Task list description,Describes the routing.,Tech Data
+zaehl,Internal counter,Identifies the activity posting.,Tech Data
+vagrp,Responsible planner group/department,Key which identifies the planner group responsible for maintaining the task list.,Tech Data
+zaehl,Internal counter,Identifies the activity posting.,Tech Data
+ktsch,Standard text key,Key which identifies a text that is frequently used to describe certain processes.,Tech Data
+ltxa1,Operation short text,Describes the operation or sub-operation.,Tech Data
+ltxa2,Second line of the description,Second line of the descriptive text.,Tech Data
+qlobjektid,Object ID,"Contains a unique eight-digit numerical code, that represents a specific object.",Tech Data
+subplnnr,Key for Subordinate Task List Group,Key that uniquely identifies a task list group.,Tech Data
+qmtxt,Short Text,Short description of the contents of a notification.,Tech Data
+indtx,Object Long Text Available,"This indicator informs you that there is a long text for the object, that is, for the item, task and so on.",Tech Data
+zzqmtxt,,,Tech Data
+zzktext,Short description,"Field in which you can describe the operating resource in more detail. For example, a work center or a production resource/tool.",Tech Data
+konnr,Number of principal purchase agreement,Specifies the number of the outline agreement that this purchase order or purchase requisition refers to.,Tech Data
+konnr,Number of principal purchase agreement,Specifies the number of the outline agreement that this purchase order or purchase requisition refers to.,Tech Data
+txz01,Short Text,Short description of the material.,Tech Data
+txz01,Short Text,Short description of the material.,Tech Data
+arktx,Short text for sales order item,"A short description of the item.
+ USE: Short texts are used throughout sales order processing, shipping, and billing. They also appear on printed order confirmations.
+ WHAT_TO_DO: The system proposes the short text from the material master record. If you have included a short text in a customer-material info record, it replaces the material master text during sales document processing. You can change the text at the item level in the sales document or during delivery processing.",Tech Data
+ltext,Document Type Description,Description of the business transaction which is posted using this document type.,Tech Data
+text1,Name for value-added tax,,Tech Data
+ktext,Period name short text,,Tech Data
+ltext,Period name long text,,Tech Data
+ltext,Description of fiscal year variant,Short text indicating the relationship of the fiscal year to the calendar year and how many special periods are used.,Tech Data
+text1,Description,,Tech Data
+text1,Name of Payment Method in Language of the Country,Country-specific name for the payment method represented by the payment key.,Tech Data
+text1,Own Explanation of Term of Payment,"Explanation of the terms of payment which is different to the automatically created explanations. 
+ WHAT_TO_DO: Only specify an explanation of the terms of payment here if you want to use this instead of the automatically created explanations.",Tech Data
+ltext,Special G/L Transaction Type Name,,Tech Data
+ktext,Short Text for Special G/L Indicator,Short text which is displayed on various screens giving information about the corresponding special G/L transaction.,Tech Data
+ltext,Long Text for Special G/L Indicators,"Description of the special G/L indicator, giving additional information.",Tech Data
+ktext,Description: Company code group for dep. calculation,AFAPL' DE,Tech Data
+btext,Movement Type Text (Inventory Management),"Describes the goods movement that is effected with the movement type. The two-character codes have the following meaning: GI: goods issue (consumption/usage, withdrawal) or goods receipt without reference GR: goods receipt with reference to a purchase order or production order GD: goods movement with reference to a delivery (from the Shipping component) RE: return delivery, return, reversal RE: returns reversal TP: transfer to company's own stock TF: transfer posting TR: reversal of transfer posting SLS: sales value receipt",Tech Data
+vtext,Text (30 Characters),,Tech Data
+/sapmp/atnam,Characteristic name,"Specifies a characteristic in which you can store a characteristic display as a default value for characteristic fast entry. 
+ USE: For this, you must assign this characteristic to a class for material variants (class type 300). You can then specify a default value for the characteristic display during configuration of a material with this class.",Tech Data
+vtext,Description,Enter text here that best describes the module.,Tech Data
+ktext,"Text, 40 Characters Long","User-definable text, 40 characters long.",Tech Data
+vtext,Name,,Tech Data
+ltext,Short text,,Tech Data
+ltext,Name of the Posting Key,"Summary description of the importance of the posting key. 
+ USE: The text is displayed for control purposes for document entry.",Tech Data
+ltext,Long text flag,This indicator specifies that a long text has been entered for the status.,Tech Data
+vtext,Name,,Tech Data
+vtext,Description,,Tech Data
+param,Parameters for transactions,,Tech Data
+mill_se_atnam,Characteristic name,"Specifies a characteristic in which you can store a characteristic display as a default value for characteristic fast entry. 
+ USE: For this, you must assign this characteristic to a class for material variants (class type 300). You can then specify a default value for the characteristic display during configuration of a material with this class.",Tech Data
+vtext,Description,,Tech Data
+vtext,Name,,Tech Data
+vtext,Description of the shipping conditions,,Tech Data
+vtext,Description,Description of the preference zone.,Tech Data
+ktext,Task list description,"Describes the routing.
+ DEPENDENCIES: This text is transferred to the first line of the long text for the task list. PI_TEXTFORMATE",Tech Data
+arktx,Short text for sales order item,Short text for sales order item,Tech Data
+arktx,Short text for sales order item,"A short description of the item. 
+ USE: Short texts are used throughout sales order processing, shipping, and billing. They also appear on printed order confirmations. 
+ WHAT_TO_DO: The system proposes the short text from the material master record. If you have included a short text in a customer-material info record, it replaces the material master text during sales document processing. You can change the text at the item level in the sales document or during delivery processing.",Tech Data
+DESCRIPTION,Description,Description of the certification.,Tech Data
+ACTIVITY_DESC,Activity Description,Description of the activity.,Tech Data
+COMMENTS,Comments,Additional comments.,Tech Data
+OI_NOTES,Over Inspection Notes,Over Inspection Notes.,Tech Data
+ALT_REASON,Alteration Reason,Reason for the alteration.,Tech Data
+NOTES,Notes,Additional information about the hold.,Tech Data
+SECURITY_GROUP,Security Group,Security group assigned to the work order/operation.,Tech Data
+BUYOFF_TITLE,Buyoff Title,Title or name of the buyoff.,Tech Data
+DAT_COL_TITLE,Data Collection Title,Title/name of the data collection point.,Tech Data
+LOWER_LIMIT,Lower Limit,The lowest allowable data value for the given data collection.,Tech Data
+TARGET_VALUE,Target Value,The optimal/expected value for the given data collection.,Tech Data
+UPPER_LIMIT,Upper Limit,The highest allowable data value for the given data collection.,Tech Data
+OOC_REASON,Out of Control Reason,Reason for out of control condition.,Tech Data
+PERCENT_COMPLETE_COMMENTS,Percent Complete Comments,Comments associated with percentage of operation setup completed.,Tech Data
+STATUS_CHG_NOTES,Status Change Notes,"Additional comments about a status change for the associated operation, work order, or component/part.",Tech Data
+TITLE,Operation Title,Title or name of the given operation.,Tech Data
+UCF_PLAN_OPER_VCH4000_1,OSP Long Text,Long text for an outside processing operation.,Tech Data
+UCHART_LCL_VALUE,Lower Control Limit Value,U-chart lower control limit value.,Tech Data
+UCHART_UCL_VALUE,Upper Control Limit Value,U-chart upper control limit value.,Tech Data
+ITEM_NOTES,Item Notes,Additional information about a given component/part.,Tech Data
+REF_DES_DESC,Reference Designator Description,Description of the reference designator.,Tech Data
+SECURITY_GROUP,Security Group,Security group assigned to the work order/operation.,Tech Data
+SECURITY_GROUP,Security Group,Security group assigned to the work order/operation.,Tech Data
+SECURITY_GROUP,Security Group,Security group assigned to the work order/operation.,Tech Data
+TOOL_NOTES,Tool Notes,Additional information about the tool.,Tech Data
+PLAN_TITLE,Plan Title,A descriptive title or name of the work plan.,Tech Data
+PROGRAM(FK),Program,The associated project or program.,Tech Data
+STATUS_CHG_NOTES,Status Change Notes,"Additional comments about a status change for the associated operation, work order, or component/part.",Tech Data
+UCF_ORDER_VCH4000_1,Order Header,Order header information.,Tech Data
+UCF_ORDER_VCH4000_2,UCF Order Vch 2,UCF Order Vch 2,Tech Data
+UCF_PLAN_VCH4000_1,Mil Contract Details,"Military contract number, AS rating, sales order/item",Tech Data
+AUTHORIZATION_NOTES,Authorization Notes,Authorization Notes.,Tech Data
+ORDER_IMAGE,Order Image,Image associated with the given work order.,Tech Data
+PROGRAM,Program,The associated project or program.,Tech Data
+SECURITY_GROUP,Security Group,Security group assigned to the work order/operation.,Tech Data
+STATUS_CHG_NOTES,Status Change Notes,"Additional comments about a status change for the associated operation, work order, or component/part.",Tech Data
+UID_COMPOSITE,Unique ID Composite,Composite ID for unique identifier.,Tech Data
+UID_LABEL,Unique ID Label,Label for unique identifier.,Tech Data
+STATUS_CHG_NOTES,Status Change Notes,"Additional comments about a status change for the associated operation, work order, or component/part.",Tech Data
+STATUS_CHG_NOTES,Status Change Notes,"Additional comments about a status change for the associated operation, work order, or component/part.",Tech Data
+COMMENTS,Comments,Additional comments.,Tech Data
+COMMENTS,Comments,Additional comments.,Tech Data
+DCVALUE,Data Collection Value,Value collected during the data collection process.,Tech Data
+OVER_INSP_COMMENTS,Over Inspection Comments,Comments about Over Inspection.,Tech Data
