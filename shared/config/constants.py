@@ -14,17 +14,15 @@ TEXT_COLUMNS = [
     "Business Friendly Term Name",
     "Definition"
 ]
-TEXT_FIELD_NAME = "text"
 
+TEXT_FIELD_NAME = "text"
 TARGET_COLUMN = "Tag"
 
 LABELS = {
     "POS": "No Tech Data",
     "NEG": "Tech Data"
 }
-
-LABEL_ORDER = [LABELS["NEG"], LABELS["POS"]]
-
+LABEL_ORDER = [LABELS["POS"], LABELS["NEG"]]
 DATASET_METADATA_PATH = "storage/metadata/datasets.json"
 MODEL_METADATA_PATH = "storage/metadata/models.json"
 

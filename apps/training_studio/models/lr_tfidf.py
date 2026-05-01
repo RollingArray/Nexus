@@ -83,7 +83,8 @@ def fit_and_evaluate(model, vectorizer, X_train, X_test, y_train, y_test, params
     )
 
     cm = confusion_matrix(
-        y_test, preds,
+        y_test, 
+        preds,
         labels=LABEL_ORDER
     )
 

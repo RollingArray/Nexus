@@ -177,19 +177,68 @@ def render_training_screen():
             # -------------------------
             
             st.markdown("### Confusion Matrix")
-            st.info("""
-            **How to read this:**
-
-            - Bottom-right → ✅ Correct Auto (safe automation)  
-            - Top-right → ⚠️ Wrong Auto (risk — incorrect automation)  
-            - Bottom-left → Missed Auto (lost automation opportunity)  
-            - Top-left → Correct Review (safe manual handling)
-
-            👉 Focus on minimizing **Wrong Auto** without sharply increasing **Missed Auto**
-            """)
-
             cm = results["confusion_matrix"]
 
+            # -------------------------
+            # BUILD SUMMARY
+            # -------------------------
+            total = sum(sum(row) for row in cm)
+
+            summary_df = pd.DataFrame({
+                "Category": [
+                    "Correct Automation",
+                    "Wrong Automation",
+                    "Missed Automation",
+                    "Correct Review"
+                ],
+                "Meaning": [
+                    "NoTech → NoTech (Safe automation)",
+                    "Tech → NoTech (Risk: wrong automation)",
+                    "NoTech → Tech (Lost automation opportunity)",
+                    "Tech → Tech (Correct manual handling)"
+                ],
+                "Count": [
+                    cm[0][0],  # Correct Auto
+                    cm[1][0],  # Wrong Auto
+                    cm[0][1],  # Missed Auto
+                    cm[1][1],  # Correct Review
+                ]
+            })
+
+            # -------------------------
+            # ADD PERCENTAGE
+            # -------------------------
+            summary_df["%"] = summary_df["Count"].apply(
+                lambda x: f"{(x / total) * 100:.2f}%"
+            )
+
+            # -------------------------
+            # DISPLAY
+            # -------------------------
+            for _, row in summary_df.iterrows():
+    
+                if row["Category"] == "Wrong Automation":
+                    st.error(f"""
+            🚨 **{row['Category']}**  
+            {row['Meaning']}  
+            **Count:** {row['Count']} | **%:** {row['%']}
+            """)
+                elif row["Category"] == "Missed Automation":
+                    st.warning(f"""
+            ⚠️ **{row['Category']}**  
+            {row['Meaning']}  
+            **Count:** {row['Count']} | **%:** {row['%']}
+            """)
+                else:
+                    st.success(f"""
+            ✅ **{row['Category']}**  
+            {row['Meaning']}  
+            **Count:** {row['Count']} | **%:** {row['%']}
+            """)
+
+            # -------------------------
+            # PLOTLY VISUALS
+            # -------------------------
             fig = go.Figure(data=go.Heatmap(
                 z=cm,
                 x=LABEL_ORDER,   # Predicted
@@ -206,6 +255,8 @@ def render_training_screen():
                 template="plotly_dark",
                 height=400
             )
+
+            fig.update_yaxes(autorange="reversed")
 
             st.plotly_chart(fig, use_container_width=True)
 
