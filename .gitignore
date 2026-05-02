@@ -1,6 +1,12 @@
-storage/
 *.pkl
 __pycache__/
 .env
 .DS_Store
 .venv
+experiment_notebooks/data/
+storage/metadata/*
+storage/models/*
+storage/datasets/*
+!storage/metadata/.gitkeep
+!storage/models/.gitkeep
+!storage/datasets/.gitkeep
