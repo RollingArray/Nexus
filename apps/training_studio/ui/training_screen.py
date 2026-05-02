@@ -220,14 +220,12 @@ def render_training_screen():
                     }
                 )
         
-        else:
-            st.info("No output available")
-
         # GET RESULTS              
         results = st.session_state.get("training_results")
 
         # RENDER OUTPUT (persistent)
         if results:
+            st.success("Model trained successfully")
             # -------------------------
             # Metrics
             # -------------------------
@@ -442,3 +440,5 @@ def render_training_screen():
 
                     st.success("Model saved successfully")
                     st.caption(f"Model Saved at folder: {paths['model_dir']}")
+        else:
+            st.info("No output available")
