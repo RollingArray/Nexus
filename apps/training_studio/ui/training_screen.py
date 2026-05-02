@@ -174,15 +174,6 @@ def render_training_screen():
         )
 
         # -------------------------------
-        # Decision Layer (MOST IMPORTANT)
-        # -------------------------------
-        threshold = st.slider(
-            "Auto Decision Threshold",
-            0.3, 0.95, 0.65,
-            help="Confidence needed to auto-classify as 'No Tech Data'. Higher = safer but fewer automations."
-        )
-
-        # -------------------------------
         # Train Button
         # -------------------------------
         train_clicked = st.button("🚀 Train Model")
@@ -384,39 +375,6 @@ def render_training_screen():
                         )
                     else:
                         st.info("No signals available")
-                st.divider()
-            
-            # -------------------------
-            # Threshold Trade-off
-            # -------------------------
-            with st.container():
-                st.markdown("### Threshold Trade-off")
-
-                thresholds, coverage, precision_vals = results["plots"]["threshold_curve"]
-
-                fig = go.Figure()
-
-                fig.add_trace(go.Scatter(
-                    x=thresholds,
-                    y=coverage,
-                    mode="lines+markers",
-                    name="Coverage"
-                ))
-
-                fig.add_trace(go.Scatter(
-                    x=thresholds,
-                    y=precision_vals,
-                    mode="lines+markers",
-                    name="Precision"
-                ))
-
-                fig.update_layout(
-                    xaxis_title="Threshold",
-                    yaxis_title="Score",
-                    template="plotly_dark"
-                )
-
-                st.plotly_chart(fig, use_container_width=True)
                 st.divider()
 
             # -------------------------
