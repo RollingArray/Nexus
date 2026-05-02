@@ -14,6 +14,7 @@ Features:
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
+import numpy as np
 
 from apps.training_studio.core.dataset_manager import get_datasets
 from apps.training_studio.core.training_engine import train_model
@@ -166,250 +167,247 @@ def render_training_screen():
             # -------------------------
             # Metrics
             # -------------------------
-            c1, c2, c3 = st.columns(3)
+            with st.container():
+                c1, c2, c3 = st.columns(3)
 
-            c1.metric("Accuracy", f"{results['accuracy']*100:.1f}%")
-            c2.metric("Precision", f"{results['precision']*100:.1f}%")
-            c3.metric("Recall", f"{results['recall']*100:.1f}%")
-
+                c1.metric("Accuracy", f"{results['accuracy']*100:.1f}%")
+                c2.metric("Precision", f"{results['precision']*100:.1f}%")
+                c3.metric("Recall", f"{results['recall']*100:.1f}%")
+                st.divider()
             # -------------------------
             # Confusion Matrix
             # -------------------------
-            
-            st.markdown("### Confusion Matrix")
-            cm = results["confusion_matrix"]
+            with st.container():
+                st.markdown("### Confusion Matrix")
 
-            # -------------------------
-            # BUILD SUMMARY
-            # -------------------------
-            total = sum(sum(row) for row in cm)
+                cm = np.array(results["confusion_matrix"])
+                total = cm.sum()
 
-            summary_df = pd.DataFrame({
-                "Category": [
-                    "Correct Automation",
-                    "Wrong Automation",
-                    "Missed Automation",
-                    "Correct Review"
-                ],
-                "Meaning": [
-                    "NoTech → NoTech (Safe automation)",
-                    "Tech → NoTech (Risk: wrong automation)",
-                    "NoTech → Tech (Lost automation opportunity)",
-                    "Tech → Tech (Correct manual handling)"
-                ],
-                "Count": [
-                    cm[0][0],  # Correct Auto
-                    cm[1][0],  # Wrong Auto
-                    cm[0][1],  # Missed Auto
-                    cm[1][1],  # Correct Review
+                # -------------------------
+                # Build % + labels
+                # -------------------------
+                percent = (cm / total) * 100
+
+                cell_text = [
+                    [
+                        f"{cm[0][0]}<br>({percent[0][0]:.1f}%)<br>NoTech → NoTech (Safe automation)",
+                        f"{cm[0][1]}<br>({percent[0][1]:.1f}%)<br>NoTech → Tech (Lost automation opportunity)",
+                    ],
+                    [
+                        f"{cm[1][0]}<br>({percent[1][0]:.1f}%)<br>Tech → NoTech (Risk: wrong automation)",
+                        f"{cm[1][1]}<br>({percent[1][1]:.1f}%)<br>Tech → Tech (Correct review)",
+                    ]
                 ]
-            })
 
-            # -------------------------
-            # ADD PERCENTAGE
-            # -------------------------
-            summary_df["%"] = summary_df["Count"].apply(
-                lambda x: f"{(x / total) * 100:.2f}%"
-            )
+                # -------------------------
+                # Discrete color map (no gradient)
+                # -------------------------
+                # 1 = good (green), 2 = warning (yellow), 3 = bad (red)
+                color_map = np.array([
+                    [1, 2],   # Row 0: NoTech
+                    [3, 1]    # Row 1: Tech
+                ])
 
-            # -------------------------
-            # DISPLAY
-            # -------------------------
-            for _, row in summary_df.iterrows():
-    
-                if row["Category"] == "Wrong Automation":
-                    st.error(f"""
-            🚨 **{row['Category']}**  
-            {row['Meaning']}  
-            **Count:** {row['Count']} | **%:** {row['%']}
-            """)
-                elif row["Category"] == "Missed Automation":
-                    st.warning(f"""
-            ⚠️ **{row['Category']}**  
-            {row['Meaning']}  
-            **Count:** {row['Count']} | **%:** {row['%']}
-            """)
-                else:
-                    st.success(f"""
-            ✅ **{row['Category']}**  
-            {row['Meaning']}  
-            **Count:** {row['Count']} | **%:** {row['%']}
-            """)
+                colorscale = [
+                    [0.0, "#06a004"],   # green
+                    [0.33, "#06a004"],
+                    [0.34, "#be9902"],  # yellow
+                    [0.66, "#be9902"],
+                    [0.67, "#ce1905"],  # red
+                    [1.0, "#ce1905"]
+                ]
 
-            # -------------------------
-            # PLOTLY VISUALS
-            # -------------------------
-            fig = go.Figure(data=go.Heatmap(
-                z=cm,
-                x=LABEL_ORDER,   # Predicted
-                y=LABEL_ORDER,   # Actual
-                text=cm,
-                texttemplate="%{text}",
-                textfont={"size": 14},
-                colorscale="Blues"
-            ))
+                # -------------------------
+                # Plot
+                # -------------------------
+                fig = go.Figure(data=go.Heatmap(
+                    z=color_map,
+                    x=LABEL_ORDER,
+                    y=LABEL_ORDER,
+                    text=cell_text,
+                    texttemplate="%{text}",
+                    textfont={"size": 14, "color": "white"},
+                    colorscale=colorscale,
+                    showscale=False
+                ))
 
-            fig.update_layout(
-                xaxis_title="Predicted",
-                yaxis_title="Actual",
-                template="plotly_dark",
-                height=400
-            )
+                fig.update_layout(
+                    xaxis_title="Predicted →",
+                    yaxis_title="Actual ↓",
+                    template="plotly_dark",
+                    height=400
+                )
 
-            fig.update_yaxes(autorange="reversed")
+                # IMPORTANT (keep this)
+                fig.update_yaxes(autorange="reversed")
 
-            st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True)
+                
+                st.divider()
 
             # -------------------------
             # ROC Curve
             # -------------------------
-            st.markdown("### ROC Curve")
+            with st.container():
+                st.markdown("### ROC Curve")
 
-            fpr, tpr, roc_auc = results["plots"]["roc"]
+                fpr, tpr, roc_auc = results["plots"]["roc"]
 
-            fig = go.Figure()
-            fig.add_trace(go.Scatter(x=fpr, y=tpr, mode="lines",
-                                        name=f"AUC = {roc_auc:.2f}"))
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=fpr, y=tpr, mode="lines",
+                                            name=f"AUC = {roc_auc:.2f}"))
 
-            fig.update_layout(
-                xaxis_title="False Positive Rate",
-                yaxis_title="True Positive Rate",
-                template="plotly_dark"
-            )
+                fig.update_layout(
+                    xaxis_title="False Positive Rate",
+                    yaxis_title="True Positive Rate",
+                    template="plotly_dark"
+                )
 
-            st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True)
+                st.divider()
 
             # -------------------------
             # Precision-Recall Curve
             # -------------------------
-            st.markdown("### Precision-Recall Curve")
+            with st.container():
+                st.markdown("### Precision-Recall Curve")
 
-            precision_vals, recall_vals = results["plots"]["pr"]
+                precision_vals, recall_vals = results["plots"]["pr"]
 
-            fig = go.Figure()
-            fig.add_trace(go.Scatter(
-                x=recall_vals,
-                y=precision_vals,
-                mode="lines"
-            ))
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(
+                    x=recall_vals,
+                    y=precision_vals,
+                    mode="lines"
+                ))
 
-            fig.update_layout(
-                xaxis_title="Recall",
-                yaxis_title="Precision",
-                template="plotly_dark"
-            )
+                fig.update_layout(
+                    xaxis_title="Recall",
+                    yaxis_title="Precision",
+                    template="plotly_dark"
+                )
 
-            st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True)
+                st.divider()
 
             # -------------------------
             # Feature Importance
             # -------------------------
-            st.markdown("### Top Drivers of Model Decisions")
+            with st.container():
+                st.markdown("### Top Drivers of Model Decisions")
 
-            features = results.get("plots", {}).get("features", {})
+                features = results.get("plots", {}).get("features", {})
 
-            colA, colB = st.columns(2)
+                colA, colB = st.columns(2)
 
-            with colA:
-                st.markdown("#### Drives 'No Tech Data'")
+                with colA:
+                    st.markdown("#### Drives 'No Tech Data'")
 
-                data = features.get("drives_nontech", [])
+                    data = features.get("drives_nontech", [])
 
-                if data:
-                    st.dataframe(
-                        pd.DataFrame(data, columns=["Word", "Impact"]),
-                        use_container_width=True
-                    )
-                else:
-                    st.info("No signals available")
+                    if data:
+                        st.dataframe(
+                            pd.DataFrame(data, columns=["Word", "Impact"]),
+                            use_container_width=True
+                        )
+                    else:
+                        st.info("No signals available")
 
-            with colB:
-                st.markdown("#### Drives 'Tech Data'")
+                with colB:
+                    st.markdown("#### Drives 'Tech Data'")
 
-                data = features.get("drives_tech", [])
+                    data = features.get("drives_tech", [])
 
-                if data:
-                    st.dataframe(
-                        pd.DataFrame(data, columns=["Word", "Impact"]),
-                        use_container_width=True
-                    )
-                else:
-                    st.info("No signals available")
+                    if data:
+                        st.dataframe(
+                            pd.DataFrame(data, columns=["Word", "Impact"]),
+                            use_container_width=True
+                        )
+                    else:
+                        st.info("No signals available")
+                st.divider()
             
             # -------------------------
             # Threshold Trade-off
             # -------------------------
-            st.markdown("### Threshold Trade-off")
+            with st.container():
+                st.markdown("### Threshold Trade-off")
 
-            thresholds, coverage, precision_vals = results["plots"]["threshold_curve"]
+                thresholds, coverage, precision_vals = results["plots"]["threshold_curve"]
 
-            fig = go.Figure()
+                fig = go.Figure()
 
-            fig.add_trace(go.Scatter(
-                x=thresholds,
-                y=coverage,
-                mode="lines+markers",
-                name="Coverage"
-            ))
+                fig.add_trace(go.Scatter(
+                    x=thresholds,
+                    y=coverage,
+                    mode="lines+markers",
+                    name="Coverage"
+                ))
 
-            fig.add_trace(go.Scatter(
-                x=thresholds,
-                y=precision_vals,
-                mode="lines+markers",
-                name="Precision"
-            ))
+                fig.add_trace(go.Scatter(
+                    x=thresholds,
+                    y=precision_vals,
+                    mode="lines+markers",
+                    name="Precision"
+                ))
 
-            fig.update_layout(
-                xaxis_title="Threshold",
-                yaxis_title="Score",
-                template="plotly_dark"
-            )
+                fig.update_layout(
+                    xaxis_title="Threshold",
+                    yaxis_title="Score",
+                    template="plotly_dark"
+                )
 
-            st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True)
+                st.divider()
 
             # -------------------------
             # Confidence Distribution
             # -------------------------
-            st.markdown("### Confidence Distribution")
+            with st.container():
+                st.markdown("### Confidence Distribution")
 
-            probs = results["plots"]["probabilities"]
+                probs = results["plots"]["probabilities"]
 
-            fig = go.Figure()
+                fig = go.Figure()
 
-            fig.add_trace(go.Histogram(x=probs, nbinsx=20))
+                fig.add_trace(go.Histogram(x=probs, nbinsx=20))
 
-            fig.update_layout(
-                xaxis_title="Confidence",
-                yaxis_title="Count",
-                template="plotly_dark"
-            )
+                fig.update_layout(
+                    xaxis_title="Confidence",
+                    yaxis_title="Count",
+                    template="plotly_dark"
+                )
 
-            st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True)
+                st.divider()
 
             # -------------------------
             # Confidence Bands
             # -------------------------
-            st.markdown("### Confidence Bands")
+            with st.container():
+                st.markdown("### Confidence Bands")
 
-            bands = results["plots"]["confidence_bands"]
+                bands = results["plots"]["confidence_bands"]
 
-            fig = go.Figure(data=[
-                go.Bar(x=list(bands.keys()), y=list(bands.values()))
-            ])
+                fig = go.Figure(data=[
+                    go.Bar(x=list(bands.keys()), y=list(bands.values()))
+                ])
 
-            fig.update_layout(
-                xaxis_title="Confidence Range",
-                yaxis_title="Count",
-                template="plotly_dark"
-            )
+                fig.update_layout(
+                    xaxis_title="Confidence Range",
+                    yaxis_title="Count",
+                    template="plotly_dark"
+                )
 
-            st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True)
+                st.divider()
 
             # -------------------------
             # Save Model
             # -------------------------
-            if st.button("💾 Save Model"):
-                paths = results["save_model"]()
+            with st.container():
+                if st.button("💾 Save Model"):
+                    paths = results["save_model"]()
 
-                st.success("Model saved successfully")
-                st.caption(f"Model Saved at folder: {paths['model_dir']}")
+                    st.success("Model saved successfully")
+                    st.caption(f"Model Saved at folder: {paths['model_dir']}")
