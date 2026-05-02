@@ -136,6 +136,7 @@ def render_training_screen():
     # ========================================================
     with col2:
         st.subheader("Training Output")
+        st.divider()
 
         if train_clicked:
 
@@ -158,6 +159,8 @@ def render_training_screen():
                         "nontech_dataset": selected_nontech["display_name"]
                     }
                 )
+        else:
+            st.info("No output available")
 
         # GET RESULTS              
         results = st.session_state.get("training_results")
