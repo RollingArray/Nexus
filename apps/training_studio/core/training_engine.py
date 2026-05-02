@@ -25,7 +25,7 @@ from apps.training_studio.models.lr_tfidf import train_lr_tfidf, fit_and_evaluat
 import json
 from sklearn.preprocessing import LabelEncoder
 from shared.config.storage import load_json, save_json
-from shared.config.constants import MODEL_STORAGE_PATH, MODEL_REGISTRY_PATH, TEXT_COLUMNS, TARGET_COLUMN, TEXT_FIELD_NAME
+from shared.config.constants import MODEL_STORAGE_PATH, MODEL_REGISTRY_PATH, TEXT_COLUMNS, TARGET_COLUMN, TEXT_FIELD_NAME, LABELS
 
 def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=None):
 
@@ -117,22 +117,66 @@ def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=N
             "algorithm": algorithm,
             "created_at": timestamp,
 
+            # -----------------------
+            # METRICS
+            # -----------------------
             "metrics": {
                 "accuracy": float(results["accuracy"]),
                 "precision": float(results["precision"]),
                 "recall": float(results["recall"])
             },
 
-            "params": params,
+            # -----------------------
+            # MODEL PARAMS
+            # -----------------------
+            "model_params": {
+                "C": params.get("C"),
+                "max_iter": params.get("max_iter"),
+                "solver": params.get("solver"),
+                "penalty": params.get("penalty", "l2"),
+                "class_weight": params.get("class_weight")
+            },
 
+            # -----------------------
+            # VECTORIZER PARAMS
+            # -----------------------
+            "vectorizer_params": {
+                "max_features": params.get("max_features"),
+                "ngram_range": list(params.get("ngram_range", (1, 2))),
+                "min_df": params.get("min_df"),
+                "stop_words": params.get("use_stopwords")
+            },
+
+            # -----------------------
+            # DATA INFO
+            # -----------------------
             "training_data": dataset_info if dataset_info else {},
 
             "evaluation_info": {
                 "test_size": 0.2,
                 "random_state": 42,
-                "stratified": True
+                "stratified": True,
+                "baseline_threshold": 0.5
             },
 
+            # -----------------------
+            # FEATURE SPACE
+            # -----------------------
+            "feature_space": {
+                "vocab_size": int(len(vectorizer.get_feature_names_out()))
+            },
+
+            # -----------------------
+            # LABELS (SAFE SOURCE)
+            # -----------------------
+            "labels": {
+                "positive": LABELS["POS"],
+                "negative": LABELS["NEG"]
+            },
+
+            # -----------------------
+            # ARTIFACTS
+            # -----------------------
             "artifacts": {
                 "model": "model.pkl",
                 "vectorizer": "vectorizer.pkl",

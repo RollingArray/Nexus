@@ -193,19 +193,33 @@ def render_training_screen():
 
             with st.spinner("Training model..."):
 
+                ngram_map = {
+                    "(1,1)": (1,1),
+                    "(1,2)": (1,2),
+                    "(1,3)": (1,3)
+                }
+
+                class_weight_value = None if class_weight == "none" else "balanced"
+
                 st.session_state["training_results"] = train_model(
                     df=df_combined,
                     algorithm=algo,
                     params={
                         "C": C,
                         "max_iter": max_iter,
-                        "solver": solver
+                        "solver": solver,
+                        "class_weight": class_weight_value,
+                        "max_features": max_features,
+                        "min_df": min_df,
+                        "ngram_range": ngram_map[ngram],
+                        "use_stopwords": use_stopwords
                     },
                     dataset_info={
                         "tech_dataset": selected_tech["display_name"],
                         "nontech_dataset": selected_nontech["display_name"]
                     }
                 )
+        
         else:
             st.info("No output available")
 
