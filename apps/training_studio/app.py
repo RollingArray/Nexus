@@ -1,11 +1,26 @@
 # ============================================================
-# STEP 1: SETUP PROJECT PATH
+# STEP 1: BOOTSTRAP ROOT (MINIMAL)
+# ============================================================
+import sys
+import os
+
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, "../../"))
+
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from shared.config.bootstrap import bootstrap
+
+bootstrap()
+# ============================================================
+# STEP 2: USE SHARED PATH SETUP (OPTIONAL BUT CLEAN)
 # ============================================================
 from shared.config.path_setup import setup_project_path
 setup_project_path()
 
 # ============================================================
-# STEP 2: BOOTSTRAP STORAGE
+# STEP 3: BOOTSTRAP STORAGE
 # ============================================================
 from shared.config.bootstrap import bootstrap
 bootstrap()
