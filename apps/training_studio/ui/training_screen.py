@@ -119,16 +119,72 @@ def render_training_screen():
         # -------------------------------
         st.markdown("### ⚙️ Hyperparameters")
 
-        colA, colB = st.columns(2)
+        # -------------------------------
+        # Model Controls
+        # -------------------------------
+        C = st.slider(
+            "Regularization Strength (C)",
+            0.01, 10.0, 1.0,
+            help="Controls model flexibility. Lower = simpler model (less overfitting), Higher = more complex."
+        )
 
-        with colA:
-            C = st.slider("Regularization (C)", 0.01, 10.0, 1.0)
+        max_iter = st.slider(
+            "Max Iterations",
+            100, 2000, 1000,
+            help="Maximum steps for model training. Increase if training doesn’t converge."
+        )
 
-        with colB:
-            max_iter = st.slider("Max Iterations", 100, 2000, 1000)
+        solver = st.selectbox(
+            "Solver",
+            ["liblinear", "lbfgs"],
+            help="Optimization method. liblinear = stable for small/imbalanced data, lbfgs = faster for larger datasets."
+        )
 
-        solver = st.selectbox("Solver", ["lbfgs", "liblinear"])
+        class_weight = st.selectbox(
+            "Class Weight",
+            ["balanced", "none"],
+            help="Handles imbalance. 'balanced' gives more importance to rare class (Tech Data)."
+        )
 
+        # -------------------------------
+        # Text Vectorization
+        # -------------------------------
+        max_features = st.slider(
+            "Max Features",
+            1000, 10000, 3000,
+            help="Number of words used by the model. Higher = more detail, but can introduce noise."
+        )
+
+        min_df = st.slider(
+            "Min Document Frequency",
+            1, 10, 2,
+            help="Ignores rare words. Higher value removes noise but may lose useful signals."
+        )
+
+        ngram = st.selectbox(
+            "N-gram Range",
+            ["(1,1)", "(1,2)", "(1,3)"],
+            help="Word combinations used. (1,2) captures phrases and usually performs best."
+        )
+
+        use_stopwords = st.checkbox(
+            "Remove Stop Words",
+            value=True,
+            help="Removes common words like 'the', 'is'. Disable if domain terms matter."
+        )
+
+        # -------------------------------
+        # Decision Layer (MOST IMPORTANT)
+        # -------------------------------
+        threshold = st.slider(
+            "Auto Decision Threshold",
+            0.3, 0.95, 0.65,
+            help="Confidence needed to auto-classify as 'No Tech Data'. Higher = safer but fewer automations."
+        )
+
+        # -------------------------------
+        # Train Button
+        # -------------------------------
         train_clicked = st.button("🚀 Train Model")
 
     # ========================================================

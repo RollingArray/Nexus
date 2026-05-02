@@ -41,25 +41,67 @@ NEG_LABEL = LABELS["NEG"]   # "Tech Data" (Review)
 def train_lr_tfidf(X_train_text, X_test_text, y_train, params=None):
     params = params or {}
 
+    # -------------------------
+    # TF-IDF PARAMS
+    # -------------------------
+    max_features = params.get("max_features", 3000)
+    ngram_range = params.get("ngram_range", (1, 2))
+    min_df = params.get("min_df", 2)
+    use_stopwords = params.get("use_stopwords", True)
+
+    stop_words = "english" if use_stopwords else None
+
     vectorizer = TfidfVectorizer(
-        max_features=params.get("max_features", 3000),
-        ngram_range=params.get("ngram_range", (1, 2)),
-        min_df=params.get("min_df", 2),
-        stop_words="english"
+        max_features=max_features,
+        ngram_range=ngram_range,
+        min_df=min_df,
+        stop_words=stop_words
     )
 
-    # ✅ Fit ONLY on training data
+    # -------------------------
+    # TRANSFORM (NO LEAKAGE)
+    # -------------------------
     X_train_vec = vectorizer.fit_transform(X_train_text)
     X_test_vec = vectorizer.transform(X_test_text)
 
+    # -------------------------
+    # MODEL PARAMS
+    # -------------------------
+    C = params.get("C", 1.0)
+    max_iter = params.get("max_iter", 500)
+    solver = params.get("solver", "liblinear")
+    class_weight = params.get("class_weight", "balanced")
+
+    # Handle "none" from UI
+    if class_weight == "none":
+        class_weight = None
+
+    # -------------------------
+    # Solver compatibility (important)
+    # -------------------------
+    # lbfgs does NOT support l1
+    penalty = params.get("penalty", "l2")
+
+    if solver == "liblinear":
+        allowed_penalties = ["l1", "l2"]
+    else:
+        allowed_penalties = ["l2"]
+
+    if penalty not in allowed_penalties:
+        penalty = "l2"
+
     model = LogisticRegression(
-        C=params.get("C", 1.0),
-        max_iter=params.get("max_iter", 500),
-        solver=params.get("solver", "liblinear"),
-        class_weight="balanced",
+        C=C,
+        max_iter=max_iter,
+        solver=solver,
+        class_weight=class_weight,
+        penalty=penalty,
         random_state=42
     )
 
+    # -------------------------
+    # TRAIN
+    # -------------------------
     model.fit(X_train_vec, y_train)
 
     return model, vectorizer, X_train_vec, X_test_vec
