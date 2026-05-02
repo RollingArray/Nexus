@@ -22,10 +22,17 @@ from sklearn.metrics import (
     auc,
     precision_recall_curve
 )
+
 from shared.config.constants import LABELS, LABEL_ORDER
 
-POS_LABEL = LABELS["POS"]   # "No Tech Data"
-NEG_LABEL = LABELS["NEG"]   # "Tech Data"
+
+# ============================================================
+# LABELS
+# ============================================================
+
+POS_LABEL = LABELS["POS"]   # "No Tech Data" (Auto)
+NEG_LABEL = LABELS["NEG"]   # "Tech Data" (Review)
+
 
 # ============================================================
 # TRAIN + VECTORIZE (NO DATA LEAKAGE)
@@ -41,7 +48,7 @@ def train_lr_tfidf(X_train_text, X_test_text, y_train, params=None):
         stop_words="english"
     )
 
-    # ✅ Fit only on training data
+    # ✅ Fit ONLY on training data
     X_train_vec = vectorizer.fit_transform(X_train_text)
     X_test_vec = vectorizer.transform(X_test_text)
 
@@ -65,38 +72,56 @@ def train_lr_tfidf(X_train_text, X_test_text, y_train, params=None):
 def fit_and_evaluate(model, vectorizer, X_train, X_test, y_train, y_test, params=None):
     params = params or {}
 
+    # -------------------------
+    # Predictions
+    # -------------------------
     preds = model.predict(X_test)
     probs = model.predict_proba(X_test)
 
-    nontech_index = list(model.classes_).index(POS_LABEL)
-    nontech_probs = probs[:, nontech_index]
+    pos_index = list(model.classes_).index(POS_LABEL)
+    pos_probs = probs[:, pos_index]
 
-    # ================= METRICS =================
+    # -------------------------
+    # METRICS
+    # -------------------------
     accuracy = accuracy_score(y_test, preds)
 
     precision = precision_score(
-        y_test, preds, pos_label=POS_LABEL, zero_division=0
+        y_test, preds,
+        pos_label=POS_LABEL,
+        zero_division=0
     )
 
     recall = recall_score(
-        y_test, preds, pos_label=POS_LABEL, zero_division=0
+        y_test, preds,
+        pos_label=POS_LABEL,
+        zero_division=0
     )
 
     cm = confusion_matrix(
-        y_test, 
+        y_test,
         preds,
         labels=LABEL_ORDER
     )
 
-    # ================= ROC =================
-    y_binary = (y_test == NEG_LABEL).astype(int)
-    fpr, tpr, _ = roc_curve(y_binary, nontech_probs)
+    # -------------------------
+    # ROC
+    # -------------------------
+    y_binary = (y_test == POS_LABEL).astype(int)
+
+    fpr, tpr, _ = roc_curve(y_binary, pos_probs)
     roc_auc = auc(fpr, tpr)
 
-    # ================= PR =================
-    precision_vals, recall_vals, _ = precision_recall_curve(y_binary, nontech_probs)
+    # -------------------------
+    # PR Curve
+    # -------------------------
+    precision_vals, recall_vals, _ = precision_recall_curve(
+        y_binary, pos_probs
+    )
 
-    # ================= FEATURE IMPORTANCE =================
+    # -------------------------
+    # FEATURE IMPORTANCE
+    # -------------------------
     feature_names = vectorizer.get_feature_names_out()
     coefs = model.coef_[0]
 
@@ -104,18 +129,26 @@ def fit_and_evaluate(model, vectorizer, X_train, X_test, y_train, y_test, params
     top_neg = np.argsort(coefs)[:15]
 
     features = {
-        "drives_nontech": [(feature_names[i], coefs[i]) for i in top_pos[::-1]],
-        "drives_tech": [(feature_names[i], coefs[i]) for i in top_neg]
+        "drives_nontech": [
+            (feature_names[i], round(coefs[i], 4))
+            for i in top_pos[::-1]
+        ],
+        "drives_tech": [
+            (feature_names[i], round(coefs[i], 4))
+            for i in top_neg
+        ]
     }
 
-    # ================= THRESHOLD ANALYSIS =================
-    thresholds = np.linspace(0.5, 0.9, 8)  # aligned with your earlier logic
+    # -------------------------
+    # THRESHOLD ANALYSIS
+    # -------------------------
+    thresholds = np.linspace(0.5, 0.9, 8)
 
     coverage = []
     precision_list = []
 
     for t in thresholds:
-        mask = nontech_probs >= t
+        mask = pos_probs >= t
 
         if mask.sum() == 0:
             coverage.append(0)
@@ -124,19 +157,25 @@ def fit_and_evaluate(model, vectorizer, X_train, X_test, y_train, y_test, params
 
         selected = y_test[mask]
 
-        prec = (selected == NEG_LABEL).mean()
+        # ✅ FIXED: correct label
+        prec = (selected == POS_LABEL).mean()
         cov = mask.sum() / len(y_test)
 
         coverage.append(cov)
         precision_list.append(prec)
 
-    # ================= CONFIDENCE BANDS =================
+    # -------------------------
+    # CONFIDENCE BANDS
+    # -------------------------
     bands = {
-        ">0.85": int((nontech_probs > 0.85).sum()),
-        "0.6–0.85": int(((nontech_probs >= 0.6) & (nontech_probs <= 0.85)).sum()),
-        "<0.6": int((nontech_probs < 0.6).sum())
+        ">0.85": int((pos_probs > 0.85).sum()),
+        "0.6–0.85": int(((pos_probs >= 0.6) & (pos_probs <= 0.85)).sum()),
+        "<0.6": int((pos_probs < 0.6).sum())
     }
 
+    # -------------------------
+    # RETURN
+    # -------------------------
     return {
         "accuracy": accuracy,
         "precision": precision,
@@ -148,7 +187,7 @@ def fit_and_evaluate(model, vectorizer, X_train, X_test, y_train, y_test, params
             "features": features,
             "threshold_curve": (thresholds, coverage, precision_list),
             "confidence_bands": bands,
-            "probabilities": nontech_probs,
+            "probabilities": pos_probs,
             "y_test": y_test
         }
     }

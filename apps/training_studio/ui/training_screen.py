@@ -306,23 +306,35 @@ def render_training_screen():
             # -------------------------
             st.markdown("### Top Drivers of Model Decisions")
 
-            features = results["plots"]["features"]
+            features = results.get("plots", {}).get("features", {})
 
             colA, colB = st.columns(2)
 
             with colA:
                 st.markdown("#### Drives 'No Tech Data'")
-                st.dataframe(
-                    pd.DataFrame(features["positive"], columns=["Word", "Impact"]),
-                    use_container_width=True
-                )
+
+                data = features.get("drives_nontech", [])
+
+                if data:
+                    st.dataframe(
+                        pd.DataFrame(data, columns=["Word", "Impact"]),
+                        use_container_width=True
+                    )
+                else:
+                    st.info("No signals available")
 
             with colB:
                 st.markdown("#### Drives 'Tech Data'")
-                st.dataframe(
-                    pd.DataFrame(features["negative"], columns=["Word", "Impact"]),
-                    use_container_width=True
-                )
+
+                data = features.get("drives_tech", [])
+
+                if data:
+                    st.dataframe(
+                        pd.DataFrame(data, columns=["Word", "Impact"]),
+                        use_container_width=True
+                    )
+                else:
+                    st.info("No signals available")
             
             # -------------------------
             # Threshold Trade-off
