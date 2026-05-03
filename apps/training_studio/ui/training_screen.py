@@ -19,7 +19,13 @@ import numpy as np
 from apps.training_studio.core.dataset_manager import get_datasets
 from apps.training_studio.core.training_engine import train_model
 from shared.config.constants import LABEL_ORDER, LABELS
-
+from apps.training_studio.ui.components.metrics import render_metrics
+from apps.training_studio.ui.components.confusion_matrix import render_confusion_matrix
+from apps.training_studio.ui.components.roc_curve import render_roc_curve
+from apps.training_studio.ui.components.pr_curve import render_pr_curve
+from apps.training_studio.ui.components.feature_importance import render_feature_importance
+from apps.training_studio.ui.components.confidence_distribution import render_confidence_distribution
+from apps.training_studio.ui.components.confidence_bands import render_confidence_bands
 
 # ============================================================
 # MAIN SCREEN
@@ -226,210 +232,17 @@ def render_training_screen():
         # RENDER OUTPUT (persistent)
         if results:
             st.success("Model trained successfully")
+            
             # -------------------------
-            # Metrics
+            # Metrics & Plots
             # -------------------------
-            with st.container():
-                c1, c2, c3 = st.columns(3)
-
-                c1.metric("Accuracy", f"{results['accuracy']*100:.1f}%")
-                c2.metric("Precision", f"{results['precision']*100:.1f}%")
-                c3.metric("Recall", f"{results['recall']*100:.1f}%")
-                st.divider()
-            # -------------------------
-            # Confusion Matrix
-            # -------------------------
-            with st.container():
-                st.markdown("### Confusion Matrix")
-
-                cm = np.array(results["confusion_matrix"])
-                total = cm.sum()
-
-                # -------------------------
-                # Build % + labels
-                # -------------------------
-                percent = (cm / total) * 100
-
-                cell_text = [
-                    [
-                        f"{cm[0][0]}<br>({percent[0][0]:.1f}%)<br>NoTech → NoTech (Safe automation)",
-                        f"{cm[0][1]}<br>({percent[0][1]:.1f}%)<br>NoTech → Tech (Lost automation opportunity)",
-                    ],
-                    [
-                        f"{cm[1][0]}<br>({percent[1][0]:.1f}%)<br>Tech → NoTech (Risk: wrong automation)",
-                        f"{cm[1][1]}<br>({percent[1][1]:.1f}%)<br>Tech → Tech (Correct review)",
-                    ]
-                ]
-
-                # -------------------------
-                # Discrete color map (no gradient)
-                # -------------------------
-                # 1 = good (green), 2 = warning (yellow), 3 = bad (red)
-                color_map = np.array([
-                    [1, 2],   # Row 0: NoTech
-                    [3, 1]    # Row 1: Tech
-                ])
-
-                colorscale = [
-                    [0.0, "#06a004"],   # green
-                    [0.33, "#06a004"],
-                    [0.34, "#be9902"],  # yellow
-                    [0.66, "#be9902"],
-                    [0.67, "#ce1905"],  # red
-                    [1.0, "#ce1905"]
-                ]
-
-                # -------------------------
-                # Plot
-                # -------------------------
-                fig = go.Figure(data=go.Heatmap(
-                    z=color_map,
-                    x=LABEL_ORDER,
-                    y=LABEL_ORDER,
-                    text=cell_text,
-                    texttemplate="%{text}",
-                    textfont={"size": 14, "color": "white"},
-                    colorscale=colorscale,
-                    showscale=False
-                ))
-
-                fig.update_layout(
-                    xaxis_title="Predicted →",
-                    yaxis_title="Actual ↓",
-                    template="plotly_dark",
-                    height=400
-                )
-
-                # IMPORTANT (keep this)
-                fig.update_yaxes(autorange="reversed")
-
-                st.plotly_chart(fig, use_container_width=True)
-                
-                st.divider()
-
-            # -------------------------
-            # ROC Curve
-            # -------------------------
-            with st.container():
-                st.markdown("### ROC Curve")
-
-                fpr, tpr, roc_auc = results["plots"]["roc"]
-
-                fig = go.Figure()
-                fig.add_trace(go.Scatter(x=fpr, y=tpr, mode="lines",
-                                            name=f"AUC = {roc_auc:.2f}"))
-
-                fig.update_layout(
-                    xaxis_title="False Positive Rate",
-                    yaxis_title="True Positive Rate",
-                    template="plotly_dark"
-                )
-
-                st.plotly_chart(fig, use_container_width=True)
-                st.divider()
-
-            # -------------------------
-            # Precision-Recall Curve
-            # -------------------------
-            with st.container():
-                st.markdown("### Precision-Recall Curve")
-
-                precision_vals, recall_vals = results["plots"]["pr"]
-
-                fig = go.Figure()
-                fig.add_trace(go.Scatter(
-                    x=recall_vals,
-                    y=precision_vals,
-                    mode="lines"
-                ))
-
-                fig.update_layout(
-                    xaxis_title="Recall",
-                    yaxis_title="Precision",
-                    template="plotly_dark"
-                )
-
-                st.plotly_chart(fig, use_container_width=True)
-                st.divider()
-
-            # -------------------------
-            # Feature Importance
-            # -------------------------
-            with st.container():
-                st.markdown("### Top Drivers of Model Decisions")
-
-                features = results.get("plots", {}).get("features", {})
-
-                colA, colB = st.columns(2)
-
-                with colA:
-                    st.markdown("#### Drives 'No Tech Data'")
-
-                    data = features.get("drives_nontech", [])
-
-                    if data:
-                        st.dataframe(
-                            pd.DataFrame(data, columns=["Word", "Impact"]),
-                            use_container_width=True
-                        )
-                    else:
-                        st.info("No signals available")
-
-                with colB:
-                    st.markdown("#### Drives 'Tech Data'")
-
-                    data = features.get("drives_tech", [])
-
-                    if data:
-                        st.dataframe(
-                            pd.DataFrame(data, columns=["Word", "Impact"]),
-                            use_container_width=True
-                        )
-                    else:
-                        st.info("No signals available")
-                st.divider()
-
-            # -------------------------
-            # Confidence Distribution
-            # -------------------------
-            with st.container():
-                st.markdown("### Confidence Distribution")
-
-                probs = results["plots"]["probabilities"]
-
-                fig = go.Figure()
-
-                fig.add_trace(go.Histogram(x=probs, nbinsx=20))
-
-                fig.update_layout(
-                    xaxis_title="Confidence",
-                    yaxis_title="Count",
-                    template="plotly_dark"
-                )
-
-                st.plotly_chart(fig, use_container_width=True)
-                st.divider()
-
-            # -------------------------
-            # Confidence Bands
-            # -------------------------
-            with st.container():
-                st.markdown("### Confidence Bands")
-
-                bands = results["plots"]["confidence_bands"]
-
-                fig = go.Figure(data=[
-                    go.Bar(x=list(bands.keys()), y=list(bands.values()))
-                ])
-
-                fig.update_layout(
-                    xaxis_title="Confidence Range",
-                    yaxis_title="Count",
-                    template="plotly_dark"
-                )
-
-                st.plotly_chart(fig, use_container_width=True)
-                st.divider()
+            render_metrics(results)
+            render_confusion_matrix(results["confusion_matrix"])
+            render_roc_curve(results["plots"]["roc"])
+            render_pr_curve(results["plots"]["pr"])
+            render_feature_importance(results["plots"]["features"])
+            render_confidence_distribution(results["plots"]["probabilities"])
+            render_confidence_bands(results["plots"]["confidence_bands"])
 
             # -------------------------
             # Save Model
