@@ -440,5 +440,6 @@ def render_training_screen():
 
                     st.success("Model saved successfully")
                     st.caption(f"Model Saved at folder: {paths['model_dir']}")
+                    st.button("Go to Model Registry", on_click=lambda: st.session_state.update({"page": "Model Registry"}))     
         else:
             st.info("No output available")

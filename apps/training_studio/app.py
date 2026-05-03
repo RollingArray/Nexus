@@ -32,7 +32,7 @@ import streamlit as st
 
 from apps.training_studio.ui.dataset_screen import render_dataset_screen
 from apps.training_studio.ui.training_screen import render_training_screen
-
+from apps.training_studio.ui.model_registry_screen import render_model_registry_screen
 
 # ============================================================
 # PAGE CONFIG
@@ -48,7 +48,7 @@ def render_navigation():
 
     return st.sidebar.radio(
         "Navigate",
-        ["Dataset Studio", "Training Engine"]
+        ["Dataset Studio", "Training Engine", "Model Registry"]
     )
 
 
@@ -64,6 +64,9 @@ def main():
 
     elif page == "Training Engine":
         render_training_screen()
+    
+    elif page == "Model Registry":
+        render_model_registry_screen()
 
 
 if __name__ == "__main__":
