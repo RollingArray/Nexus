@@ -194,6 +194,8 @@ def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=N
             "model_id": model_id,
             "algorithm": algorithm,
             "accuracy": metadata["metrics"]["accuracy"],
+            "precision": metadata["metrics"]["precision"],
+            "recall": metadata["metrics"]["recall"],
             "created_at": timestamp,
             "path": model_dir
         })
