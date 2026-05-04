@@ -107,27 +107,48 @@ def render_model_registry_screen():
 
     model_options = df["model_id"].tolist()
 
-    if len(model_options) < 2:
-        st.info("Need at least 2 models")
-        return
+    # Helper FIRST (move it up)
+    def get_model_path(mid):
+        return df[df["model_id"] == mid].iloc[0]["path"]
 
     colA, colB = st.columns(2)
 
     with colA:
-        model_a = st.selectbox("Model A", model_options, key="model_a")
+        model_a = st.selectbox(
+            "Model A",
+            model_options,
+            index=0
+        )
 
     with colB:
-        model_b = st.selectbox("Model B", model_options, key="model_b")
+        model_b = st.selectbox(
+            "Model B",
+            ["-- Select Model --"] + model_options,
+            index=0
+        )
 
-    def get_model_path(mid):
-        return df[df["model_id"] == mid].iloc[0]["path"]
-
+    # -------------------------
+    # Load Model A (always)
+    # -------------------------
     meta_a = load_metadata(get_model_path(model_a))
-    meta_b = load_metadata(get_model_path(model_b))
 
-    if not meta_a or not meta_b:
-        st.error("Unable to load model metadata")
+    # -------------------------
+    # Load Model B (only if selected)
+    # -------------------------
+    meta_b = None
+
+    if model_b != "-- Select Model --":
+        meta_b = load_metadata(get_model_path(model_b))
+
+    # -------------------------
+    # Validation
+    # -------------------------
+    if not meta_a:
+        st.error("Failed to load Model A")
         return
+
+    if model_a == model_b:
+        st.warning("Select a different model for comparison")
 
     # ========================================================
     # SIDE BY SIDE COMPARISON
@@ -137,7 +158,7 @@ def render_model_registry_screen():
     colA, colB = st.columns(2)
 
     # ===========================
-    # LEFT MODEL
+    # MODEL A
     # ===========================
     with colA:
 
@@ -148,7 +169,6 @@ def render_model_registry_screen():
         plots = meta_a.get("diagnostics")
 
         if plots:
-
             if "confusion_matrix" in plots:
                 render_confusion_matrix(plots["confusion_matrix"])
 
@@ -165,39 +185,63 @@ def render_model_registry_screen():
 
             if "confidence_bands" in plots:
                 render_confidence_bands(plots["confidence_bands"])
-
         else:
             st.info("No diagnostics available")
 
+        with st.expander("📊 Model Details"):
+            st.markdown("### 📂 Training Data")
+            st.json(meta_a.get("training_data", {}))
+
+            c1, c2 = st.columns(2)
+            c1.markdown("### ⚙️ Model Params")
+            c1.json(meta_a.get("model_params", {}))
+
+            c2.markdown("### 🔤 Vectorizer Params")
+            c2.json(meta_a.get("vectorizer_params", {}))
+
+
     # ===========================
-    # RIGHT MODEL
+    # MODEL B
     # ===========================
     with colB:
 
-        st.markdown(f"## 🅱️ {model_b}")
-
-        render_metrics(meta_b["metrics"])
-
-        plots = meta_b.get("diagnostics")
-
-        if plots:
-
-            if "confusion_matrix" in plots:
-                render_confusion_matrix(plots["confusion_matrix"])
-
-            if "roc" in plots:
-                roc = plots["roc"]
-                render_roc_curve((roc["fpr"], roc["tpr"], roc["auc"]))
-
-            if "pr" in plots:
-                pr = plots["pr"]
-                render_pr_curve((pr["precision"], pr["recall"]))
-
-            if "features" in plots:
-                render_feature_importance(plots["features"])
-
-            if "confidence_bands" in plots:
-                render_confidence_bands(plots["confidence_bands"])
-
+        if not meta_b:
+            st.info("Select a model to compare")
         else:
-            st.info("No diagnostics available")
+
+            st.markdown(f"## 🅱️ {model_b}")
+
+            render_metrics(meta_b["metrics"])
+
+            plots = meta_b.get("diagnostics")
+
+            if plots:
+                if "confusion_matrix" in plots:
+                    render_confusion_matrix(plots["confusion_matrix"])
+
+                if "roc" in plots:
+                    roc = plots["roc"]
+                    render_roc_curve((roc["fpr"], roc["tpr"], roc["auc"]))
+
+                if "pr" in plots:
+                    pr = plots["pr"]
+                    render_pr_curve((pr["precision"], pr["recall"]))
+
+                if "features" in plots:
+                    render_feature_importance(plots["features"])
+
+                if "confidence_bands" in plots:
+                    render_confidence_bands(plots["confidence_bands"])
+            else:
+                st.info("No diagnostics available")
+
+            with st.expander("📊 Model Details"):
+                st.markdown("### 📂 Training Data")
+                st.json(meta_b.get("training_data", {}))
+
+                c1, c2 = st.columns(2)
+                c1.markdown("### ⚙️ Model Params")
+                c1.json(meta_b.get("model_params", {}))
+
+                c2.markdown("### 🔤 Vectorizer Params")
+                c2.json(meta_b.get("vectorizer_params", {}))
