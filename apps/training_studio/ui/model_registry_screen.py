@@ -57,6 +57,12 @@ def get_active_model():
 # MAIN UI
 # ============================================================
 
+def update_model_a():
+    st.session_state["model_a"] = st.session_state["model_a_widget"]
+
+def update_model_b():
+    st.session_state["model_b"] = st.session_state["model_b_widget"]
+
 def render_model_registry_screen():
 
     st.title("📦 Model Registry")
@@ -70,7 +76,11 @@ def render_model_registry_screen():
     df = pd.DataFrame(registry)
     df = df.sort_values(by="accuracy", ascending=False).reset_index(drop=True)
 
-    active_model = get_active_model()
+    # Initialize active model in session state
+    if "active_model" not in st.session_state:
+        st.session_state["active_model"] = get_active_model()
+
+    active_model = st.session_state["active_model"]
 
     # ========================================================
     # MODEL LIST
@@ -94,7 +104,7 @@ def render_model_registry_screen():
             else:
                 if c5.button("Set Active", key=f"active_{idx}"):
                     set_active_model(row["model_id"])
-                    st.rerun()
+                    st.session_state["active_model"] = row["model_id"]
 
             # View
             if c6.button("View", key=f"view_{idx}"):
@@ -114,18 +124,38 @@ def render_model_registry_screen():
     colA, colB = st.columns(2)
 
     with colA:
+        # Initialize selection if not set
+        if "model_a" not in st.session_state:
+            st.session_state["model_a"] = model_options[0]
+
+        # Model A dropdown
         model_a = st.selectbox(
             "Model A",
             model_options,
-            index=0
+            index=0,
+            key="model_a_widget",
+            on_change=update_model_a
         )
 
+        # Update session state
+        st.session_state["model_a"] = model_a
+
     with colB:
+        # Model B dropdown (with default option)
+        if "model_a" not in st.session_state:
+            st.session_state["model_a"] = model_options[0]
+
+        # Model B options (exclude Model A)
         model_b = st.selectbox(
             "Model B",
             ["-- Select Model --"] + model_options,
-            index=0
+            index=0,
+            key="model_b_widget",
+            on_change=update_model_b
         )
+
+        # Update session state
+        st.session_state["model_a"] = model_a
 
     # -------------------------
     # Load Model A (always)
