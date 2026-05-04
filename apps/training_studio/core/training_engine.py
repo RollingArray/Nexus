@@ -20,12 +20,14 @@ from datetime import datetime
 import os
 import joblib
 
+from apps.training_studio.ui.components import confusion_matrix
 from shared.config.constants import MODEL_STORAGE_PATH
 from apps.training_studio.models.lr_tfidf import train_lr_tfidf, fit_and_evaluate
 import json
 from sklearn.preprocessing import LabelEncoder
 from shared.config.storage import load_json, save_json
 from shared.config.constants import MODEL_STORAGE_PATH, MODEL_REGISTRY_PATH, TEXT_COLUMNS, TARGET_COLUMN, TEXT_FIELD_NAME, LABELS
+from shared.utils.serializer import dump_json_safe, to_serializable
 
 def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=None):
 
@@ -144,7 +146,7 @@ def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=N
                 "max_features": params.get("max_features"),
                 "ngram_range": list(params.get("ngram_range", (1, 2))),
                 "min_df": params.get("min_df"),
-                "stop_words": params.get("use_stopwords")
+                "stop_words": "english" if params.get("use_stopwords") else None
             },
 
             # -----------------------
@@ -175,6 +177,24 @@ def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=N
             },
 
             # -----------------------
+            # DIAGNOSTICS
+            # -----------------------
+            "diagnostics": to_serializable({
+                "confusion_matrix": results["confusion_matrix"],
+                "roc": {
+                    "fpr": results["plots"]["roc"][0],
+                    "tpr": results["plots"]["roc"][1],
+                    "auc": results["plots"]["roc"][2],
+                },
+                "pr": {
+                    "precision": results["plots"]["pr"][0],
+                    "recall": results["plots"]["pr"][1],
+                },
+                "features": results["plots"]["features"],
+                "confidence_bands": results["plots"]["confidence_bands"]
+            }),
+
+            # -----------------------
             # ARTIFACTS
             # -----------------------
             "artifacts": {
@@ -184,8 +204,7 @@ def train_model(df, algorithm="Logistic Regression", params=None, dataset_info=N
             }
         }
 
-        with open(metadata_path, "w") as f:
-            json.dump(metadata, f, indent=4)
+        dump_json_safe(metadata, metadata_path)
 
         # -------- UPDATE REGISTRY --------
         registry = load_json(MODEL_REGISTRY_PATH)
