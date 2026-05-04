@@ -101,138 +101,103 @@ def render_model_registry_screen():
                 st.session_state["selected_model"] = row["path"]
 
     # ========================================================
-    # MODEL COMPARISON
+    # MODEL SELECTION
     # ========================================================
-    st.markdown("---")
-    st.markdown("## ⚖️ Compare Models")
+    st.markdown("### ⚖️ Compare Models")
 
     model_options = df["model_id"].tolist()
 
-    if len(model_options) >= 2:
-
-        colA, colB = st.columns(2)
-
-        with colA:
-            model_a = st.selectbox("Model A", model_options, key="model_a")
-
-        with colB:
-            model_b = st.selectbox("Model B", model_options, key="model_b")
-
-        def get_model_path(mid):
-            return df[df["model_id"] == mid].iloc[0]["path"]
-
-        meta_a = load_metadata(get_model_path(model_a))
-        meta_b = load_metadata(get_model_path(model_b))
-
-        if meta_a and meta_b:
-
-            st.markdown("### 📊 Metrics Comparison")
-
-            comp_df = pd.DataFrame({
-                "Metric": ["Accuracy", "Precision", "Recall"],
-                "Model A": [
-                    meta_a["metrics"]["accuracy"],
-                    meta_a["metrics"]["precision"],
-                    meta_a["metrics"]["recall"]
-                ],
-                "Model B": [
-                    meta_b["metrics"]["accuracy"],
-                    meta_b["metrics"]["precision"],
-                    meta_b["metrics"]["recall"]
-                ]
-            })
-
-            comp_df["Model A"] = comp_df["Model A"].apply(lambda x: f"{x*100:.2f}%")
-            comp_df["Model B"] = comp_df["Model B"].apply(lambda x: f"{x*100:.2f}%")
-
-            st.dataframe(comp_df, use_container_width=True)
-
-    else:
+    if len(model_options) < 2:
         st.info("Need at least 2 models")
+        return
+
+    colA, colB = st.columns(2)
+
+    with colA:
+        model_a = st.selectbox("Model A", model_options, key="model_a")
+
+    with colB:
+        model_b = st.selectbox("Model B", model_options, key="model_b")
+
+    def get_model_path(mid):
+        return df[df["model_id"] == mid].iloc[0]["path"]
+
+    meta_a = load_metadata(get_model_path(model_a))
+    meta_b = load_metadata(get_model_path(model_b))
+
+    if not meta_a or not meta_b:
+        st.error("Unable to load model metadata")
+        return
 
     # ========================================================
-    # MODEL DETAILS (FULL REUSE)
+    # SIDE BY SIDE COMPARISON
     # ========================================================
-    if "selected_model" in st.session_state:
+    st.markdown("---")
 
-        st.markdown("---")
-        st.markdown("## 📊 Model Details")
+    colA, colB = st.columns(2)
 
-        metadata = load_metadata(st.session_state["selected_model"])
+    # ===========================
+    # LEFT MODEL
+    # ===========================
+    with colA:
 
-        if not metadata:
-            st.error("Metadata not found")
-            return
+        st.markdown(f"## 🅰️ {model_a}")
 
-        # -----------------------
-        # Metrics (reuse)
-        # -----------------------
-        render_metrics({
-            "accuracy": metadata["metrics"]["accuracy"],
-            "precision": metadata["metrics"]["precision"],
-            "recall": metadata["metrics"]["recall"]
-        })
+        render_metrics(meta_a["metrics"])
 
-        # -----------------------
-        # Training Data
-        # -----------------------
-        st.markdown("### 📂 Training Data")
-        st.json(metadata.get("training_data", {}))
-
-        # -----------------------
-        # Params
-        # -----------------------
-        colA, colB = st.columns(2)
-
-        with colA:
-            st.markdown("### ⚙️ Model Params")
-            st.json(metadata.get("model_params", {}))
-
-        with colB:
-            st.markdown("### 🔤 Vectorizer Params")
-            st.json(metadata.get("vectorizer_params", {}))
-
-        # ====================================================
-        # ADVANCED DIAGNOSTICS (if stored)
-        # ====================================================
-        plots = metadata.get("diagnostics")
+        plots = meta_a.get("diagnostics")
 
         if plots:
 
-            st.markdown("---")
-            st.markdown("## 🔍 Model Diagnostics")
-
-            # -------------------------
-            # Confusion Matrix
-            # -------------------------
             if "confusion_matrix" in plots:
                 render_confusion_matrix(plots["confusion_matrix"])
 
-            # -------------------------
-            # ROC Curve
-            # -------------------------
             if "roc" in plots:
                 roc = plots["roc"]
                 render_roc_curve((roc["fpr"], roc["tpr"], roc["auc"]))
 
-            # -------------------------
-            # PR Curve
-            # -------------------------
             if "pr" in plots:
                 pr = plots["pr"]
                 render_pr_curve((pr["precision"], pr["recall"]))
 
-            # -------------------------
-            # Feature Importance
-            # -------------------------
             if "features" in plots:
                 render_feature_importance(plots["features"])
 
-            # -------------------------
-            # Confidence Bands
-            # -------------------------
             if "confidence_bands" in plots:
                 render_confidence_bands(plots["confidence_bands"])
 
         else:
-            st.info("No diagnostics stored for this model")
+            st.info("No diagnostics available")
+
+    # ===========================
+    # RIGHT MODEL
+    # ===========================
+    with colB:
+
+        st.markdown(f"## 🅱️ {model_b}")
+
+        render_metrics(meta_b["metrics"])
+
+        plots = meta_b.get("diagnostics")
+
+        if plots:
+
+            if "confusion_matrix" in plots:
+                render_confusion_matrix(plots["confusion_matrix"])
+
+            if "roc" in plots:
+                roc = plots["roc"]
+                render_roc_curve((roc["fpr"], roc["tpr"], roc["auc"]))
+
+            if "pr" in plots:
+                pr = plots["pr"]
+                render_pr_curve((pr["precision"], pr["recall"]))
+
+            if "features" in plots:
+                render_feature_importance(plots["features"])
+
+            if "confidence_bands" in plots:
+                render_confidence_bands(plots["confidence_bands"])
+
+        else:
+            st.info("No diagnostics available")
