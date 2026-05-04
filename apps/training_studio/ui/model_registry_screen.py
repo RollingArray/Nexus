@@ -87,28 +87,49 @@ def render_model_registry_screen():
     # ========================================================
     st.markdown("### 📋 Available Models")
 
+    # ===========================
+    # HEADER ROW
+    # ===========================
+    header = st.columns([5, 2, 2, 2, 2])
+
+    header[0].markdown("**Model ID**")
+    header[1].markdown("**Algorithm**")
+    header[2].markdown("**Accuracy**")
+    header[3].markdown("**Created At**")
+    header[4].markdown("**Status / Action**")
+
+    # Row separator
+    st.markdown(
+        "<div style='height: 1px; background-color: #444; width: 100%;'></div>",
+        unsafe_allow_html=True
+    )
+
+    # ===========================
+    # DATA ROWS
+    # ===========================
     for idx, row in df.iterrows():
 
-        with st.container():
+        cols = st.columns([5, 2, 2, 2, 2])
 
-            c1, c2, c3, c4, c5, c6 = st.columns([3, 2, 2, 2, 2, 2])
+        cols[0].write(row["model_id"])
+        cols[1].write(row["algorithm"])
+        cols[2].write(f"{row['accuracy']*100:.2f}%")
+        cols[3].write(row["created_at"])
 
-            c1.write(row["model_id"])
-            c2.write(row["algorithm"])
-            c3.write(f"{row['accuracy']*100:.2f}%")
-            c4.write(row["created_at"])
+        # Active / Action
+        if row.get("is_active"):
+            cols[4].markdown("<span style='color:#00c853;'>🟢 ACTIVE</span>", unsafe_allow_html=True)
+        else:
+            if cols[4].button("Set Active", key=f"active_{idx}"):
+                set_active_model(row["model_id"])
+                st.session_state["active_model"] = row["model_id"]
+                st.rerun()
 
-            # Active
-            if row.get("is_active"):
-                c5.success("ACTIVE")
-            else:
-                if c5.button("Set Active", key=f"active_{idx}"):
-                    set_active_model(row["model_id"])
-                    st.session_state["active_model"] = row["model_id"]
-
-            # View
-            if c6.button("View", key=f"view_{idx}"):
-                st.session_state["selected_model"] = row["path"]
+        # Row separator
+        st.markdown(
+            "<div style='height: 1px; background-color: #444; width: 100%;'></div>",
+            unsafe_allow_html=True
+        )
 
     # ========================================================
     # MODEL SELECTION
