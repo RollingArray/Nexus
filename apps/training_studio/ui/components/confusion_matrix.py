@@ -4,6 +4,9 @@ import numpy as np
 from shared.config.constants import LABEL_ORDER
 from apps.training_studio.ui.components.section_title import section_title
 
+# ============================
+# CONFUSION MATRIX
+
 def render_confusion_matrix(cm):
 
     section_title(
@@ -59,3 +62,24 @@ def render_confusion_matrix(cm):
 
     st.plotly_chart(fig, use_container_width=True)
     st.divider()
+
+# ============================
+# RISK METRICS
+# ============================
+def extract_risk_metrics(cm):
+    cm = list(cm)
+
+    correct_auto = cm[0][0]
+    missed_auto = cm[0][1]
+    wrong_auto = cm[1][0]   # 🔥 MOST IMPORTANT
+    correct_review = cm[1][1]
+
+    total = sum(sum(row) for row in cm)
+
+    return {
+        "wrong_auto": wrong_auto,
+        "missed_auto": missed_auto,
+        "correct_auto": correct_auto,
+        "correct_review": correct_review,
+        "risk_pct": (wrong_auto / total) * 100 if total else 0
+    }

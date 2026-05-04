@@ -12,7 +12,7 @@ def render_feature_importance(features):
     colA, colB = st.columns(2)
 
     with colA:
-        st.markdown("#### Drives 'No Tech Data'")
+        st.markdown("###### Drives 'No Tech Data'")
         data = features.get("drives_nontech", [])
         if data:
             st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
@@ -20,7 +20,7 @@ def render_feature_importance(features):
             st.info("No signals")
 
     with colB:
-        st.markdown("#### Drives 'Tech Data'")
+        st.markdown("###### Drives 'Tech Data'")
         data = features.get("drives_tech", [])
         if data:
             st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
