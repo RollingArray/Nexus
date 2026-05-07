@@ -16,16 +16,16 @@ import pandas as pd
 import plotly.graph_objects as go
 import numpy as np
 
-from apps.training_studio.core.dataset_manager import get_datasets
+from apps.dataset_studio.core.dataset_manager import get_datasets
 from apps.training_studio.core.training_engine import train_model
 from shared.config.constants import LABEL_ORDER, LABELS
-from apps.training_studio.ui.components.metrics import render_metrics
-from apps.training_studio.ui.components.confusion_matrix import render_confusion_matrix
-from apps.training_studio.ui.components.roc_curve import render_roc_curve
-from apps.training_studio.ui.components.pr_curve import render_pr_curve
-from apps.training_studio.ui.components.feature_importance import render_feature_importance
-from apps.training_studio.ui.components.confidence_distribution import render_confidence_distribution
-from apps.training_studio.ui.components.confidence_bands import render_confidence_bands
+from shared.ui.components.metrics import render_metrics
+from shared.ui.components.confusion_matrix import render_confusion_matrix
+from shared.ui.components.roc_curve import render_roc_curve
+from shared.ui.components.pr_curve import render_pr_curve
+from shared.ui.components.feature_importance import render_feature_importance
+from shared.ui.components.confidence_distribution import render_confidence_distribution
+from shared.ui.components.confidence_bands import render_confidence_bands
 
 # ============================================================
 # MAIN SCREEN
