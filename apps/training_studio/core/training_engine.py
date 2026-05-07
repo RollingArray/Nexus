@@ -20,7 +20,7 @@ from datetime import datetime
 import os
 import joblib
 
-from apps.training_studio.ui.components import confusion_matrix
+from shared.ui.components import confusion_matrix
 from shared.config.constants import MODEL_STORAGE_PATH
 from apps.training_studio.models.lr_tfidf import train_lr_tfidf, fit_and_evaluate
 import json
