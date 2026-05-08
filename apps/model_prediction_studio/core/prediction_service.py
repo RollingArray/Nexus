@@ -1,0 +1,235 @@
+import os
+import joblib
+import pandas as pd
+
+from apps.model_registry_studio.core.registry_service import (
+    load_registry
+)
+
+from apps.model_prediction_studio.core.prediction_engine import (
+    run_predictions
+)
+
+from shared.utils.serializer import (
+    load_json
+)
+
+
+# ============================================================
+# GET ACTIVE MODEL
+# ============================================================
+
+def get_active_model():
+
+    registry = load_registry()
+
+    for model in registry:
+
+        if model.get("is_active"):
+
+            return model
+
+    return None
+
+
+# ============================================================
+# LOAD ACTIVE MODEL ARTIFACTS
+# ============================================================
+
+def load_active_model_artifacts():
+
+    active_model = get_active_model()
+
+    if not active_model:
+
+        raise Exception(
+            "No active model configured"
+        )
+
+    model_path = active_model["path"]
+
+    # ========================================================
+    # FILE PATHS
+    # ========================================================
+
+    model_file = os.path.join(
+        model_path,
+        "model.pkl"
+    )
+
+    vectorizer_file = os.path.join(
+        model_path,
+        "vectorizer.pkl"
+    )
+
+    metadata_file = os.path.join(
+        model_path,
+        "metadata.json"
+    )
+
+    # ========================================================
+    # VALIDATE FILES
+    # ========================================================
+
+    required_files = [
+        model_file,
+        vectorizer_file,
+        metadata_file
+    ]
+
+    for file in required_files:
+
+        if not os.path.exists(file):
+
+            raise FileNotFoundError(
+                f"Missing artifact: {file}"
+            )
+
+    # ========================================================
+    # LOAD ARTIFACTS
+    # ========================================================
+
+    model = joblib.load(
+        model_file
+    )
+
+    vectorizer = joblib.load(
+        vectorizer_file
+    )
+
+    metadata = load_json(
+        metadata_file
+    )
+
+    # ========================================================
+    # DEPLOYMENT CONFIG
+    # ========================================================
+
+    deployment_config = metadata.get(
+        "deployment_config",
+        {}
+    )
+
+    threshold = deployment_config.get(
+        "threshold",
+        0.85
+    )
+
+    # ========================================================
+    # RETURN
+    # ========================================================
+
+    return {
+
+        "model": model,
+
+        "vectorizer": vectorizer,
+
+        "metadata": metadata,
+
+        "threshold": threshold,
+
+        "model_id": active_model["model_id"],
+
+        "model_path": model_path
+    }
+
+
+# ============================================================
+# EXECUTE PREDICTION PIPELINE
+# ============================================================
+
+def execute_prediction_pipeline(
+    df,
+    text_columns
+):
+
+    # ========================================================
+    # LOAD ARTIFACTS
+    # ========================================================
+
+    artifacts = (
+        load_active_model_artifacts()
+    )
+
+    model = artifacts["model"]
+
+    vectorizer = artifacts["vectorizer"]
+
+    threshold = artifacts["threshold"]
+
+    metadata = artifacts["metadata"]
+
+    model_id = artifacts["model_id"]
+
+    # ========================================================
+    # RUN INFERENCE
+    # ========================================================
+
+    prediction_results = run_predictions(
+        model=model,
+        vectorizer=vectorizer,
+        df=df,
+        text_columns=text_columns,
+        threshold=threshold
+    )
+
+    # ========================================================
+    # RESULT DATAFRAME
+    # ========================================================
+
+    result_df = prediction_results["results"]
+
+    # ========================================================
+    # SUMMARY
+    # ========================================================
+
+    summary = {
+
+        "total_records":
+            len(result_df),
+
+        "auto_classified":
+            int(
+                (
+                    result_df["Action"]
+                    == "Auto Process"
+                ).sum()
+            ),
+
+        "review_required":
+            int(
+                (
+                    result_df["Action"]
+                    == "Needs Review"
+                ).sum()
+            ),
+
+        "avg_confidence":
+            round(
+                result_df["Confidence"].mean(),
+                4
+            ),
+
+        "threshold":
+            threshold,
+
+        "model_id":
+            model_id
+    }
+
+    # ========================================================
+    # RETURN
+    # ========================================================
+
+    return {
+
+        "results":
+            result_df,
+
+        "summary":
+            summary,
+
+        "metadata":
+            metadata
+    }
