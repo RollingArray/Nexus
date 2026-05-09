@@ -142,10 +142,18 @@ def render_prediction_upload():
         # RETURN
         # ====================================================
 
+        base_filename = (
+            selected_dataset_name
+            .split(".")[0]
+        )
+
         return {
 
             "selected_dataset_name":
                 selected_dataset_name,
+
+            "base_filename":
+                base_filename,
 
             "df":
                 df_prediction,

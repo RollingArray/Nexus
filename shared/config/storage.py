@@ -1,5 +1,6 @@
 import json
 import os
+import io
 
 
 def load_json(path):
@@ -32,3 +33,20 @@ def save_json(path, data):
 
     with open(path, "w") as f:
         json.dump(data, f, indent=4)
+
+# ============================================================
+# DATAFRAME TO CSV
+# ============================================================
+
+def dataframe_to_csv(
+    df
+):
+
+    output = io.StringIO()
+
+    df.to_csv(
+        output,
+        index=False
+    )
+
+    return output.getvalue()

@@ -88,6 +88,10 @@ def render_prediction_screen():
 
     df = upload_config["df"]
 
+    base_filename = (
+        upload_config["base_filename"]
+    )
+        
     text_columns = (
         upload_config["text_columns"]
     )
@@ -148,5 +152,6 @@ def render_prediction_screen():
 
     render_prediction_results_table(
         df=results_df,
-        selected_columns=text_columns
+        selected_columns=text_columns,
+        base_filename=base_filename
     )

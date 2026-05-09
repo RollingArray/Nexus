@@ -5,6 +5,14 @@ from shared.ui.components.section_title import (
     section_title
 )
 
+from shared.config.storage import (
+    dataframe_to_csv
+)
+
+from shared.utils.datetime_utils import (
+    get_current_timestamp
+)   
+
 
 # ============================================================
 # FILTER RESULTS
@@ -64,7 +72,8 @@ def apply_prediction_filters(
 
 def render_prediction_results_table(
     df,
-    selected_columns
+    selected_columns,
+    base_filename
 ):
 
     with st.container(border=True):
@@ -179,6 +188,25 @@ def render_prediction_results_table(
         )
 
         # ====================================================
+        # DOWNLOAD FULL RESULTS
+        # ====================================================
+
+        csv_full = dataframe_to_csv(
+            filtered_df
+        )
+
+        st.download_button(
+            label="⬇️ Download Prediction Results",
+            data=csv_full,
+            file_name=(
+                f"{base_filename}"
+                f"_prediction_results_{get_current_timestamp()}.csv"
+            ),
+            mime="text/csv",
+            key="download_prediction_results"
+        )
+
+        # ====================================================
         # SORT
         # ====================================================
 
@@ -232,3 +260,19 @@ def render_prediction_results_table(
                     use_container_width=True,
                     height=300
                 )
+            csv_review = dataframe_to_csv(
+                review_df
+            )
+
+             
+                
+            st.download_button(
+                label="⬇️ Download Review Queue",
+                data=csv_review,
+                file_name=(
+                    f"{base_filename}"
+                    f"_review_queue_{get_current_timestamp()}.csv"
+                ),
+                mime="text/csv",
+                key="download_review_queue"
+            )
