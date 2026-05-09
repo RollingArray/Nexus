@@ -17,7 +17,7 @@ def render_prediction_summary(
 
         section_title(
             "📊 Prediction Summary",
-            "Operational summary of runtime AI classification."
+            "Operational runtime AI classification summary."
         )
 
         # ====================================================
@@ -32,18 +32,18 @@ def render_prediction_summary(
         )
 
         c2.metric(
-            "Auto Process",
-            summary["auto_classified"]
+            "Predicted as No Tech Fields",
+            summary["predicted_nontech"]
         )
 
         c3.metric(
-            "Needs Review",
-            summary["review_required"]
+            "Predicted as Tech Fields (Needs Review)",
+            summary["predicted_tech"]
         )
 
         c4.metric(
-            "Avg Confidence",
-            f"{summary['avg_confidence']:.2f}"
+            "Avg No Tech Confidence",
+            f"{summary['avg_confidence']:.1f}%"
         )
 
         st.divider()
@@ -52,9 +52,9 @@ def render_prediction_summary(
         # DEPLOYMENT INFO
         # ====================================================
 
-        c1, c2 = st.columns(2)
+        c1, c2, c3 = st.columns(3)
 
-        c1.info(
+        c1.success(
             f"""
             Active Model
 
@@ -70,24 +70,73 @@ def render_prediction_summary(
             """
         )
 
+        c3.info(
+            f"""
+            Runtime
+
+            {summary['runtime_seconds']} sec
+            """
+        )
+
         # ====================================================
-        # AUTOMATION RATE
+        # AUTOMATION COVERAGE
         # ====================================================
 
-        automation_rate = (
+        automation_pct = (
             (
-                summary["auto_classified"]
+                summary["predicted_nontech"]
                 / summary["total_records"]
             ) * 100
         )
 
         st.progress(
-            automation_rate / 100
+            automation_pct / 100
         )
 
         st.caption(
             f"""
-            Automation Coverage:
-            {automation_rate:.2f}%
+            {automation_pct:.2f}% of records are predicted safe
+            for automatic processing.
             """
         )
+
+        # ====================================================
+        # REVIEW LOAD
+        # ====================================================
+
+        review_pct = (
+            (
+                summary["predicted_tech"]
+                / summary["total_records"]
+            ) * 100
+        )
+
+        if review_pct <= 20:
+
+            st.success(
+                f"""
+                Review Load: {review_pct:.2f}%
+
+                Most records are eligible for automation.
+                """
+            )
+
+        elif review_pct <= 40:
+
+            st.warning(
+                f"""
+                Review Load: {review_pct:.2f}%
+
+                Moderate number of records require review.
+                """
+            )
+
+        else:
+
+            st.error(
+                f"""
+                Review Load: {review_pct:.2f}%
+
+                High manual review workload detected.
+                """
+            )

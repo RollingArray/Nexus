@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 
 from shared.ui.components.section_title import (
-    render_section_title
+    section_title
 )
 
 
@@ -27,11 +27,8 @@ def render_prediction_upload():
 
     with st.container(border=True):
 
-        render_section_title(
-            "📂 Prediction Dataset"
-        )
-
-        st.caption(
+        section_title(
+            "📂 Prediction Dataset",
             "Upload one or more datasets for runtime AI classification."
         )
 

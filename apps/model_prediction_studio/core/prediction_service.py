@@ -189,7 +189,7 @@ def execute_prediction_pipeline(
         "total_records":
             len(result_df),
 
-        "auto_classified":
+        "predicted_nontech":
             int(
                 (
                     result_df["Action"]
@@ -197,7 +197,7 @@ def execute_prediction_pipeline(
                 ).sum()
             ),
 
-        "review_required":
+        "predicted_tech":
             int(
                 (
                     result_df["Action"]
@@ -207,15 +207,20 @@ def execute_prediction_pipeline(
 
         "avg_confidence":
             round(
-                result_df["Confidence"].mean(),
-                4
+                (
+                    result_df["Confidence"].mean()
+                ) * 100,
+                2
             ),
 
         "threshold":
             threshold,
 
         "model_id":
-            model_id
+            model_id,
+
+        "runtime_seconds":
+            0
     }
 
     # ========================================================
