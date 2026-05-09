@@ -31,6 +31,8 @@ def render_threshold_impact(
 
         automation_rates = []
 
+        manual_review_rates = []
+
         total = len(confidences)
 
         for threshold in thresholds:
@@ -40,12 +42,24 @@ def render_threshold_impact(
                 >= threshold
             ).sum()
 
+            review_count = (
+                total - auto_count
+            )
+
             automation_pct = (
                 auto_count / total
             ) * 100
 
+            review_pct = (
+                review_count / total
+            ) * 100
+
             automation_rates.append(
                 automation_pct
+            )
+
+            manual_review_rates.append(
+                review_pct
             )
 
         # ====================================================
@@ -65,6 +79,20 @@ def render_threshold_impact(
                 mode="lines+markers",
 
                 name="Automation Coverage"
+            )
+        )
+
+        fig.add_trace(
+
+            go.Scatter(
+
+                x=thresholds * 100,
+
+                y=manual_review_rates,
+
+                mode="lines+markers",
+
+                name="Manual Review Load"
             )
         )
 
@@ -109,6 +137,7 @@ def render_threshold_impact(
         st.info(
             """
             Higher thresholds reduce automation coverage
-            but improve operational safety.
+            but increase manual review workload and improve
+            operational safety.
             """
         )
