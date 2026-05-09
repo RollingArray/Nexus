@@ -157,3 +157,109 @@ def run_predictions(
         "predictions":
             predictions
     }
+
+# ============================================================
+# ROI CALCULATIONS
+# ============================================================
+
+def calculate_roi(
+    total_records,
+    predicted_nontech,
+    predicted_tech,
+    avg_review_seconds,
+    sme_hourly_rate,
+    monthly_volume
+):
+
+    # ========================================================
+    # BASELINE REVIEW EFFORT
+    # ========================================================
+
+    baseline_total_seconds = (
+        total_records
+        * avg_review_seconds
+    )
+
+    baseline_hours = (
+        baseline_total_seconds / 3600
+    )
+
+    # ========================================================
+    # AI-ASSISTED REVIEW EFFORT
+    # ========================================================
+
+    assisted_total_seconds = (
+        predicted_tech
+        * avg_review_seconds
+    )
+
+    assisted_hours = (
+        assisted_total_seconds / 3600
+    )
+
+    # ========================================================
+    # HOURS SAVED
+    # ========================================================
+
+    hours_saved = (
+        baseline_hours
+        - assisted_hours
+    )
+
+    # ========================================================
+    # SAVINGS
+    # ========================================================
+
+    savings_per_batch = (
+        hours_saved
+        * sme_hourly_rate
+    )
+
+    monthly_savings = (
+        savings_per_batch
+        * monthly_volume
+    )
+
+    yearly_savings = (
+        monthly_savings
+        * 12
+    )
+
+    # ========================================================
+    # REVIEW REDUCTION
+    # ========================================================
+
+    review_reduction_pct = (
+        (
+            predicted_nontech
+            / total_records
+        ) * 100
+    )
+
+    # ========================================================
+    # RETURN
+    # ========================================================
+
+    return {
+
+        "baseline_hours":
+            round(baseline_hours, 2),
+
+        "assisted_hours":
+            round(assisted_hours, 2),
+
+        "hours_saved":
+            round(hours_saved, 2),
+
+        "savings_per_batch":
+            round(savings_per_batch, 2),
+
+        "monthly_savings":
+            round(monthly_savings, 2),
+
+        "yearly_savings":
+            round(yearly_savings, 2),
+
+        "review_reduction_pct":
+            round(review_reduction_pct, 2)
+    }
