@@ -58,52 +58,6 @@ def apply_prediction_filters(
 
     return filtered_df
 
-
-# ============================================================
-# COLOR ACTIONS
-# ============================================================
-
-def style_action_column(val):
-
-    if val == "Auto Process":
-
-        return (
-            "color: #00c853; "
-            "font-weight: bold;"
-        )
-
-    return (
-        "color: #ff5252; "
-        "font-weight: bold;"
-    )
-
-
-# ============================================================
-# COLOR CONFIDENCE
-# ============================================================
-
-def style_confidence(val):
-
-    if val >= 90:
-
-        return (
-            "color: #00c853; "
-            "font-weight: bold;"
-        )
-
-    elif val >= 70:
-
-        return (
-            "color: #ffd600; "
-            "font-weight: bold;"
-        )
-
-    return (
-        "color: #ff5252; "
-        "font-weight: bold;"
-    )
-
-
 # ============================================================
 # RESULTS TABLE
 # ============================================================
@@ -115,7 +69,7 @@ def render_prediction_results_table(
 
     with st.container(border=True):
 
-        render_section_title(
+        section_title(
             "📋 Prediction Results",
             "Runtime AI classification results."
         )
@@ -234,31 +188,22 @@ def render_prediction_results_table(
         )
 
         # ====================================================
-        # STYLING
+        # FORMAT CONFIDENCE
         # ====================================================
 
-        styled_df = (
-            filtered_df.style
-            .map(
-                style_action_column,
-                subset=["Action"]
-            )
-            .map(
-                style_confidence,
-                subset=["Confidence"]
-            )
-            .format({
-                "Confidence":
-                    "{:.1f}%"
-            })
+        filtered_df["Confidence"] = (
+            filtered_df["Confidence"]
+            .astype(str)
+            + "%"
         )
+
 
         # ====================================================
         # DISPLAY TABLE
         # ====================================================
 
         st.dataframe(
-            styled_df,
+            filtered_df,
             use_container_width=True,
             height=550
         )
