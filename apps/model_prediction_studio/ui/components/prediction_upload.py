@@ -2,8 +2,21 @@ import streamlit as st
 import pandas as pd
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
+
+
+# ============================================================
+# LOAD FILE
+# ============================================================
+
+def load_uploaded_file(file):
+
+    if file.name.endswith(".xlsx"):
+
+        return pd.read_excel(file)
+
+    return pd.read_csv(file)
 
 
 # ============================================================
@@ -14,9 +27,12 @@ def render_prediction_upload():
 
     with st.container(border=True):
 
-        section_title(
-            "📂 Prediction Dataset",
-            "Upload datasets for runtime AI classification."
+        render_section_title(
+            "📂 Prediction Dataset"
+        )
+
+        st.caption(
+            "Upload one or more datasets for runtime AI classification."
         )
 
         # ====================================================
@@ -35,33 +51,18 @@ def render_prediction_upload():
             return None
 
         # ====================================================
-        # LOAD FILES
+        # LOAD DATASETS
         # ====================================================
 
-        dfs = []
+        datasets = {}
 
         for file in uploaded_files:
 
             try:
 
-                if file.name.endswith(".xlsx"):
+                df = load_uploaded_file(file)
 
-                    df_temp = pd.read_excel(
-                        file
-                    )
-
-                else:
-
-                    df_temp = pd.read_csv(
-                        file
-                    )
-
-                # Add source tracking
-                df_temp["Source File"] = (
-                    file.name
-                )
-
-                dfs.append(df_temp)
+                datasets[file.name] = df
 
             except Exception as e:
 
@@ -69,24 +70,31 @@ def render_prediction_upload():
                     f"Error reading {file.name}: {e}"
                 )
 
-        if not dfs:
+        if not datasets:
 
             return None
 
         # ====================================================
-        # COMBINE DATASETS
+        # DATASET SELECTION
         # ====================================================
 
-        df_prediction = pd.concat(
-            dfs,
-            ignore_index=True
+        selected_dataset_name = st.selectbox(
+            "Select Dataset",
+            options=list(datasets.keys()),
+            key="selected_prediction_dataset"
         )
+
+        df_prediction = datasets[
+            selected_dataset_name
+        ]
 
         # ====================================================
         # PREVIEW
         # ====================================================
 
-        st.markdown("### 👀 Dataset Preview")
+        st.markdown(
+            "### 👀 Dataset Preview"
+        )
 
         st.dataframe(
             df_prediction.head(),
@@ -94,7 +102,7 @@ def render_prediction_upload():
         )
 
         # ====================================================
-        # DATASET SUMMARY
+        # SUMMARY
         # ====================================================
 
         c1, c2 = st.columns(2)
@@ -138,6 +146,9 @@ def render_prediction_upload():
         # ====================================================
 
         return {
+
+            "selected_dataset_name":
+                selected_dataset_name,
 
             "df":
                 df_prediction,

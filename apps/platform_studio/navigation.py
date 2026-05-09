@@ -37,9 +37,9 @@ from apps.model_validation_studio.ui.validation_screen import (
 # ============================================================
 
 # Future
-# from apps.model_prediction_studio.ui.prediction_screen import (
-#     render_prediction_screen
-# )
+from apps.model_prediction_studio.ui.prediction_screen import (
+     render_prediction_screen
+)
 
 
 # ============================================================
@@ -61,8 +61,8 @@ PAGES = {
         render_validation_screen,
 
     # Future
-    # "Model Prediction Studio":
-    #     render_prediction_screen
+    "Model Prediction Studio":
+        render_prediction_screen
 }
 
 

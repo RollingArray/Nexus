@@ -10,7 +10,7 @@ from apps.model_prediction_studio.core.prediction_engine import (
     run_predictions
 )
 
-from shared.utils.serializer import (
+from shared.config.storage import (
     load_json
 )
 
