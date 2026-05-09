@@ -27,6 +27,14 @@ from shared.ui.components.section_title import (
     section_title
 )
 
+from shared.ui.components.confidence_distribution import (
+    render_confidence_distribution
+)
+
+from shared.ui.components.threshold_impact import (
+    render_threshold_impact
+)
+
 
 # ============================================================
 # MAIN SCREEN
@@ -164,12 +172,25 @@ def render_prediction_screen():
                 "Running predictions..."
             ):
 
+                import time
+
+                start_time = time.time()
+
                 prediction_results = (
                     execute_prediction_pipeline(
                         df=df,
                         text_columns=text_columns
                     )
                 )
+
+                runtime_seconds = round(
+                    time.time() - start_time,
+                    2
+                )
+
+                prediction_results["summary"][
+                    "runtime_seconds"
+                ] = runtime_seconds
 
             save_prediction_results(
                 prediction_results
@@ -201,6 +222,23 @@ def render_prediction_screen():
 
     render_prediction_summary(
         summary
+    )
+
+    # ========================================================
+    # VISUALS
+    # ========================================================
+
+    confidences = (
+        results_df["Confidence"]
+    )
+
+    render_confidence_distribution(
+        confidences
+    )
+
+    render_threshold_impact(
+        confidences=confidences,
+        current_threshold=summary["threshold"]
     )
 
     # ========================================================

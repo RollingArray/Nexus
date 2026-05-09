@@ -1,0 +1,114 @@
+import streamlit as st
+import plotly.graph_objects as go
+import numpy as np
+
+from shared.ui.components.section_title import (
+    section_title
+)
+
+
+# ============================================================
+# THRESHOLD IMPACT
+# ============================================================
+
+def render_threshold_impact(
+    confidences,
+    current_threshold
+):
+
+    with st.container(border=True):
+
+        section_title(
+            "🎯 Threshold Impact",
+            "Impact of deployment threshold on automation coverage."
+        )
+
+        thresholds = np.arange(
+            0.01,
+            1.01,
+            0.05
+        )
+
+        automation_rates = []
+
+        total = len(confidences)
+
+        for threshold in thresholds:
+
+            auto_count = (
+                np.array(confidences)
+                >= threshold
+            ).sum()
+
+            automation_pct = (
+                auto_count / total
+            ) * 100
+
+            automation_rates.append(
+                automation_pct
+            )
+
+        # ====================================================
+        # PLOT
+        # ====================================================
+
+        fig = go.Figure()
+
+        fig.add_trace(
+
+            go.Scatter(
+
+                x=thresholds * 100,
+
+                y=automation_rates,
+
+                mode="lines+markers",
+
+                name="Automation Coverage"
+            )
+        )
+
+        # ====================================================
+        # CURRENT THRESHOLD
+        # ====================================================
+
+        fig.add_vline(
+
+            x=current_threshold * 100,
+
+            line_dash="dash",
+
+            annotation_text=(
+                f"Current Threshold "
+                f"({current_threshold:.2f})"
+            )
+        )
+
+        fig.update_layout(
+
+            template="plotly_dark",
+
+            xaxis_title="Threshold (%)",
+
+            yaxis_title=(
+                "Automation Coverage (%)"
+            ),
+
+            height=400
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
+        # ====================================================
+        # INSIGHT
+        # ====================================================
+
+        st.info(
+            """
+            Higher thresholds reduce automation coverage
+            but improve operational safety.
+            """
+        )
