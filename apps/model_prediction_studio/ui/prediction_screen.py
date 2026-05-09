@@ -208,5 +208,6 @@ def render_prediction_screen():
     # ========================================================
 
     render_prediction_results_table(
-        results_df
+        df=results_df,
+        selected_columns=text_columns
     )

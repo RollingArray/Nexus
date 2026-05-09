@@ -13,7 +13,9 @@ from shared.ui.components.section_title import (
 def apply_prediction_filters(
     df,
     action_filter,
-    min_confidence
+    min_confidence,
+    search_column,
+    search_value
 ):
 
     filtered_df = df.copy()
@@ -38,7 +40,68 @@ def apply_prediction_filters(
         >= min_confidence
     ]
 
+    # ========================================================
+    # SEARCH FILTER
+    # ========================================================
+
+    if search_column and search_value:
+
+        filtered_df = filtered_df[
+            filtered_df[search_column]
+            .astype(str)
+            .str.contains(
+                search_value,
+                case=False,
+                na=False
+            )
+        ]
+
     return filtered_df
+
+
+# ============================================================
+# COLOR ACTIONS
+# ============================================================
+
+def style_action_column(val):
+
+    if val == "Auto Process":
+
+        return (
+            "color: #00c853; "
+            "font-weight: bold;"
+        )
+
+    return (
+        "color: #ff5252; "
+        "font-weight: bold;"
+    )
+
+
+# ============================================================
+# COLOR CONFIDENCE
+# ============================================================
+
+def style_confidence(val):
+
+    if val >= 90:
+
+        return (
+            "color: #00c853; "
+            "font-weight: bold;"
+        )
+
+    elif val >= 70:
+
+        return (
+            "color: #ffd600; "
+            "font-weight: bold;"
+        )
+
+    return (
+        "color: #ff5252; "
+        "font-weight: bold;"
+    )
 
 
 # ============================================================
@@ -46,12 +109,13 @@ def apply_prediction_filters(
 # ============================================================
 
 def render_prediction_results_table(
-    df
+    df,
+    selected_columns
 ):
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "📋 Prediction Results",
             "Runtime AI classification results."
         )
@@ -77,23 +141,77 @@ def render_prediction_results_table(
         with c2:
 
             min_confidence = st.slider(
-                "Minimum Confidence",
-                min_value=0.0,
-                max_value=1.0,
-                value=0.0,
-                step=0.01,
+                "Minimum Confidence (%)",
+                min_value=0,
+                max_value=100,
+                value=0,
+                step=1,
                 key="prediction_conf_filter"
             )
 
         # ====================================================
-        # APPLY FILTERS
+        # SEARCH
+        # ====================================================
+
+        st.markdown(
+            "### 🔍 Search Records"
+        )
+
+        s1, s2 = st.columns(2)
+
+        with s1:
+
+            search_column = st.selectbox(
+                "Search Column",
+                options=selected_columns,
+                key="prediction_search_column"
+            )
+
+        with s2:
+
+            search_value = st.text_input(
+                "Search Value",
+                key="prediction_search_value"
+            )
+
+        # ====================================================
+        # FORMAT CONFIDENCE
+        # ====================================================
+
+        df_display = df.copy()
+
+        df_display["Confidence"] = (
+            df_display["Confidence"] * 100
+        ).round(1)
+
+        # ====================================================
+        # FILTER
         # ====================================================
 
         filtered_df = apply_prediction_filters(
-            df=df,
+            df=df_display,
             action_filter=action_filter,
-            min_confidence=min_confidence
+            min_confidence=min_confidence,
+            search_column=search_column,
+            search_value=search_value
         )
+
+        # ====================================================
+        # DISPLAY COLUMNS
+        # ====================================================
+
+        display_columns = (
+            selected_columns
+            + [
+                "Prediction",
+                "Confidence",
+                "Action"
+            ]
+        )
+
+        filtered_df = filtered_df[
+            display_columns
+        ]
 
         # ====================================================
         # SUMMARY
@@ -107,7 +225,7 @@ def render_prediction_results_table(
         )
 
         # ====================================================
-        # SORTING
+        # SORT
         # ====================================================
 
         filtered_df = filtered_df.sort_values(
@@ -116,13 +234,33 @@ def render_prediction_results_table(
         )
 
         # ====================================================
-        # DISPLAY
+        # STYLING
+        # ====================================================
+
+        styled_df = (
+            filtered_df.style
+            .map(
+                style_action_column,
+                subset=["Action"]
+            )
+            .map(
+                style_confidence,
+                subset=["Confidence"]
+            )
+            .format({
+                "Confidence":
+                    "{:.1f}%"
+            })
+        )
+
+        # ====================================================
+        # DISPLAY TABLE
         # ====================================================
 
         st.dataframe(
-            filtered_df,
+            styled_df,
             use_container_width=True,
-            height=500
+            height=550
         )
 
         # ====================================================
@@ -141,10 +279,11 @@ def render_prediction_results_table(
             ):
 
                 st.caption(
-                    "Items requiring manual review."
+                    "Records predicted as technical fields requiring manual review."
                 )
 
                 st.dataframe(
                     review_df,
-                    use_container_width=True
+                    use_container_width=True,
+                    height=300
                 )
