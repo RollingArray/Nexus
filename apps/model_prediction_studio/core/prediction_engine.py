@@ -158,25 +158,30 @@ def run_predictions(
             predictions
     }
 
+
 # ============================================================
-# ROI CALCULATIONS
+# ROI / OPERATIONAL EFFICIENCY CALCULATIONS
 # ============================================================
 
 def calculate_roi(
-    total_records,
-    predicted_nontech,
-    predicted_tech,
+
+    monthly_field_volume,
+
+    review_queue_pct,
+
     avg_review_seconds,
+
     sme_hourly_rate,
-    monthly_volume
+
+    audit_sampling_pct
 ):
 
     # ========================================================
-    # BASELINE REVIEW EFFORT
+    # BASELINE MANUAL REVIEW
     # ========================================================
 
     baseline_total_seconds = (
-        total_records
+        monthly_field_volume
         * avg_review_seconds
     )
 
@@ -184,12 +189,61 @@ def calculate_roi(
         baseline_total_seconds / 3600
     )
 
+    baseline_cost = (
+        baseline_hours
+        * sme_hourly_rate
+    )
+
+    # ========================================================
+    # AUTO + REVIEW SPLIT
+    # ========================================================
+
+    review_pct = (
+        review_queue_pct / 100
+    )
+
+    auto_pct = (
+        1 - review_pct
+    )
+
+    # ========================================================
+    # FIELD DISTRIBUTION
+    # ========================================================
+
+    auto_fields = (
+        monthly_field_volume
+        * auto_pct
+    )
+
+    review_fields = (
+        monthly_field_volume
+        * review_pct
+    )
+
+    # ========================================================
+    # AUDIT SAMPLING
+    # ========================================================
+
+    audit_fields = (
+        auto_fields
+        * (audit_sampling_pct / 100)
+    )
+
+    # ========================================================
+    # AI-ASSISTED REVIEW FIELDS
+    # ========================================================
+
+    assisted_review_fields = (
+        review_fields
+        + audit_fields
+    )
+
     # ========================================================
     # AI-ASSISTED REVIEW EFFORT
     # ========================================================
 
     assisted_total_seconds = (
-        predicted_tech
+        assisted_review_fields
         * avg_review_seconds
     )
 
@@ -197,8 +251,13 @@ def calculate_roi(
         assisted_total_seconds / 3600
     )
 
+    assisted_cost = (
+        assisted_hours
+        * sme_hourly_rate
+    )
+
     # ========================================================
-    # HOURS SAVED
+    # SAVINGS
     # ========================================================
 
     hours_saved = (
@@ -206,23 +265,35 @@ def calculate_roi(
         - assisted_hours
     )
 
-    # ========================================================
-    # SAVINGS
-    # ========================================================
-
-    savings_per_batch = (
-        hours_saved
-        * sme_hourly_rate
-    )
-
     monthly_savings = (
-        savings_per_batch
-        * monthly_volume
+        baseline_cost
+        - assisted_cost
     )
 
     yearly_savings = (
         monthly_savings
         * 12
+    )
+
+    five_year_savings = (
+        yearly_savings
+        * 5
+    )
+
+    # ========================================================
+    # 5-YEAR COSTS
+    # ========================================================
+
+    five_year_manual_cost = (
+        baseline_cost
+        * 12
+        * 5
+    )
+
+    five_year_ai_cost = (
+        assisted_cost
+        * 12
+        * 5
     )
 
     # ========================================================
@@ -231,8 +302,8 @@ def calculate_roi(
 
     review_reduction_pct = (
         (
-            predicted_nontech
-            / total_records
+            hours_saved
+            / baseline_hours
         ) * 100
     )
 
@@ -251,15 +322,33 @@ def calculate_roi(
         "hours_saved":
             round(hours_saved, 2),
 
-        "savings_per_batch":
-            round(savings_per_batch, 2),
-
         "monthly_savings":
             round(monthly_savings, 2),
 
         "yearly_savings":
             round(yearly_savings, 2),
 
+        "five_year_savings":
+            round(five_year_savings, 2),
+
+        "five_year_manual_cost":
+            round(five_year_manual_cost, 2),
+
+        "five_year_ai_cost":
+            round(five_year_ai_cost, 2),
+
         "review_reduction_pct":
-            round(review_reduction_pct, 2)
+            round(review_reduction_pct, 2),
+
+        "auto_fields":
+            int(auto_fields),
+
+        "review_fields":
+            int(review_fields),
+
+        "audit_fields":
+            int(audit_fields),
+
+        "assisted_review_fields":
+            int(assisted_review_fields)
     }

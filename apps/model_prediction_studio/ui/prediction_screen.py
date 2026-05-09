@@ -36,6 +36,10 @@ from shared.ui.components.threshold_impact import (
     render_threshold_impact
 )
 
+from apps.model_prediction_studio.ui.components.prediction_roi import (
+    render_prediction_roi
+)
+
 
 # ============================================================
 # MAIN SCREEN
@@ -126,6 +130,14 @@ def render_prediction_screen():
     # ========================================================
 
     render_prediction_summary(
+        summary
+    )
+
+    # ========================================================
+    # ROI SIMULATION
+    # ========================================================
+
+    render_prediction_roi(
         summary
     )
 
