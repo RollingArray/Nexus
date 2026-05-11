@@ -173,7 +173,9 @@ def calculate_roi(
 
     sme_hourly_rate,
 
-    audit_sampling_pct
+    audit_sampling_pct,
+
+    annual_inflation_pct
 ):
 
     # ========================================================
@@ -257,7 +259,7 @@ def calculate_roi(
     )
 
     # ========================================================
-    # SAVINGS
+    # MONTHLY + YEARLY SAVINGS
     # ========================================================
 
     hours_saved = (
@@ -270,30 +272,74 @@ def calculate_roi(
         - assisted_cost
     )
 
+    yearly_manual_cost = (
+        baseline_cost
+        * 12
+    )
+
+    yearly_ai_cost = (
+        assisted_cost
+        * 12
+    )
+
     yearly_savings = (
         monthly_savings
         * 12
     )
 
-    five_year_savings = (
-        yearly_savings
-        * 5
+    # ========================================================
+    # INFLATION CONFIG
+    # ========================================================
+
+    inflation_multiplier = (
+        1 + (annual_inflation_pct / 100)
     )
 
     # ========================================================
-    # 5-YEAR COSTS
+    # YEARLY COST PROJECTIONS
+    # ========================================================
+
+    yearly_manual_costs = []
+
+    yearly_ai_costs = []
+
+    current_manual_cost = yearly_manual_cost
+
+    current_ai_cost = yearly_ai_cost
+
+    for _ in range(5):
+
+        yearly_manual_costs.append(
+            round(current_manual_cost, 2)
+        )
+
+        yearly_ai_costs.append(
+            round(current_ai_cost, 2)
+        )
+
+        current_manual_cost *= (
+            inflation_multiplier
+        )
+
+        current_ai_cost *= (
+            inflation_multiplier
+        )
+
+    # ========================================================
+    # 5-YEAR TOTALS
     # ========================================================
 
     five_year_manual_cost = (
-        baseline_cost
-        * 12
-        * 5
+        sum(yearly_manual_costs)
     )
 
     five_year_ai_cost = (
-        assisted_cost
-        * 12
-        * 5
+        sum(yearly_ai_costs)
+    )
+
+    five_year_savings = (
+        five_year_manual_cost
+        - five_year_ai_cost
     )
 
     # ========================================================
@@ -350,5 +396,11 @@ def calculate_roi(
             int(audit_fields),
 
         "assisted_review_fields":
-            int(assisted_review_fields)
+            int(assisted_review_fields),
+
+        "yearly_manual_costs":
+            yearly_manual_costs,
+
+        "yearly_ai_costs":
+            yearly_ai_costs
     }

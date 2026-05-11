@@ -9,6 +9,10 @@ from shared.ui.components.section_title import (
     render_section_title
 )
 
+from shared.ui.components.operational_cost_trend import (
+    render_operational_cost_trend
+)
+
 
 # ============================================================
 # OPERATIONAL EFFICIENCY SIMULATION
@@ -19,6 +23,10 @@ def render_prediction_roi(
 ):
 
     with st.container(border=True):
+
+        # ====================================================
+        # SECTION HEADER
+        # ====================================================
 
         render_section_title(
             "💰 Operational Efficiency Simulation",
@@ -40,12 +48,12 @@ def render_prediction_roi(
         )
 
         # ====================================================
-        # INPUTS
+        # INPUTS - ROW 1
         # ====================================================
 
-        c1, c2, c3, c4, c5 = st.columns(5)
+        r1c1, r1c2 = st.columns(2)
 
-        with c1:
+        with r1c1:
 
             avg_review_seconds = st.slider(
                 "Review Time per Field (sec)",
@@ -55,7 +63,7 @@ def render_prediction_roi(
                 step=5
             )
 
-        with c2:
+        with r1c2:
 
             sme_hourly_rate = st.slider(
                 "SME Hourly Rate ($)",
@@ -65,17 +73,23 @@ def render_prediction_roi(
                 step=5
             )
 
-        with c3:
+        # ====================================================
+        # INPUTS - ROW 2
+        # ====================================================
+
+        r2c1, r2c2 = st.columns(2)
+
+        with r2c1:
 
             monthly_field_volume = st.slider(
                 "Estimated Monthly Fields",
                 min_value=10000,
                 max_value=1000000,
-                value=10000,
-                step=1000
+                value=100000,
+                step=10000
             )
 
-        with c4:
+        with r2c2:
 
             review_queue_pct = st.slider(
                 "Predicted Manual Review (%)",
@@ -85,7 +99,13 @@ def render_prediction_roi(
                 step=0.5
             )
 
-        with c5:
+        # ====================================================
+        # INPUTS - ROW 3
+        # ====================================================
+
+        r3c1, r3c2 = st.columns(2)
+
+        with r3c1:
 
             audit_sampling_pct = st.slider(
                 "Audit Sampling (%)",
@@ -95,17 +115,28 @@ def render_prediction_roi(
                 step=1
             )
 
+        with r3c2:
+
+            annual_inflation_pct = st.slider(
+                "Annual Labor Inflation (%)",
+                min_value=0,
+                max_value=15,
+                value=5,
+                step=1
+            )
+
         st.caption(
             """
             Operational efficiency estimates are simulations
             based on AI prediction coverage,
             SME review effort assumptions,
-            and governance audit sampling.
+            governance audit sampling,
+            and projected labor inflation.
             """
         )
 
         # ====================================================
-        # CALCULATE
+        # CALCULATE ROI
         # ====================================================
 
         roi = calculate_roi(
@@ -118,7 +149,9 @@ def render_prediction_roi(
 
             sme_hourly_rate=sme_hourly_rate,
 
-            audit_sampling_pct=audit_sampling_pct
+            audit_sampling_pct=audit_sampling_pct,
+
+            annual_inflation_pct=annual_inflation_pct
         )
 
         st.divider()
@@ -127,27 +160,31 @@ def render_prediction_roi(
         # KPI CARDS
         # ====================================================
 
-        c1, c2, c3, c4 = st.columns(4)
+        c1, c2 = st.columns(2)
 
-        c1.metric(
-            "SME Hours Saved / Month",
-            roi["hours_saved"]
-        )
+        with c1:
 
-        c2.metric(
-            "Estimated Monthly Savings",
-            f"${roi['monthly_savings']:,.0f}"
-        )
+            st.metric(
+                "SME Hours Saved / Month",
+                roi["hours_saved"]
+            )
 
-        c3.metric(
-            "Estimated Yearly Savings",
-            f"${roi['yearly_savings']:,.0f}"
-        )
+            st.metric(
+                "Estimated Monthly Savings",
+                f"${roi['monthly_savings']:,.0f}"
+            )
 
-        c4.metric(
-            "5-Year Efficiency Gain",
-            f"${roi['five_year_savings']:,.0f}"
-        )
+        with c2:
+
+            st.metric(
+                "Estimated Yearly Savings",
+                f"${roi['yearly_savings']:,.0f}"
+            )
+
+            st.metric(
+                "Projected 5-Year Operational Savings",
+                f"${roi['five_year_savings']:,.0f}"
+            )
 
         st.divider()
 
@@ -155,8 +192,13 @@ def render_prediction_roi(
         # 5-YEAR COST COMPARISON
         # ====================================================
 
-        st.markdown(
-            "### 💵 5-Year Operational Cost Comparison"
+        render_section_title(
+            "💵 5-Year Operational Cost Comparison",
+            """
+            Inflation-adjusted operational cost comparison
+            between fully manual classification and
+            AI-assisted processing using DataLense.
+            """
         )
 
         manual_cost = roi["five_year_manual_cost"]
@@ -207,18 +249,18 @@ def render_prediction_roi(
                     f"${datalense_cost:,.0f}"
                 ],
 
-                textposition="auto",
+                textposition="inside",
 
                 name="Governed Review Cost",
 
                 marker=dict(
-                    color="yellow"
+                    color="#3B82F6"
                 )
             )
         )
 
         # ====================================================
-        # SAVINGS GAP
+        # SAVINGS
         # ====================================================
 
         fig.add_trace(
@@ -239,10 +281,14 @@ def render_prediction_roi(
                 name="Cost Savings",
 
                 marker=dict(
-                    color="green"
+                    color="#10B981"
                 )
             )
         )
+
+        # ====================================================
+        # LAYOUT
+        # ====================================================
 
         fig.update_layout(
 
@@ -281,12 +327,25 @@ def render_prediction_roi(
         )
 
         # ====================================================
+        # TREND CHART
+        # ====================================================
+
+        render_operational_cost_trend(
+
+            yearly_manual_costs=roi["yearly_manual_costs"],
+
+            yearly_ai_costs=roi["yearly_ai_costs"]
+        )
+
+        # ====================================================
         # SAVINGS MESSAGE
         # ====================================================
 
         st.success(
             f"""
-            Estimated 5-year operational efficiency gain:
+            Estimated inflation-adjusted 5-year
+            operational savings using DataLense:
+
             ${roi['five_year_savings']:,.0f}
             """
         )
@@ -295,48 +354,55 @@ def render_prediction_roi(
         # OPERATIONAL BREAKDOWN
         # ====================================================
 
-        st.markdown(
-            "### 🧩 Operational Breakdown"
+        render_section_title(
+            "🧩 Operational Breakdown",
+            "Operational review distribution and AI-assisted workload analysis."
         )
 
-        c1, c2, c3, c4 = st.columns(4)
+        b1, b2 = st.columns(2)
 
-        c1.info(
-            f"""
-            Automated Fields
+        with b1:
 
-            {roi['auto_fields']:,}
-            """
-        )
+            st.info(
+                f"""
+                Automated Fields
 
-        c2.info(
-            f"""
-            Review Queue Fields
+                {roi['auto_fields']:,}
+                """
+            )
 
-            {roi['review_fields']:,}
-            """
-        )
+            st.info(
+                f"""
+                Review Queue Fields
 
-        c3.info(
-            f"""
-            Audit Sampled Fields
+                {roi['review_fields']:,}
+                """
+            )
 
-            {roi['audit_fields']:,}
-            """
-        )
+        with b2:
 
-        c4.success(
-            f"""
-            Manual Review Reduction
+            st.info(
+                f"""
+                Audit Sampled Fields
 
-            {roi['review_reduction_pct']}%
-            """
-        )
+                {roi['audit_fields']:,}
+                """
+            )
+
+            st.success(
+                f"""
+                Manual Review Reduction
+
+                {roi['review_reduction_pct']}%
+                """
+            )
 
         st.caption(
             """
             Simulated operational savings are estimates
-            based on configurable workload assumptions
-            and AI-assisted review coverage.
+            based on configurable workload assumptions,
+            governance controls,
+            AI-assisted review coverage,
+            and projected labor inflation.
             """
         )
