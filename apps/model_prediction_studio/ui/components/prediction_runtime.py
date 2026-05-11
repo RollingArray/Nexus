@@ -1,7 +1,7 @@
 import streamlit as st
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 
@@ -16,7 +16,7 @@ def render_prediction_runtime(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "🟢 Active Deployment",
             "Current production AI configuration."
         )

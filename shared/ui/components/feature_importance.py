@@ -1,10 +1,10 @@
 import streamlit as st
 import pandas as pd
-from shared.ui.components.section_title import section_title
+from shared.ui.components.section_title import render_section_title
 
 def render_feature_importance(features):
 
-    section_title(
+    render_section_title(
         "Top Drivers of Model Decisions",
         "Words that influence classification. Helps understand model behavior."
     )

@@ -1,7 +1,7 @@
 import streamlit as st
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 
@@ -15,7 +15,7 @@ def render_threshold_slider(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "🎯 Decision Threshold", 
             "Higher threshold reduces Wrong Auto risk but also reduces automation coverage."
         )

@@ -1,7 +1,97 @@
 import streamlit as st
 
-def section_title(title, tooltip):
-    st.markdown(f"""
-    <span style="font-size:20px; color:#00AFF0; font-weight:bold;">{title} </br></span> 
-    <span style="font-size:15px; color:gray;">ⓘ {tooltip}</span>
-    """, unsafe_allow_html=True)
+
+# ============================================================
+# SECTION TITLE
+# ============================================================
+
+def render_section_title(
+
+    title,
+
+    tooltip
+):
+
+    # ========================================================
+    # STYLES
+    # ========================================================
+
+    st.markdown(
+        """
+        <style>
+
+        .dl-section-title-container {
+
+            margin-bottom: 1rem;
+        }
+
+        .dl-section-title {
+
+            font-size: 1.15rem;
+
+            font-weight: 700;
+
+            color: #E5E7EB;
+
+            margin-bottom: 0.35rem;
+        }
+
+        .dl-section-tooltip {
+
+            color: #9CA3AF;
+
+            font-size: 0.9rem;
+
+            font-style: italic;
+
+            border-left: 4px solid #374151;
+
+            padding-left: 0.65rem;
+
+            background-color: #1F2937;
+
+            padding-top: 0.35rem;
+
+            padding-bottom: 0.35rem;
+
+            border-radius: 5px;
+        }
+
+        .dl-section-divider {
+
+            margin-top: 0.9rem;
+
+            margin-bottom: 0rem;
+
+            border: none;
+
+            border-top: 1px solid #262730;
+        }
+
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+    # ========================================================
+    # COMPONENT
+    # ========================================================
+
+    st.markdown(
+
+        f"<div class='dl-section-title-container'>"
+
+        f"<div class='dl-section-title'>"
+        f"{title}"
+        f"</div>"
+
+        f"<div class='dl-section-tooltip'>"
+        f"ℹ️ {tooltip}"
+        f"</div>"
+
+        f"<hr class='dl-section-divider'>"
+
+        f"</div>",
+
+        unsafe_allow_html=True
+    )

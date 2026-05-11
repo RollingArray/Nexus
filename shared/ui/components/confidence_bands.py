@@ -1,10 +1,10 @@
 import streamlit as st
 import plotly.graph_objects as go
-from shared.ui.components.section_title import section_title
+from shared.ui.components.section_title import render_section_title
 
 def render_confidence_bands(bands):
 
-    section_title(
+    render_section_title(
         "Confidence Bands",
         "Breakdown of predictions by confidence level. Used to guide automation thresholds."
     )

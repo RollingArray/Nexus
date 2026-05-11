@@ -2,7 +2,7 @@ import streamlit as st
 import os
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 from shared.config.storage import save_json
@@ -60,7 +60,7 @@ def render_validation_save(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "💾 Save Deployment Threshold",
             "Save validated threshold for future production usage."
         )

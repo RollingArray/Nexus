@@ -35,7 +35,7 @@ from apps.model_validation_studio.core.validation_state import (
 # ============================================================
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 from shared.ui.components.metrics import (
@@ -187,7 +187,7 @@ def render_validation_screen():
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "🚀 Execute Validation",
             "Runs inference once and stores results for interactive threshold tuning."
         )

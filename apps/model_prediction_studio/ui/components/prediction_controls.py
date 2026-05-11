@@ -2,7 +2,7 @@ import streamlit as st
 import time
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 from apps.model_prediction_studio.core.prediction_service import (
@@ -26,7 +26,7 @@ def render_prediction_controls(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "🚀 Execute Prediction",
             "Run runtime AI classification using deployed configuration."
         )

@@ -1,7 +1,7 @@
 import streamlit as st
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 
@@ -14,7 +14,7 @@ def render_prediction_summary(
 ):
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "📊 Prediction Summary",
             "Operational runtime AI classification summary."
         )

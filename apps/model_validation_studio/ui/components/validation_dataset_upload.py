@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 
@@ -14,7 +14,7 @@ def render_validation_dataset_upload():
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "📂 External Validation Dataset",
             "Upload already classified ground-truth datasets to validate real-world model safety."
         )

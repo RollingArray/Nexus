@@ -1,7 +1,7 @@
 import streamlit as st
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 
@@ -16,7 +16,7 @@ def render_validation_summary(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "🛡️ Safety Summary",
             "Wrong Auto = Actual Tech Data incorrectly auto-classified as No Tech Data."
         )

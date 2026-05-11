@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 from shared.config.storage import (
@@ -78,7 +78,7 @@ def render_prediction_results_table(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "📋 Prediction Results",
             "Runtime AI classification results."
         )

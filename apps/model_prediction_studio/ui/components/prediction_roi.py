@@ -6,7 +6,7 @@ from apps.model_prediction_studio.core.prediction_engine import (
 )
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 
@@ -20,7 +20,7 @@ def render_prediction_roi(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "💰 Operational Efficiency Simulation",
             "Estimate SME review workload reduction and operational savings."
         )

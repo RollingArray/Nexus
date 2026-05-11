@@ -2,14 +2,14 @@ import streamlit as st
 import plotly.graph_objects as go
 import numpy as np
 from shared.config.constants import LABEL_ORDER
-from shared.ui.components.section_title import section_title
+from shared.ui.components.section_title import render_section_title
 
 # ============================
 # CONFUSION MATRIX
 
 def render_confusion_matrix(cm):
 
-    section_title(
+    render_section_title(
         "Confusion Matrix",
         "Shows how predictions compare with actual labels. Focus on minimizing **Wrong Auto (risk)** while maintaining automation."
     )

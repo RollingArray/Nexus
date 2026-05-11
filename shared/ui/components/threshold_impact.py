@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import numpy as np
 
 from shared.ui.components.section_title import (
-    section_title
+    render_section_title
 )
 
 
@@ -18,7 +18,7 @@ def render_threshold_impact(
 
     with st.container(border=True):
 
-        section_title(
+        render_section_title(
             "🎯 Threshold Impact",
             "Impact of deployment threshold on automation coverage."
         )

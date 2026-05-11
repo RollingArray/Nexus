@@ -1,9 +1,9 @@
 import streamlit as st
-from shared.ui.components.section_title import section_title
+from shared.ui.components.section_title import render_section_title
 
 def render_metrics(results):
 
-    section_title(
+    render_section_title(
         "Model Performance",
         "Overall evaluation metrics of the model."
     )

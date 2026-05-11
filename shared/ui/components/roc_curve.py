@@ -1,10 +1,10 @@
 import streamlit as st
 import plotly.graph_objects as go
-from shared.ui.components.section_title import section_title
+from shared.ui.components.section_title import render_section_title
 
 def render_roc_curve(roc_data):
 
-    section_title(
+    render_section_title(
         "ROC Curve",
         "Measures how well the model separates classes. Higher AUC = better separation."
     )
