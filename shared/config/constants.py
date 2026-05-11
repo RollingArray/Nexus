@@ -1,7 +1,116 @@
 """
 Global constants used across platform
 """
+import os
 
+# ============================================================
+# PROJECT PATHS
+# ============================================================
+
+PROJECT_ROOT = os.path.abspath(
+    os.path.join(
+        os.path.dirname(__file__),
+        "../../"
+    )
+)
+
+ASSETS_DIR = os.path.join(
+    PROJECT_ROOT,
+    "assets"
+)
+
+LOGOS_DIR = os.path.join(
+    ASSETS_DIR,
+    "logos"
+)
+
+ICONS_DIR = os.path.join(
+    ASSETS_DIR,
+    "icons"
+)
+
+
+# ============================================================
+# APP METADATA
+# ============================================================
+
+APP_NAME = (
+    "DataLense AI Platform"
+)
+
+APP_DESCRIPTION = (
+    "Enterprise AI Data Classification Platform"
+)
+
+APP_VERSION = (
+    "v1.0.0"
+)
+
+ENVIRONMENT = (
+    "Proof of Concept"
+)
+
+COPYRIGHT_TEXT = (
+    "DataLense AI Platform © 2026 Collins Aerospace"
+)
+
+
+# ============================================================
+# LOGOS
+# ============================================================
+
+APP_LOGO_PATH = os.path.join(
+    LOGOS_DIR,
+    "datalense_logo.svg"
+)
+
+ORG_LOGO_PATH = os.path.join(
+    LOGOS_DIR,
+    "org_logo.svg"
+)
+
+# ============================================================
+# ICON REGISTRY
+# ============================================================
+
+ICONS = {
+
+    # ========================================================
+    # PLATFORM NAVIGATION
+    # ========================================================
+
+    "dataset_studio":
+        "icon_dataset_studio.svg",
+
+    "training_studio":
+        "icon_training_studio.svg",
+
+    "model_registry_studio":
+        "icon_model_registry_studio.svg",
+
+    "model_validation_studio":
+        "icon_model_validation_studio.svg",
+
+    "model_prediction_studio":
+        "icon_model_prediction_studio.svg",
+
+    # ========================================================
+    # QUICK ACTIONS
+    # ========================================================
+
+    "docs":
+        "icon_docs.svg",
+
+    "support":
+        "icon_support.svg",
+
+    "logs":
+        "icon_logs.svg"
+}
+
+# ============================================================
+# REQUIRED COLUMNS
+# ============================================================
 REQUIRED_COLUMNS = [
     "Technical Field Name",
     "Business Friendly Term Name",

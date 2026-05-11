@@ -1,0 +1,69 @@
+import streamlit as st
+
+from apps.platform_studio.core.page_registry import (
+    PAGES
+)
+
+from apps.platform_studio.ui.components.sidebar_styles import (
+    inject_sidebar_styles
+)
+
+from apps.platform_studio.ui.components.sidebar_header import (
+    render_sidebar_header
+)
+
+from apps.platform_studio.ui.components.sidebar_navigation import (
+    render_sidebar_navigation
+)
+
+from apps.platform_studio.ui.components.sidebar_footer import (
+    render_sidebar_footer
+)
+
+
+# ============================================================
+# MAIN NAVIGATION
+# ============================================================
+
+def render_navigation():
+
+    inject_sidebar_styles()
+
+    render_sidebar_header()
+
+    selected_page = (
+        render_sidebar_navigation(
+            PAGES
+        )
+    )
+
+    render_sidebar_footer()
+
+    return selected_page
+
+
+# ============================================================
+# PAGE ROUTER
+# ============================================================
+
+def render_selected_page(
+    page_name
+):
+
+    page_config = PAGES.get(
+        page_name
+    )
+
+    if not page_config:
+
+        st.error(
+            f"Unknown page: {page_name}"
+        )
+
+        return
+
+    render_page = page_config[
+        "renderer"
+    ]
+
+    render_page()

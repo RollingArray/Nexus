@@ -1,4 +1,6 @@
-import streamlit as st
+from shared.config.constants import (
+    ICONS
+)
 
 # ============================================================
 # DATASET STUDIO
@@ -36,9 +38,8 @@ from apps.model_validation_studio.ui.validation_screen import (
 # MODEL PREDICTION STUDIO
 # ============================================================
 
-# Future
 from apps.model_prediction_studio.ui.prediction_screen import (
-     render_prediction_screen
+    render_prediction_screen
 )
 
 
@@ -48,58 +49,53 @@ from apps.model_prediction_studio.ui.prediction_screen import (
 
 PAGES = {
 
-    "Dataset Studio":
-        render_dataset_screen,
+    "Dataset Studio": {
 
-    "Training Studio":
-        render_training_screen,
+        "icon": ICONS[
+            "dataset_studio"
+        ],
 
-    "Model Registry Studio":
-        render_model_registry_screen,
+        "renderer":
+            render_dataset_screen
+    },
 
-    "Model Validation Studio":
-        render_validation_screen,
+    "Training Studio": {
 
-    # Future
-    "Model Prediction Studio":
-        render_prediction_screen
+        "icon": ICONS[
+            "training_studio"
+        ],
+
+        "renderer":
+            render_training_screen
+    },
+
+    "Model Registry Studio": {
+
+        "icon": ICONS[
+            "model_registry_studio"
+        ],
+
+        "renderer":
+            render_model_registry_screen
+    },
+
+    "Model Validation Studio": {
+
+        "icon": ICONS[
+            "model_validation_studio"
+        ],
+
+        "renderer":
+            render_validation_screen
+    },
+
+    "Model Prediction Studio": {
+
+        "icon": ICONS[
+            "model_prediction_studio"
+        ],
+
+        "renderer":
+            render_prediction_screen
+    }
 }
-
-
-# ============================================================
-# SIDEBAR NAVIGATION
-# ============================================================
-
-def render_navigation():
-
-    st.sidebar.title(
-        "🧠 DataLense Platform"
-    )
-
-    st.sidebar.caption(
-        "Enterprise AI Operations Platform"
-    )
-
-    selected_page = st.sidebar.radio(
-        "Navigate",
-        list(PAGES.keys())
-    )
-
-    return selected_page
-
-
-# ============================================================
-# PAGE ROUTER
-# ============================================================
-
-def render_selected_page(page_name):
-
-    render_page = PAGES.get(page_name)
-
-    if render_page:
-        render_page()
-
-    else:
-        st.error(
-            f"Unknown page: {page_name}"
-        )

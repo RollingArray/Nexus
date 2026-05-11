@@ -20,7 +20,7 @@ bootstrap()
 
 import streamlit as st
 
-from apps.platform_studio.navigation import (
+from apps.platform_studio.core.navigation import (
     render_navigation,
     render_selected_page
 )
