@@ -40,6 +40,17 @@ from apps.model_prediction_studio.ui.components.prediction_roi import (
     render_prediction_roi
 )
 
+from shared.ui.components.page_header import (
+    render_page_header
+)
+
+from shared.ui.components.page_footer import (
+    render_page_footer
+)
+
+from shared.config.constants import (
+    ICONS
+)
 
 # ============================================================
 # MAIN SCREEN
@@ -47,9 +58,22 @@ from apps.model_prediction_studio.ui.components.prediction_roi import (
 
 def render_prediction_screen():
 
-    st.title(
-        "🤖 Model Prediction Studio"
+    # ========================================================
+    # PAGE HEADER
+    # ========================================================
+
+    render_page_header(
+
+        title="Model Prediction Studio",
+
+        description="""
+        Run AI-powered runtime predictions using deployed
+        enterprise classification models.
+        """,
+
+        icon_name=ICONS["model_prediction_studio"]
     )
+
 
     # ========================================================
     # LOAD ACTIVE MODEL
@@ -70,44 +94,62 @@ def render_prediction_screen():
         return
 
     # ========================================================
-    # RUNTIME INFO
+    # TWO COLUMN WORKSPACE
     # ========================================================
 
-    render_prediction_runtime(
-        model_id=artifacts["model_id"],
-        threshold=artifacts["threshold"]
+    left_panel, right_panel = st.columns(
+        [1, 2]
     )
 
     # ========================================================
-    # DATASET UPLOAD
+    # LEFT PANEL
     # ========================================================
 
-    upload_config = (
-        render_prediction_upload()
-    )
+    with left_panel:
 
-    if not upload_config:
+        # ----------------------------------------------------
+        # ACTIVE DEPLOYMENT
+        # ----------------------------------------------------
 
-        return
+        render_prediction_runtime(
 
-    df = upload_config["df"]
+            model_id=artifacts["model_id"],
 
-    base_filename = (
-        upload_config["base_filename"]
-    )
-        
-    text_columns = (
-        upload_config["text_columns"]
-    )
+            threshold=artifacts["threshold"]
+        )
 
-    # ========================================================
-    # CONTROLS
-    # ========================================================
+        # ----------------------------------------------------
+        # DATASET UPLOAD
+        # ----------------------------------------------------
 
-    render_prediction_controls(
-        df=df,
-        text_columns=text_columns
-    )
+        upload_config = (
+            render_prediction_upload()
+        )
+
+        if not upload_config:
+
+            return
+
+        df = upload_config["df"]
+
+        base_filename = (
+            upload_config["base_filename"]
+        )
+
+        text_columns = (
+            upload_config["text_columns"]
+        )
+
+        # ----------------------------------------------------
+        # EXECUTE PREDICTION
+        # ----------------------------------------------------
+
+        render_prediction_controls(
+
+            df=df,
+
+            text_columns=text_columns
+        )
 
     # ========================================================
     # LOAD RESULTS
@@ -119,6 +161,8 @@ def render_prediction_screen():
 
     if not prediction_state:
 
+        render_page_footer()
+
         return
 
     results_df = prediction_state["results"]
@@ -126,44 +170,61 @@ def render_prediction_screen():
     summary = prediction_state["summary"]
 
     # ========================================================
-    # SUMMARY
+    # RIGHT PANEL
     # ========================================================
 
-    render_prediction_summary(
-        summary
-    )
+    with right_panel:
+
+        # ----------------------------------------------------
+        # SUMMARY
+        # ----------------------------------------------------
+
+        render_prediction_summary(
+            summary
+        )
+
+        # ----------------------------------------------------
+        # ROI
+        # ----------------------------------------------------
+
+        render_prediction_roi(
+            summary
+        )
+
+        # ----------------------------------------------------
+        # VISUALS
+        # ----------------------------------------------------
+
+        confidences = (
+            results_df["Confidence"]
+        )
+
+        render_confidence_distribution(
+            confidences
+        )
+
+        render_threshold_impact(
+
+            confidences=confidences,
+
+            current_threshold=summary["threshold"]
+        )
+
+        # ----------------------------------------------------
+        # RESULTS TABLE
+        # ----------------------------------------------------
+
+        render_prediction_results_table(
+
+            df=results_df,
+
+            selected_columns=text_columns,
+
+            base_filename=base_filename
+        )
 
     # ========================================================
-    # ROI SIMULATION
+    # PAGE FOOTER
     # ========================================================
 
-    render_prediction_roi(
-        summary
-    )
-
-    # ========================================================
-    # VISUALS
-    # ========================================================
-
-    confidences = (
-        results_df["Confidence"]
-    )
-
-    render_confidence_distribution(
-        confidences
-    )
-
-    render_threshold_impact(
-        confidences=confidences,
-        current_threshold=summary["threshold"]
-    )
-
-    # ========================================================
-    # RESULTS TABLE
-    # ========================================================
-
-    render_prediction_results_table(
-        df=results_df,
-        selected_columns=text_columns,
-        base_filename=base_filename
-    )
+    render_page_footer()
