@@ -12,7 +12,6 @@ from shared.ui.components.section_title import (
 def render_prediction_summary(
     summary
 ):
-
     with st.container(border=True):
 
         section_title(
@@ -21,10 +20,25 @@ def render_prediction_summary(
         )
 
         # ====================================================
+        # EMPTY STATE
+        # ====================================================
+        if not summary:
+            st.info(
+                """
+                No prediction results available.
+
+                Select a dataset, configure text columns,
+                and run predictions to view operational
+                AI classification insights.
+                """
+            )
+
+            return
+        # ====================================================
         # METRICS
         # ====================================================
 
-        c1, c2, c3, c4 = st.columns(4)
+        c1, c2, c3, c4, c5 = st.columns(5)
 
         c1.metric(
             "Total Records",
@@ -46,37 +60,12 @@ def render_prediction_summary(
             f"{summary['avg_confidence']:.1f}%"
         )
 
+        c5.metric(
+            "Results in",
+            f"{summary['runtime_seconds']} sec"
+        )
+
         st.divider()
-
-        # ====================================================
-        # DEPLOYMENT INFO
-        # ====================================================
-
-        c1, c2, c3 = st.columns(3)
-
-        c1.success(
-            f"""
-            Active Model
-
-            {summary['model_id']}
-            """
-        )
-
-        c2.info(
-            f"""
-            Deployment Threshold
-
-            {summary['threshold']:.2f}
-            """
-        )
-
-        c3.info(
-            f"""
-            Runtime
-
-            {summary['runtime_seconds']} sec
-            """
-        )
 
         # ====================================================
         # AUTOMATION COVERAGE
@@ -93,10 +82,9 @@ def render_prediction_summary(
             automation_pct / 100
         )
 
-        st.caption(
+        st.markdown(
             f"""
-            {automation_pct:.2f}% of records are predicted safe
-            for automatic processing.
+            #### {automation_pct:.2f}% of records are predicted safe for automatic processing.
             """
         )
 

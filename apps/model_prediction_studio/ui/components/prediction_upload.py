@@ -36,6 +36,33 @@ def render_prediction_upload():
         # FILE UPLOAD
         # ====================================================
 
+        st.info(
+            """
+            ###### Supported Files
+
+            - CSV (`.csv`)
+            - Excel (`.xlsx`)
+
+            ###### Typical Dataset Content
+
+            - Technical field names
+            - Business-friendly labels
+            - Column descriptions
+            - Metadata definitions
+            - Data dictionaries
+            - Enterprise schema inventories
+
+            ###### AI Processing
+
+            The AI model analyzes selected text columns
+            to classify records as:
+
+            - ✅ No Tech Fields
+            - ⚠️ Tech Fields (Needs Review)
+            """
+        )
+
+
         uploaded_files = st.file_uploader(
             "Upload CSV / Excel files",
             type=["csv", "xlsx"],

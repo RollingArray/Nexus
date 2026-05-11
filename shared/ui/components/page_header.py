@@ -99,10 +99,7 @@ def render_page_header(
     with c2:
 
         st.markdown(
-            f"<div class='dl-page-header-title'>{title}</div>",
-            unsafe_allow_html=True
-        )
-        st.markdown(
+            f"<div class='dl-page-header-title'>{title}</div>"
             f"<div class='dl-page-header-description'>{description}</div>",
             unsafe_allow_html=True
         )

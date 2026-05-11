@@ -52,6 +52,7 @@ from shared.config.constants import (
     ICONS
 )
 
+
 # ============================================================
 # MAIN SCREEN
 # ============================================================
@@ -74,7 +75,6 @@ def render_prediction_screen():
         icon_name=ICONS["model_prediction_studio"]
     )
 
-
     # ========================================================
     # LOAD ACTIVE MODEL
     # ========================================================
@@ -94,6 +94,17 @@ def render_prediction_screen():
         return
 
     # ========================================================
+    # ACTIVE DEPLOYMENT
+    # ========================================================
+
+    render_prediction_runtime(
+
+        model_id=artifacts["model_id"],
+
+        threshold=artifacts["threshold"]
+    )
+
+    # ========================================================
     # TWO COLUMN WORKSPACE
     # ========================================================
 
@@ -108,17 +119,6 @@ def render_prediction_screen():
     with left_panel:
 
         # ----------------------------------------------------
-        # ACTIVE DEPLOYMENT
-        # ----------------------------------------------------
-
-        render_prediction_runtime(
-
-            model_id=artifacts["model_id"],
-
-            threshold=artifacts["threshold"]
-        )
-
-        # ----------------------------------------------------
         # DATASET UPLOAD
         # ----------------------------------------------------
 
@@ -126,30 +126,42 @@ def render_prediction_screen():
             render_prediction_upload()
         )
 
-        if not upload_config:
-
-            return
-
-        df = upload_config["df"]
-
-        base_filename = (
-            upload_config["base_filename"]
-        )
-
-        text_columns = (
-            upload_config["text_columns"]
-        )
-
         # ----------------------------------------------------
-        # EXECUTE PREDICTION
+        # DEFAULT VALUES
         # ----------------------------------------------------
 
-        render_prediction_controls(
+        df = None
 
-            df=df,
+        base_filename = None
 
-            text_columns=text_columns
-        )
+        text_columns = []
+
+        # ----------------------------------------------------
+        # IF DATASET AVAILABLE
+        # ----------------------------------------------------
+
+        if upload_config:
+
+            df = upload_config["df"]
+
+            base_filename = (
+                upload_config["base_filename"]
+            )
+
+            text_columns = (
+                upload_config["text_columns"]
+            )
+
+            # ------------------------------------------------
+            # EXECUTE PREDICTION
+            # ------------------------------------------------
+
+            render_prediction_controls(
+
+                df=df,
+
+                text_columns=text_columns
+            )
 
     # ========================================================
     # LOAD RESULTS
@@ -159,15 +171,15 @@ def render_prediction_screen():
         get_prediction_results()
     )
 
-    if not prediction_state:
+    results_df = None
 
-        render_page_footer()
+    summary = None
 
-        return
+    if prediction_state:
 
-    results_df = prediction_state["results"]
+        results_df = prediction_state["results"]
 
-    summary = prediction_state["summary"]
+        summary = prediction_state["summary"]
 
     # ========================================================
     # RIGHT PANEL
@@ -176,52 +188,68 @@ def render_prediction_screen():
     with right_panel:
 
         # ----------------------------------------------------
-        # SUMMARY
+        # EMPTY STATE
         # ----------------------------------------------------
 
-        render_prediction_summary(
-            summary
-        )
+        if not summary:
+
+            render_prediction_summary(
+                None
+            )
 
         # ----------------------------------------------------
-        # ROI
+        # RESULTS AVAILABLE
         # ----------------------------------------------------
 
-        render_prediction_roi(
-            summary
-        )
+        else:
 
-        # ----------------------------------------------------
-        # VISUALS
-        # ----------------------------------------------------
+            # ------------------------------------------------
+            # SUMMARY
+            # ------------------------------------------------
 
-        confidences = (
-            results_df["Confidence"]
-        )
+            render_prediction_summary(
+                summary
+            )
 
-        render_confidence_distribution(
-            confidences
-        )
+            # ------------------------------------------------
+            # VISUALS
+            # ------------------------------------------------
 
-        render_threshold_impact(
+            confidences = (
+                results_df["Confidence"]
+            )
 
-            confidences=confidences,
+            render_confidence_distribution(
+                confidences
+            )
 
-            current_threshold=summary["threshold"]
-        )
+            render_threshold_impact(
 
-        # ----------------------------------------------------
-        # RESULTS TABLE
-        # ----------------------------------------------------
+                confidences=confidences,
 
-        render_prediction_results_table(
+                current_threshold=summary["threshold"]
+            )
 
-            df=results_df,
+            # ------------------------------------------------
+            # RESULTS TABLE
+            # ------------------------------------------------
 
-            selected_columns=text_columns,
+            render_prediction_results_table(
 
-            base_filename=base_filename
-        )
+                df=results_df,
+
+                selected_columns=text_columns,
+
+                base_filename=base_filename
+            )
+
+            # ------------------------------------------------
+            # ROI
+            # ------------------------------------------------
+
+            render_prediction_roi(
+                summary
+            )
 
     # ========================================================
     # PAGE FOOTER
