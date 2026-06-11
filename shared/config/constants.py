@@ -105,7 +105,13 @@ ICONS = {
         "icon_support.svg",
 
     "logs":
-        "icon_logs.svg"
+        "icon_logs.svg",
+    
+    "preview":
+        "icon_preview.svg",
+    
+    "delete":
+        "icon_delete.svg"
 }
 
 # ============================================================

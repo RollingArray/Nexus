@@ -1,0 +1,225 @@
+"""
+Dataset Registry Component
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Displays active datasets and provides
+dataset lifecycle actions.
+
+Features:
+---------
+- Active dataset listing
+- Dataset preview
+- Archive dataset
+- Delete dataset
+- Action controls
+"""
+
+import streamlit as st
+import pandas as pd
+
+from apps.dataset_studio.core.dataset_manager import (
+    get_datasets
+)
+
+from apps.dataset_studio.core.dataset_lifecycle import (
+    archive_dataset
+)
+
+from shared.ui.components.section_title import (
+    render_section_title
+)
+
+from shared.ui.components.guideline import (
+    render_guideline
+)
+
+from apps.dataset_studio.core.dataset_dependency import (
+    get_dataset_dependencies
+)
+
+# ============================================================
+# REGISTRY TABLE
+# ============================================================
+
+def render_dataset_registry():
+
+    with st.container(border=True):
+
+        # ====================================================
+        # HEADER
+        # ====================================================
+
+        render_section_title(
+
+            "⚙️ Dataset Registry",
+
+            "Manage active datasets available for model training and validation."
+        )
+
+        # ====================================================
+        # GUIDANCE
+        # ====================================================
+
+        render_guideline(
+
+            title="Dataset Lifecycle Actions",
+
+            items=[
+                "Preview dataset contents",
+                "Delete datasets not referenced by trained models",
+                "Datasets used by models are protected from deletion"
+            ]
+        )
+
+        # ====================================================
+        # LOAD DATASETS
+        # ====================================================
+
+        datasets = get_datasets()
+
+        if not datasets:
+
+            st.info(
+                "No datasets available."
+            )
+
+            return
+
+        df_meta = pd.DataFrame(
+            datasets
+        )
+
+        if "status" not in df_meta.columns:
+
+            df_meta["status"] = "active"
+
+        df_active = (
+            df_meta[
+                df_meta["status"] == "active"
+            ]
+            .reset_index(drop=True)
+        )
+
+        if df_active.empty:
+
+            st.info(
+                "No active datasets available."
+            )
+
+            return
+
+        # ====================================================
+        # TABLE HEADER
+        # ====================================================
+
+        h1, h2, h3, h4, h5, h6 = st.columns(
+            [3, 1, 1, 2.5, 1.5, 3]
+        )
+
+        h1.markdown("**Dataset**")
+        h2.markdown("**Type**")
+        h3.markdown("**Rows**")
+        h4.markdown("**Created**")
+        h5.markdown("**Usage**")
+        h6.markdown("**Actions**")
+
+        st.divider()
+
+        # ====================================================
+        # TABLE ROWS
+        # ====================================================
+
+        for idx, row in df_active.iterrows():
+
+            dependencies = get_dataset_dependencies(
+                row["dataset_id"]
+            )
+
+            c1, c2, c3, c4, c5, c6 = st.columns(
+                [3, 1, 1, 2.5, 1.5, 3]
+            )
+
+            c1.write(
+                row["display_name"]
+            )
+
+            c2.write(
+                row["type"]
+            )
+
+            c3.write(
+                row["rows"]
+            )
+
+            c4.write(
+                row["created_at"]
+            )
+
+            # ============================================
+            # USAGE
+            # ============================================
+
+            if dependencies:
+
+                c5.warning(
+                    f"In use {len(dependencies)}"
+                )
+
+            else:
+
+                c5.caption(
+                    "Unused"
+                )
+
+            # ============================================
+            # ACTIONS
+            # ============================================
+
+            with c6:
+
+                if st.button(
+
+                    "👁 Preview",
+
+                    key=f"preview_{idx}",
+
+                    use_container_width=True
+                ):
+
+                    st.session_state[
+                        "preview_dataset"
+                    ] = row["file_path"]
+
+                delete_disabled = (
+                    len(dependencies) > 0
+                )
+
+                if st.button(
+
+                    "🗑 Delete",
+
+                    key=f"delete_{idx}",
+
+                    disabled=delete_disabled,
+
+                    use_container_width=True
+                ):
+
+                    st.session_state[
+                        "confirm_delete"
+                    ] = row["file_path"]
+
+                    st.session_state[
+                        "delete_dataset_id"
+                    ] = row["dataset_id"]
+
+                    st.session_state[
+                        "delete_name"
+                    ] = row["name"]
+            
+            st.divider()

@@ -1,52 +1,52 @@
 """
-Dataset Studio UI
+Dataset Studio
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Central workspace for dataset onboarding,
+management, lifecycle operations, and preview.
 
 Features:
 ---------
-- Upload dataset
-- Validate schema
-- Save with versioning
-- Row-level actions (View / Archive / Delete)
-- Soft delete & archive lifecycle
-- Dataset preview panel
+- Dataset upload
+- Dataset registry
+- Dataset preview
+- Dataset lifecycle management
 """
 
 import streamlit as st
-import pandas as pd
 
-from shared.preprocessing.validator import validate_dataset
-from shared.config.constants import DATASET_METADATA_PATH
-from shared.config.storage import load_json, save_json
-from apps.dataset_studio.core.dataset_manager import (
-    register_dataset,
-    get_datasets
+from apps.dataset_studio.ui.components.dataset_upload import (
+    render_dataset_upload
 )
 
+from apps.dataset_studio.ui.components.dataset_registry import (
+    render_dataset_registry
+)
 
-# ============================================================
-# DATASET LIFECYCLE ACTIONS
-# ============================================================
+from apps.dataset_studio.ui.components.dataset_preview import (
+    render_dataset_preview
+)
 
-def soft_delete_dataset(file_path: str):
-    """Marks dataset as deleted (soft delete)."""
-    metadata = load_json(DATASET_METADATA_PATH)
+from apps.dataset_studio.ui.components.dataset_delete_confirmation import (
+    render_dataset_delete_confirmation
+)
 
-    for record in metadata:
-        if record["file_path"] == file_path:
-            record["status"] = "deleted"
+from shared.ui.components.page_header import (
+    render_page_header
+)
 
-    save_json(DATASET_METADATA_PATH, metadata)
+from shared.ui.components.page_footer import (
+    render_page_footer
+)
 
-
-def archive_dataset(file_path: str):
-    """Marks dataset as archived."""
-    metadata = load_json(DATASET_METADATA_PATH)
-
-    for record in metadata:
-        if record["file_path"] == file_path:
-            record["status"] = "archived"
-
-    save_json(DATASET_METADATA_PATH, metadata)
+from shared.config.constants import (
+    ICONS
+)
 
 
 # ============================================================
@@ -54,169 +54,53 @@ def archive_dataset(file_path: str):
 # ============================================================
 
 def render_dataset_screen():
-    st.title("📂 Dataset Studio")
-
-    col1, col2 = st.columns([1, 2])
 
     # ========================================================
-    # LEFT PANEL — Upload
+    # PAGE HEADER
     # ========================================================
-    with col1:
-        st.subheader("Upload Dataset")
 
-        # NEW: dataset type selection
-        dataset_type = st.radio(
-            "Select Dataset Type",
-            options=["Tech Data", "No Tech Data"]
-        )
+    render_page_header(
 
-        file = st.file_uploader("Upload Excel", type=["xlsx"])
+        title="Dataset Studio",
 
-        if file:
-            df = pd.read_excel(file)
+        description="""
+        Upload, manage, govern, and prepare enterprise
+        datasets for AI model training and validation.
+        """,
 
-            missing = validate_dataset(df)
-
-            if missing:
-                st.error(f"Missing columns: {missing}")
-                return
-
-            st.success("Dataset valid")
-            st.dataframe(df.head(), use_container_width=True)
-
-            if st.button("Save Dataset"):
-
-                record = register_dataset(
-                    file=file,
-                    df=df,
-                    dataset_type=dataset_type   # 👈 NEW
-                )
-
-                st.success(f"Saved {record['display_name']}")
-                st.rerun()
+        icon_name=ICONS["dataset_studio"]
+    )
 
     # ========================================================
-    # RIGHT PANEL — Registry
+    # WORKSPACE
     # ========================================================
-    with col2:
-        st.subheader("Dataset Registry")
 
-        st.info("""
-**Actions:**
-- 👁 View → Preview dataset  
-- 📦 Archive → Hide from active list  
-- 🗑 Delete → Soft delete (recoverable)  
-""")
+    left_panel, right_panel = st.columns(
+        [1, 2]
+    )
 
-        datasets = get_datasets()
+    # ========================================================
+    # LEFT PANEL
+    # ========================================================
 
-        if not datasets:
-            st.info("No datasets available")
-            return
+    with left_panel:
 
-        df_meta = pd.DataFrame(datasets)
+        render_dataset_upload()
 
-        # Ensure status exists
-        if "status" not in df_meta.columns:
-            df_meta["status"] = "active"
+    # ========================================================
+    # RIGHT PANEL
+    # ========================================================
 
-        # Only show active datasets
-        df_active = df_meta[df_meta["status"] == "active"].reset_index(drop=True)
+    with right_panel:
 
-        if df_active.empty:
-            st.info("No active datasets available")
-            return
+        render_dataset_registry()
 
-        # ----------------------------------------------------
-        # Table Header
-        # ----------------------------------------------------
-        header = st.columns([3, 2, 3, 2])
-        header[0].markdown("**Name**")
-        header[1].markdown("**Rows**")
-        header[2].markdown("**Created At**")
-        header[3].markdown("**Actions**")
+        render_dataset_delete_confirmation()
 
-        st.markdown("---")
+        render_dataset_preview()
 
-        # ----------------------------------------------------
-        # Rows
-        # ----------------------------------------------------
-        for idx, row in df_active.iterrows():
+    # ========================================================
+    # PAGE FOOTER
+    # ========================================================
 
-            cols = st.columns([3, 2, 3, 2])
-
-            cols[0].write(row.get("display_name", row["name"]))
-            cols[1].write(row["rows"])
-            cols[2].write(row["created_at"])
-
-            with cols[3]:
-                b1, b2, b3 = st.columns(3)
-
-                # 👁 VIEW
-                with b1:
-                    if st.button("👁", key=f"view_{idx}"):
-                        st.session_state["preview_dataset"] = row["file_path"]
-
-                # 📦 ARCHIVE
-                with b2:
-                    if st.button("📦", key=f"archive_{idx}"):
-                        archive_dataset(row["file_path"])
-                        st.success(f"{row['name']} archived")
-                        st.rerun()
-
-                # 🗑 DELETE (WITH CONFIRMATION)
-                with b3:
-                    if st.button("🗑", key=f"delete_{idx}"):
-                        st.session_state["confirm_delete"] = row["file_path"]
-                        st.session_state["delete_name"] = row["name"]
-
-        # ====================================================
-        # DELETE CONFIRMATION
-        # ====================================================
-        if "confirm_delete" in st.session_state:
-
-            st.warning(
-                f"Are you sure you want to delete '{st.session_state['delete_name']}'?"
-            )
-
-            c1, c2 = st.columns(2)
-
-            if c1.button("Yes, Delete"):
-                soft_delete_dataset(st.session_state["confirm_delete"])
-                st.success("Dataset deleted")
-
-                del st.session_state["confirm_delete"]
-                del st.session_state["delete_name"]
-
-                st.rerun()
-
-            if c2.button("Cancel"):
-                del st.session_state["confirm_delete"]
-                del st.session_state["delete_name"]
-
-        # ====================================================
-        # DATASET PREVIEW
-        # ====================================================
-        if "preview_dataset" in st.session_state:
-
-            st.markdown("## 📊 Dataset Preview")
-
-            file_path = st.session_state["preview_dataset"]
-
-            try:
-                df_preview = pd.read_excel(file_path)
-
-                st.dataframe(df_preview.head(50), use_container_width=True)
-
-                st.markdown(f"""
-**Rows:** {len(df_preview)}  
-**Columns:** {len(df_preview.columns)}
-""")
-
-                # Optional label distribution
-                if "Label" in df_preview.columns:
-                    st.markdown("### Label Distribution")
-                    st.bar_chart(df_preview["Label"].value_counts())
-
-            except Exception as e:
-                st.error(f"Failed to load dataset: {e}")
+    render_page_footer()

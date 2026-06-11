@@ -1,81 +1,134 @@
 """
-Dataset management:
-- versioning
-- saving
-- metadata tracking
+Dataset Management Service
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Handles dataset persistence and
+metadata registration.
+
+Responsibilities:
+-----------------
+- Persist uploaded datasets
+- Register dataset metadata
+- Retrieve registered datasets
 """
 
 import os
-from datetime import datetime
-from datetime import datetime
-import re
 
-from shared.config.storage import load_json, save_json
+from shared.config.storage import (
+    load_json,
+    save_json
+)
+
 from shared.config.constants import (
+
     DATASET_METADATA_PATH,
+
     DATASET_STORAGE_PATH
 )
 
+from apps.dataset_studio.core.dataset_naming import (
+    generate_versioned_filename
+)
+
+from apps.dataset_studio.core.dataset_metadata import (
+    create_dataset_record
+)
 
 
-def sanitize_name(name: str) -> str:
-    """
-    Cleans dataset name for safe file usage
-    """
-    name = name.lower().replace(" ", "_")
-    return re.sub(r"[^a-z0-9_]", "", name)
+# ============================================================
+# REGISTER DATASET
+# ============================================================
 
+def register_dataset(
 
-def generate_versioned_filename(dataset_name: str) -> str:
-    """
-    Generates timestamp-based versioned filename
-    """
-    clean_name = sanitize_name(dataset_name)
+    file,
 
-    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    df,
 
-    return f"{clean_name}__v{timestamp}.xlsx"
+    dataset_type
+):
 
-def register_dataset(file, df, dataset_type):
-    """
-    Registers dataset with explicit type (Tech / Non-Tech)
-    """
+    metadata = load_json(
+        DATASET_METADATA_PATH
+    )
 
-    metadata = load_json(DATASET_METADATA_PATH)
+    # ========================================================
+    # FILE NAMING
+    # ========================================================
 
-    # -----------------------------
-    # Controlled dataset naming
-    # -----------------------------
-    dataset_name = dataset_type  # 👈 NO file name dependency
+    filename = generate_versioned_filename(
+        dataset_type
+    )
 
-    filename = generate_versioned_filename(dataset_name)
-    path = os.path.join(DATASET_STORAGE_PATH, filename)
+    path = os.path.join(
 
-    os.makedirs(DATASET_STORAGE_PATH, exist_ok=True)
-    df.to_excel(path, index=False)
+        DATASET_STORAGE_PATH,
 
-    # Version (clean display)
-    version = datetime.now().strftime("%Y-%m-%d %H:%M")
+        filename
+    )
 
-    display_name = f"{dataset_name} (v{version})"
+    # ========================================================
+    # SAVE DATASET
+    # ========================================================
 
-    record = {
-        "name": dataset_name,            # logical name
-        "type": "tech" if dataset_type == "Tech Data" else "nontech",
-        "file_name": filename,
-        "file_path": path,
-        "rows": len(df),
-        "version": version,
-        "display_name": display_name,
-        "created_at": datetime.now().isoformat(),
-        "status": "active"
-    }
+    os.makedirs(
 
-    metadata.append(record)
-    save_json(DATASET_METADATA_PATH, metadata)
+        DATASET_STORAGE_PATH,
+
+        exist_ok=True
+    )
+
+    df.to_excel(
+
+        path,
+
+        index=False
+    )
+
+    # ========================================================
+    # CREATE METADATA RECORD
+    # ========================================================
+
+    record = create_dataset_record(
+
+        dataset_type=dataset_type,
+
+        filename=filename,
+
+        path=path,
+
+        row_count=len(df)
+    )
+
+    # ========================================================
+    # UPDATE REGISTRY
+    # ========================================================
+
+    metadata.append(
+        record
+    )
+
+    save_json(
+
+        DATASET_METADATA_PATH,
+
+        metadata
+    )
 
     return record
 
 
+# ============================================================
+# GET DATASETS
+# ============================================================
+
 def get_datasets():
-    return load_json(DATASET_METADATA_PATH)
+
+    return load_json(
+        DATASET_METADATA_PATH
+    )

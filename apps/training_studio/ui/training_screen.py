@@ -199,6 +199,13 @@ def render_training_screen():
 
                 dataset_info={
 
+                    "tech_dataset_id":
+                        dataset_config[
+                            "selected_tech"
+                        ][
+                            "dataset_id"
+                        ],
+
                     "tech_dataset":
                         dataset_config[
                             "selected_tech"
@@ -206,6 +213,12 @@ def render_training_screen():
                             "display_name"
                         ],
 
+                    "nontech_dataset_id":
+                        dataset_config[
+                            "selected_nontech"
+                        ][
+                            "dataset_id"
+                        ],
                     "nontech_dataset":
                         dataset_config[
                             "selected_nontech"
