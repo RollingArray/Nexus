@@ -27,7 +27,7 @@ def render_prediction_controls(
     with st.container(border=True):
 
         render_section_title(
-            "🚀 Execute Prediction",
+            "⚙️ Execute Prediction",
             "Run runtime AI classification using deployed configuration."
         )
 

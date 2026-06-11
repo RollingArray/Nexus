@@ -79,7 +79,7 @@ def render_prediction_results_table(
     with st.container(border=True):
 
         render_section_title(
-            "📋 Prediction Results",
+            "⚙️ Prediction Results",
             "Runtime AI classification results."
         )
 
