@@ -167,7 +167,7 @@ def render_dataset_registry():
             if dependencies:
 
                 c5.warning(
-                    f"In use {len(dependencies)}"
+                    f"In use {len(dependencies)} model(s)"
                 )
 
             else:
