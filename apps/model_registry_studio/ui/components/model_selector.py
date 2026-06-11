@@ -1,28 +1,119 @@
 import streamlit as st
 
+from shared.ui.components.section_title import (
+    render_section_title
+)
 
-def render_model_selector(df):
+
+# ============================================================
+# MODEL COMPARISON SELECTOR
+# ============================================================
+
+def render_model_selector(
+    df
+):
+
+    # ========================================================
+    # EMPTY STATE
+    # ========================================================
+
+    if df.empty:
+
+        st.info(
+            """
+            No registered models available for comparison.
+            Train and register models to begin performance
+            and safety analysis. 
+            """
+        )
+
+        return None, None, None
+
+    # ========================================================
+    # SECTION
+    # ========================================================
 
     with st.container(border=True):
-        st.markdown("### ⚖️ Compare Models")
-        
-        model_options = df["model_id"].tolist()
 
-        def get_model_path(mid):
-            return df[df["model_id"] == mid].iloc[0]["path"]
+        render_section_title(
 
-        colA, colB = st.columns(2)
+            "⚙️ Model Comparison Setup",
 
-        with colA:
-            if "model_a" not in st.session_state:
-                st.session_state["model_a"] = model_options[0]
+            """
+            Select two registered models to compare
+            performance metrics, operational risk,
+            and deployment readiness. Use the insights
+            from this analysis to inform promotion decisions
+            and production assignments across the DataLense platform.
+            """
+        )
 
-            model_a = st.selectbox("Model A", model_options)
+        # ====================================================
+        # AVAILABLE MODELS
+        # ====================================================
 
-        with colB:
-            model_b = st.selectbox(
-                "Model B",
-                ["-- Select Model --"] + model_options
+        model_options = (
+            df["model_id"]
+            .tolist()
+        )
+
+        # ====================================================
+        # PATH LOOKUP
+        # ====================================================
+
+        def get_model_path(
+            model_id
+        ):
+
+            return (
+                df[
+                    df["model_id"]
+                    == model_id
+                ]
+                .iloc[0]["path"]
             )
 
-        return model_a, model_b, get_model_path
+        # ====================================================
+        # MODEL SELECTION
+        # ====================================================
+
+        c1, c2 = st.columns(2)
+
+        with c1:
+
+            if "model_a" not in st.session_state:
+
+                st.session_state.model_a = (
+                    model_options[0]
+                )
+
+            model_a = st.selectbox(
+
+                label="Primary Model",
+
+                options=model_options,
+
+                key="model_a"
+            )
+
+        with c2:
+
+            model_b = st.selectbox(
+
+                label="Comparison Model",
+
+                options=[
+                    "-- Select Model --"
+                ] + model_options,
+
+                key="model_b"
+            )
+
+        return (
+
+            model_a,
+
+            model_b,
+
+            get_model_path
+        )

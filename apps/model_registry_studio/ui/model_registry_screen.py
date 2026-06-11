@@ -8,16 +8,39 @@ from apps.model_registry_studio.ui.components.model_selector import render_model
 from apps.model_registry_studio.ui.components.safety_banner import render_safety_banner
 from apps.model_registry_studio.ui.components.model_panel import render_model_panel
 from apps.model_registry_studio.ui.components.registry_table import render_registry_table
+from shared.ui.components.page_header import (
+    render_page_header
+)
+
+from shared.ui.components.page_footer import (
+    render_page_footer
+)
+
+from shared.config.constants import (
+    ICONS
+)
+
 
 # ===========================
 # Main Screen Renderer
 # ===========================
 def render_model_registry_screen():
 
-    # -------------------------
-    # Title
-    # -------------------------
-    st.title("📦 Model Registry")
+    # ========================================================
+    # PAGE HEADER
+    # ========================================================
+
+    render_page_header(
+
+        title="Model Registry Studio",
+
+        description="""
+        Manage model versions, deployment status, and lifecycle governance
+        to ensure trusted and controlled AI model operations.
+        """,
+
+        icon_name=ICONS["model_registry_studio"]
+    )
 
     # -------------------------
     # Load registry and display table
@@ -85,3 +108,9 @@ def render_model_registry_screen():
         else:
             # Model B panel only shows if a different model is selected
             render_model_panel(f"🅱️ {model_b}", meta_b)
+    
+    # ========================================================
+    # PAGE FOOTER
+    # ========================================================
+
+    render_page_footer()

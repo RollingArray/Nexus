@@ -1,46 +1,173 @@
-
 import streamlit as st
-from shared.ui.components.confusion_matrix import extract_risk_metrics
+
+from shared.ui.components.section_title import (
+    render_section_title
+)
+
+from shared.ui.components.confusion_matrix import (
+    extract_risk_metrics
+)
 
 
-def render_safety_banner(model_a, model_b, meta_a, meta_b):
+# ============================================================
+# MODEL SAFETY COMPARISON
+# ============================================================
+
+def render_safety_banner(
+
+    model_a,
+
+    model_b,
+
+    meta_a,
+
+    meta_b
+):
 
     if not meta_a or not meta_b:
+
         return
-    
+
+    # ========================================================
+    # EXTRACT SAFETY METRICS
+    # ========================================================
+
+    cm_a = (
+        meta_a["diagnostics"]["confusion_matrix"]
+    )
+
+    cm_b = (
+        meta_b["diagnostics"]["confusion_matrix"]
+    )
+
+    risk_a = extract_risk_metrics(
+        cm_a
+    )
+
+    risk_b = extract_risk_metrics(
+        cm_b
+    )
+
+    # ========================================================
+    # SECTION
+    # ========================================================
+
     with st.container(border=True):
-        cm_a = meta_a["diagnostics"]["confusion_matrix"]
-        cm_b = meta_b["diagnostics"]["confusion_matrix"]
 
-        risk_a = extract_risk_metrics(cm_a)
-        risk_b = extract_risk_metrics(cm_b)
+        render_section_title(
 
-        st.markdown("#### 🛡️ Model Safety Comparison Based on Wrong Auto")
-        st.caption(
-            "Lower Wrong Auto means safer automation. These are cases where technical data is incorrectly auto-classified as non-technical."
+            "⚙️ Model Safety Comparison",
+
+            """
+            Compare deployment risk based on incorrect
+            automated classifications. Lower Wrong Auto
+            values indicate safer operational behavior.
+            Use this analysis to inform promotion decisions
+            and production assignments across the DataLense platform.
+            """
         )
-        col1, _, col3 = st.columns([2,1,2])
 
-        col1.metric(model_a, risk_a["wrong_auto"], f"{risk_a['risk_pct']:.2f}%")
-        col3.metric(model_b, risk_b["wrong_auto"], f"{risk_b['risk_pct']:.2f}%")
+        # ====================================================
+        # SAFETY METRICS
+        # ====================================================
 
-        # -------------------------
-        # Winner logic
-        # -------------------------
+        c1, c2 = st.columns(2)
+
+        with c1:
+
+            st.metric(
+
+                label=model_a,
+
+                value=risk_a["wrong_auto"],
+
+                delta=f"{risk_a['risk_pct']:.2f}% Risk"
+            )
+
+        with c2:
+
+            st.metric(
+
+                label=model_b,
+
+                value=risk_b["wrong_auto"],
+
+                delta=f"{risk_b['risk_pct']:.2f}% Risk"
+            )
+
+        st.divider()
+
+        # ====================================================
+        # SAFETY RECOMMENDATION
+        # ====================================================
+
         if risk_a["wrong_auto"] < risk_b["wrong_auto"]:
-            winner = model_a
-            msg = f"✅ **{model_a} is SAFER** (lower Wrong Auto)"
-            st.success(msg)
+
+            st.success(
+                f"""
+                Recommended Deployment Candidate:
+                {model_a}
+
+                This model presents lower operational
+                automation risk and is currently the safer
+                deployment option.
+                """
+            )
 
         elif risk_b["wrong_auto"] < risk_a["wrong_auto"]:
-            winner = model_b
-            msg = f"✅ **{model_b} is SAFER** (lower Wrong Auto)"
-            st.success(msg)
+
+            st.success(
+                f"""
+                Recommended Deployment Candidate:
+                {model_b}
+
+                This model presents lower operational
+                automation risk and is currently the safer
+                deployment option.
+                """
+            )
 
         else:
-            st.info("Both models have equal risk")
-        
-        st.caption(
-            f"Tradeoff → Missed Auto: {model_a}: {risk_a['missed_auto']} | {model_b}: {risk_b['missed_auto']}"
+
+            st.info(
+                """
+                Both models currently exhibit equivalent
+                automation risk characteristics.
+                """
+            )
+
+        # ====================================================
+        # TRADE-OFF ANALYSIS
+        # ====================================================
+
+        c1, c2 = st.columns(2)
+
+        with c1:
+
+            st.info(
+                f"""
+                {model_a}
+
+                Missed Auto:
+                {risk_a['missed_auto']}
+                """
+            )
+
+        with c2:
+
+            st.info(
+                f"""
+                {model_b}
+
+                Missed Auto:
+                {risk_b['missed_auto']}
+                """
+            )
+
+        st.info(
+            """
+            Missed Auto represents records that could
+            have been automated but were routed for
+            manual review instead.
+            """
         )
-    

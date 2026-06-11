@@ -38,13 +38,13 @@ def render_model_panel(model_name, metadata):
             if "confidence_bands" in plots:
                 render_confidence_bands(plots["confidence_bands"])
 
-        with st.expander("📊 Model Details"):
-            st.markdown("##### 📂 Training Data")
+        with st.expander("⚙️ Model Details"):
+            st.markdown("##### ➤ Training Data")
             st.json(metadata.get("training_data", {}))
 
             c1, c2 = st.columns(2)
-            c1.markdown("##### ⚙️ Model Params")
+            c1.markdown("##### ➤ Model Params")
             c1.json(metadata.get("model_params", {}))
 
-            c2.markdown("##### 🔤 Vectorizer Params")
+            c2.markdown("##### ➤ Vectorizer Params")
             c2.json(metadata.get("vectorizer_params", {}))
