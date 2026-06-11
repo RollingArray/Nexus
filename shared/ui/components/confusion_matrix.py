@@ -8,60 +8,59 @@ from shared.ui.components.section_title import render_section_title
 # CONFUSION MATRIX
 
 def render_confusion_matrix(cm):
+    with st.container(border=True):
+        render_section_title(
+            "⚙️ Confusion Matrix",
+            "Shows how predictions compare with actual labels. Focus on minimizing **Wrong Auto (risk)** while maintaining automation."
+        )
 
-    render_section_title(
-        "Confusion Matrix",
-        "Shows how predictions compare with actual labels. Focus on minimizing **Wrong Auto (risk)** while maintaining automation."
-    )
+        cm = np.array(cm)
+        total = cm.sum()
+        percent = (cm / total) * 100
 
-    cm = np.array(cm)
-    total = cm.sum()
-    percent = (cm / total) * 100
-
-    cell_text = [
-        [
-            f"{cm[0][0]}<br>({percent[0][0]:.1f}%)<br>Safe Auto",
-            f"{cm[0][1]}<br>({percent[0][1]:.1f}%)<br>Missed Auto",
-        ],
-        [
-            f"{cm[1][0]}<br>({percent[1][0]:.1f}%)<br>Wrong Auto",
-            f"{cm[1][1]}<br>({percent[1][1]:.1f}%)<br>Correct Review",
+        cell_text = [
+            [
+                f"{cm[0][0]}<br>({percent[0][0]:.1f}%)<br>Safe Auto",
+                f"{cm[0][1]}<br>({percent[0][1]:.1f}%)<br>Missed Auto",
+            ],
+            [
+                f"{cm[1][0]}<br>({percent[1][0]:.1f}%)<br>Wrong Auto",
+                f"{cm[1][1]}<br>({percent[1][1]:.1f}%)<br>Correct Review",
+            ]
         ]
-    ]
 
-    color_map = np.array([[1, 2], [3, 1]])
+        color_map = np.array([[1, 2], [3, 1]])
 
-    colorscale = [
-        [0.0, "#06a004"],
-        [0.33, "#06a004"],
-        [0.34, "#be9902"],
-        [0.66, "#be9902"],
-        [0.67, "#ce1905"],
-        [1.0, "#ce1905"]
-    ]
+        colorscale = [
+            [0.0, "#06a004"],
+            [0.33, "#06a004"],
+            [0.34, "#be9902"],
+            [0.66, "#be9902"],
+            [0.67, "#ce1905"],
+            [1.0, "#ce1905"]
+        ]
 
-    fig = go.Figure(data=go.Heatmap(
-        z=color_map,
-        x=LABEL_ORDER,
-        y=LABEL_ORDER,
-        text=cell_text,
-        texttemplate="%{text}",
-        textfont={"size": 14, "color": "white"},
-        colorscale=colorscale,
-        showscale=False
-    ))
+        fig = go.Figure(data=go.Heatmap(
+            z=color_map,
+            x=LABEL_ORDER,
+            y=LABEL_ORDER,
+            text=cell_text,
+            texttemplate="%{text}",
+            textfont={"size": 14, "color": "white"},
+            colorscale=colorscale,
+            showscale=False
+        ))
 
-    fig.update_layout(
-        xaxis_title="Predicted →",
-        yaxis_title="Actual ↓",
-        template="plotly_dark",
-        height=400
-    )
+        fig.update_layout(
+            xaxis_title="Predicted →",
+            yaxis_title="Actual ↓",
+            template="plotly_dark",
+            height=400
+        )
 
-    fig.update_yaxes(autorange="reversed")
+        fig.update_yaxes(autorange="reversed")
 
-    st.plotly_chart(fig, use_container_width=True)
-    st.divider()
+        st.plotly_chart(fig, use_container_width=True)
 
 # ============================
 # RISK METRICS

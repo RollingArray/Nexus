@@ -19,7 +19,7 @@ def render_threshold_impact(
     with st.container(border=True):
 
         render_section_title(
-            "🎯 Threshold Impact",
+            "⚙️ Threshold Impact",
             "Impact of deployment threshold on automation coverage."
         )
 

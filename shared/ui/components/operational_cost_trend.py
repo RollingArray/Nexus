@@ -17,122 +17,123 @@ def render_operational_cost_trend(
     yearly_ai_costs
 ):
 
-    render_section_title(
+    with st.container(border=True):
+        render_section_title(
 
-        "📈 5-Year Operational Expense Trend",
+            "⚙️ 5-Year Operational Expense Trend",
 
-        """
-        Inflation-adjusted operational cost projection
-        comparing manual classification versus
-        AI-assisted classification using DataLense.
-        """
-    )
+            """
+            Inflation-adjusted operational cost projection
+            comparing manual classification versus
+            AI-assisted classification using DataLense.
+            """
+        )
 
-    years = [
-        "Year 1",
-        "Year 2",
-        "Year 3",
-        "Year 4",
-        "Year 5"
-    ]
+        years = [
+            "Year 1",
+            "Year 2",
+            "Year 3",
+            "Year 4",
+            "Year 5"
+        ]
 
-    fig = go.Figure()
+        fig = go.Figure()
 
-    # ========================================================
-    # MANUAL CLASSIFICATION
-    # ========================================================
+        # ========================================================
+        # MANUAL CLASSIFICATION
+        # ========================================================
 
-    fig.add_trace(
+        fig.add_trace(
 
-        go.Scatter(
+            go.Scatter(
 
-            x=years,
+                x=years,
 
-            y=yearly_manual_costs,
+                y=yearly_manual_costs,
 
-            mode="lines+markers",
+                mode="lines+markers",
 
-            name="Classify Manually",
+                name="Classify Manually",
 
-            line=dict(
-                width=4
-            ),
+                line=dict(
+                    width=4
+                ),
 
-            marker=dict(
-                size=10
+                marker=dict(
+                    size=10
+                )
             )
         )
-    )
 
-    # ========================================================
-    # DATALENSE
-    # ========================================================
+        # ========================================================
+        # DATALENSE
+        # ========================================================
 
-    fig.add_trace(
+        fig.add_trace(
 
-        go.Scatter(
+            go.Scatter(
 
-            x=years,
+                x=years,
 
-            y=yearly_ai_costs,
+                y=yearly_ai_costs,
 
-            mode="lines+markers",
+                mode="lines+markers",
 
-            name="Using DataLense",
+                name="Using DataLense",
 
-            line=dict(
-                width=4
-            ),
+                line=dict(
+                    width=4
+                ),
 
-            marker=dict(
-                size=10
+                marker=dict(
+                    size=10
+                )
             )
         )
-    )
 
-    # ========================================================
-    # LAYOUT
-    # ========================================================
+        # ========================================================
+        # LAYOUT
+        # ========================================================
 
-    fig.update_layout(
+        fig.update_layout(
 
-        template="plotly_dark",
+            template="plotly_dark",
 
-        height=450,
+            height=450,
 
-        hovermode="x unified",
+            hovermode="x unified",
 
-        xaxis_title="Operational Timeline",
+            xaxis_title="Operational Timeline",
 
-        yaxis_title="Estimated Operational Cost ($)",
+            yaxis_title="Estimated Operational Cost ($)",
 
-        font=dict(
-            size=15
-        ),
+            font=dict(
+                size=15
+            ),
 
-        xaxis=dict(
-            title_font=dict(size=18),
-            tickfont=dict(size=15)
-        ),
+            xaxis=dict(
+                title_font=dict(size=18),
+                tickfont=dict(size=15)
+            ),
 
-        yaxis=dict(
-            title_font=dict(size=18),
-            tickfont=dict(size=15)
-        ),
+            yaxis=dict(
+                title_font=dict(size=18),
+                tickfont=dict(size=15)
+            ),
 
-        legend=dict(
-            font=dict(size=15)
+            legend=dict(
+                font=dict(size=15)
+            )
         )
-    )
 
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
 
-    st.caption(
-        """
-        Year-over-year operational cost simulation
-        adjusted using projected labor inflation assumptions.
-        """
-    )
+        st.caption(
+            """
+            Year-over-year operational cost simulation
+            adjusted using projected labor inflation assumptions.
+            """
+        )

@@ -4,27 +4,26 @@ from shared.ui.components.section_title import render_section_title
 
 def render_feature_importance(features):
 
-    render_section_title(
-        "Top Drivers of Model Decisions",
-        "Words that influence classification. Helps understand model behavior."
-    )
+    with st.container(border=True):
+        render_section_title(
+            "⚙️ Top Drivers of Model Decisions",
+            "Words that influence classification. Helps understand model behavior."
+        )
 
-    colA, colB = st.columns(2)
+        colA, colB = st.columns(2)
 
-    with colA:
-        st.markdown("###### Drives 'No Tech Data'")
-        data = features.get("drives_nontech", [])
-        if data:
-            st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
-        else:
-            st.info("No signals")
+        with colA:
+            st.markdown("###### Drives 'No Tech Data'")
+            data = features.get("drives_nontech", [])
+            if data:
+                st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
+            else:
+                st.info("No signals")
 
-    with colB:
-        st.markdown("###### Drives 'Tech Data'")
-        data = features.get("drives_tech", [])
-        if data:
-            st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
-        else:
-            st.info("No signals")
-
-    st.divider()
+        with colB:
+            st.markdown("###### Drives 'Tech Data'")
+            data = features.get("drives_tech", [])
+            if data:
+                st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
+            else:
+                st.info("No signals")
