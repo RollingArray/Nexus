@@ -16,7 +16,7 @@ def render_threshold_slider(
     with st.container(border=True):
 
         render_section_title(
-            "🎯 Decision Threshold", 
+            "⚙️ Decision Threshold", 
             "Higher threshold reduces Wrong Auto risk but also reduces automation coverage."
         )
 

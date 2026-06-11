@@ -4,6 +4,9 @@ import pandas as pd
 from shared.ui.components.section_title import (
     render_section_title
 )
+from shared.ui.components.sub_section_title import (
+    render_subsection_title
+)
 
 
 # ============================================================
@@ -15,7 +18,7 @@ def render_validation_dataset_upload():
     with st.container(border=True):
 
         render_section_title(
-            "📂 External Validation Dataset",
+            "⚙️ External Validation Dataset",
             "Upload already classified ground-truth datasets to validate real-world model safety."
         )
 
@@ -73,7 +76,14 @@ def render_validation_dataset_upload():
         # PREVIEW
         # ====================================================
 
-        st.markdown("### Preview")
+        render_subsection_title(
+
+            title="Dataset Preview",
+
+            description="""
+            Review uploaded records before running validation.
+            """,
+        )
 
         st.dataframe(
             df_validation.head(),
@@ -84,7 +94,14 @@ def render_validation_dataset_upload():
         # DATASET CONFIG
         # ====================================================
 
-        st.markdown("### 🧩 Configure Dataset")
+        render_subsection_title(
+
+            title="Configure Dataset",
+
+            description="""
+            Select the target column and validation settings.
+            """,
+        )
 
         text_cols = st.multiselect(
             "Select Text Columns",

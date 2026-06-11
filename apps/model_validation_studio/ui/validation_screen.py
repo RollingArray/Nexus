@@ -63,6 +63,18 @@ from apps.model_validation_studio.ui.components.validation_save import (
     render_validation_save
 )
 
+from shared.ui.components.page_header import (
+    render_page_header
+)
+
+from shared.ui.components.page_footer import (
+    render_page_footer
+)
+
+from shared.config.constants import (
+    ICONS
+)
+
 # ============================================================
 # CONFIG
 # ============================================================
@@ -100,7 +112,22 @@ def on_validation_model_change():
 
 def render_validation_screen():
 
-    st.title("🧪 Model Validation")
+    # ========================================================
+    # PAGE HEADER
+    # ========================================================
+
+    render_page_header(
+
+        title="Model Validation",
+
+        description="""
+        Assess model accuracy, confidence distribution,
+        and operational risk before promoting models
+        to production deployment.
+        """,
+
+        icon_name=ICONS["model_validation_studio"]
+    )
 
     # ========================================================
     # LOAD REGISTRY
@@ -188,7 +215,7 @@ def render_validation_screen():
     with st.container(border=True):
 
         render_section_title(
-            "🚀 Execute Validation",
+            "⚙️ Execute Validation",
             "Runs inference once and stores results for interactive threshold tuning."
         )
 
@@ -429,3 +456,9 @@ def render_validation_screen():
         risk_pct=risk["risk_pct"],
         coverage_pct=coverage_pct
     )
+
+    # ========================================================
+    # PAGE FOOTER
+    # ========================================================
+
+    render_page_footer()
