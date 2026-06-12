@@ -82,12 +82,12 @@ def render_registry_table(
         # ====================================================
 
         header = st.columns(
-            [5, 2, 2, 2, 2]
+            [4, 4, 2, 2, 2]
         )
 
         header[0].markdown("**Model ID**")
 
-        header[1].markdown("**Algorithm**")
+        header[1].markdown("**Pipeline**")
 
         header[2].markdown("**Accuracy**")
 
@@ -104,7 +104,7 @@ def render_registry_table(
         for idx, row in df.iterrows():
 
             cols = st.columns(
-                [5, 2, 2, 2, 2]
+                [4, 4, 2, 2, 2]
             )
 
             # -----------------------------------------------
@@ -121,13 +121,13 @@ def render_registry_table(
             )
 
             # -----------------------------------------------
-            # ALGORITHM
+            # PIPELINE
             # -----------------------------------------------
 
             cols[1].markdown(
                 f"""
                 <span style='font-size:13px'>
-                {row['algorithm']}
+                {row['pipeline']}
                 </span>
                 """,
                 unsafe_allow_html=True
