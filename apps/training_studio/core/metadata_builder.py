@@ -1,3 +1,25 @@
+"""
+Model Metadata Builder
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Constructs standardized metadata for
+trained models and persisted artifacts.
+
+Responsibilities:
+-----------------
+- Training metadata
+- Model configuration
+- Vectorizer configuration
+- Evaluation metrics
+- Diagnostic artifacts
+- Dataset lineage information
+"""
+
 from shared.config.constants import (
     LABELS
 )
@@ -14,6 +36,10 @@ from shared.utils.serializer import (
 def build_model_metadata(
 
     model_id,
+
+    model_key,
+
+    pipeline,
 
     algorithm,
 
@@ -33,6 +59,10 @@ def build_model_metadata(
     return {
 
         "model_id": model_id,
+
+        "model_key": model_key,
+
+        "pipeline": pipeline,
 
         "algorithm": algorithm,
 

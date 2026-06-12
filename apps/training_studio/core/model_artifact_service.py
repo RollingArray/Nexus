@@ -1,3 +1,25 @@
+"""
+Model Artifact Service
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Persists trained model artifacts,
+metadata, and registry entries.
+
+Responsibilities:
+-----------------
+- Save model artifacts
+- Save vectorizer artifacts
+- Save label encoder
+- Generate model metadata
+- Update model registry
+- Create versioned model identifiers
+"""
+
 import os
 import joblib
 
@@ -25,6 +47,9 @@ from apps.training_studio.core.metadata_builder import (
     build_model_metadata
 )
 
+from apps.training_studio.config.model_catalog import (
+    MODEL_CATALOG
+)
 
 # ============================================================
 # SAVE TRAINED MODEL
@@ -36,7 +61,7 @@ def save_trained_model(
 
     vectorizer,
 
-    algorithm,
+    model_key,
 
     params,
 
@@ -55,17 +80,16 @@ def save_trained_model(
         .strftime("%Y-%m-%d_%H-%M-%S")
     )
 
-    algo_map = {
-
-        "Logistic Regression":
-            "lr"
-    }
+    catalog_entry = (
+        MODEL_CATALOG[
+            model_key
+        ]
+    )
 
     algo_short = (
-        algo_map.get(
-            algorithm,
-            "model"
-        )
+        catalog_entry[
+            "short_name"
+        ]
     )
 
     model_id = (
@@ -141,7 +165,15 @@ def save_trained_model(
 
             model_id=model_id,
 
-            algorithm=algorithm,
+            model_key=model_key,
+
+            pipeline=catalog_entry[
+                "display_name"
+            ],
+
+            algorithm=catalog_entry[
+                "algorithm"
+            ],
 
             timestamp=timestamp,
 
@@ -175,8 +207,13 @@ def save_trained_model(
         "model_id":
             model_id,
 
-        "algorithm":
-            algorithm,
+        "model_key":
+            model_key,
+
+        "pipeline":
+            catalog_entry[
+                "display_name"
+            ],
 
         "accuracy":
             metadata["metrics"][

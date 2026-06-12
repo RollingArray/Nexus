@@ -17,6 +17,10 @@ from apps.training_studio.core.model_artifact_service import (
     save_trained_model
 )
 
+from apps.training_studio.config.model_catalog import (
+    MODEL_CATALOG
+)
+
 
 # ============================================================
 # TRAIN MODEL
@@ -26,7 +30,7 @@ def train_model(
 
     df,
 
-    algorithm="Logistic Regression",
+    model_key,
 
     params=None,
 
@@ -81,11 +85,17 @@ def train_model(
         )
     )
 
+    catalog_entry = (
+        MODEL_CATALOG[
+            model_key
+        ]
+    )
+        
     # ========================================================
     # MODEL ROUTING
     # ========================================================
 
-    if algorithm == "Logistic Regression":
+    if model_key == "tfidf_lr":
 
         model, vectorizer, X_train_vec, X_test_vec = (
 
@@ -101,10 +111,22 @@ def train_model(
             )
         )
 
+    elif model_key == "tfidf_rf":
+
+        raise NotImplementedError(
+            "TF-IDF + Random Forest not implemented"
+        )
+
+    elif model_key == "tfidf_xgb":
+
+        raise NotImplementedError(
+            "TF-IDF + XGBoost not implemented"
+        )
+
     else:
 
         raise NotImplementedError(
-            f"{algorithm} not implemented"
+            f"{model_key} not implemented"
         )
 
     # ========================================================
@@ -143,7 +165,7 @@ def train_model(
 
                 vectorizer=vectorizer,
 
-                algorithm=algorithm,
+                model_key=model_key,
 
                 params=params,
 
