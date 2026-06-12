@@ -142,15 +142,58 @@ def render_training_screen():
                 "(1,3)": (1, 3)
             }
 
-            class_weight_value = (
+            # ========================================================
+            # BUILD TRAINING PARAMETERS
+            # ========================================================
 
-                None
-
-                if training_config["class_weight"]
-                == "none"
-
-                else "balanced"
+            params = dict(
+                training_config
             )
+
+            # ========================================================
+            # NORMALIZE NGRAM
+            # ========================================================
+
+            params["ngram_range"] = (
+
+                ngram_map[
+                    params["ngram"]
+                ]
+            )
+
+            # ========================================================
+            # NORMALIZE CLASS WEIGHT
+            # ========================================================
+
+            if "class_weight" in params:
+
+                params["class_weight"] = (
+
+                    None
+
+                    if params["class_weight"]
+                    == "none"
+
+                    else "balanced"
+                )
+
+            # ========================================================
+            # REMOVE UI-ONLY FIELDS
+            # ========================================================
+
+            params.pop(
+                "model_key",
+                None
+            )
+
+            params.pop(
+                "ngram",
+                None
+            )
+
+            # ========================================================
+            # TRAIN
+            # ========================================================
 
             results = train_model(
 
@@ -160,42 +203,7 @@ def render_training_screen():
                     "model_key"
                 ],
 
-                params={
-
-                    "C":
-                        training_config["C"],
-
-                    "max_iter":
-                        training_config["max_iter"],
-
-                    "solver":
-                        training_config["solver"],
-
-                    "class_weight":
-                        class_weight_value,
-
-                    "max_features":
-                        training_config[
-                            "max_features"
-                        ],
-
-                    "min_df":
-                        training_config[
-                            "min_df"
-                        ],
-
-                    "ngram_range":
-                        ngram_map[
-                            training_config[
-                                "ngram"
-                            ]
-                        ],
-
-                    "use_stopwords":
-                        training_config[
-                            "use_stopwords"
-                        ]
-                },
+                params=params,
 
                 dataset_info={
 
@@ -219,6 +227,7 @@ def render_training_screen():
                         ][
                             "dataset_id"
                         ],
+
                     "nontech_dataset":
                         dataset_config[
                             "selected_nontech"

@@ -1,3 +1,23 @@
+"""
+Model Evaluator
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Provides common evaluation and
+diagnostic generation for all
+classification models.
+
+Used By:
+--------
+- TF-IDF + Logistic Regression
+- TF-IDF + Random Forest
+- TF-IDF + XGBoost
+"""
+
 from sklearn.metrics import (
 
     accuracy_score,

@@ -25,8 +25,9 @@ Used By:
 from apps.training_studio.ui.components.training_parameters.lr_parameters import (
     render_lr_parameters
 )
-
-
+from apps.training_studio.ui.components.training_parameters.rf_parameters import (
+    render_rf_parameters
+)
 
 MODEL_CATALOG = {
 
@@ -70,5 +71,8 @@ MODEL_CATALOG = {
 PARAMETER_RENDERERS = {
 
     "tfidf_lr":
-        render_lr_parameters
+        render_lr_parameters,
+
+    "tfidf_rf":
+        render_rf_parameters
 }

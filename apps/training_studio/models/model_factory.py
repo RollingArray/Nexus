@@ -1,9 +1,27 @@
+"""
+Model Factory
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Creates vectorizers and machine
+learning model instances used by
+training pipelines.
+"""
+
 from sklearn.feature_extraction.text import (
     TfidfVectorizer
 )
 
 from sklearn.linear_model import (
     LogisticRegression
+)
+
+from sklearn.ensemble import (
+    RandomForestClassifier
 )
 
 
@@ -124,4 +142,50 @@ def build_logistic_regression(
         penalty=penalty,
 
         random_state=42
+    )
+
+# ============================================================
+# RANDOM FOREST
+# ============================================================
+
+def build_random_forest(
+    params
+):
+
+    n_estimators = params.get(
+        "n_estimators",
+        200
+    )
+
+    max_depth = params.get(
+        "max_depth"
+    )
+
+    min_samples_split = params.get(
+        "min_samples_split",
+        2
+    )
+
+    class_weight = params.get(
+        "class_weight",
+        "balanced"
+    )
+
+    if class_weight == "none":
+
+        class_weight = None
+
+    return RandomForestClassifier(
+
+        n_estimators=n_estimators,
+
+        max_depth=max_depth,
+
+        min_samples_split=min_samples_split,
+
+        class_weight=class_weight,
+
+        random_state=42,
+
+        n_jobs=-1
     )

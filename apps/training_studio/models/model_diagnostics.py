@@ -29,39 +29,111 @@ def generate_feature_importance(
         vectorizer.get_feature_names_out()
     )
 
-    coefficients = (
-        model.coef_[0]
-    )
+    # ========================================================
+    # LOGISTIC REGRESSION
+    # ========================================================
 
-    top_positive = (
-        np.argsort(coefficients)[-top_n:]
-    )
+    if hasattr(
+        model,
+        "coef_"
+    ):
 
-    top_negative = (
-        np.argsort(coefficients)[:top_n]
-    )
+        scores = (
+            model.coef_[0]
+        )
+
+        top_positive = (
+            np.argsort(scores)[-top_n:]
+        )
+
+        top_negative = (
+            np.argsort(scores)[:top_n]
+        )
+
+        return {
+
+            "drives_nontech": [
+
+                (
+                    feature_names[i],
+
+                    round(
+                        float(scores[i]),
+                        4
+                    )
+                )
+
+                for i in top_positive[::-1]
+            ],
+
+            "drives_tech": [
+
+                (
+                    feature_names[i],
+
+                    round(
+                        float(scores[i]),
+                        4
+                    )
+                )
+
+                for i in top_negative
+            ]
+        }
+
+    # ========================================================
+    # RANDOM FOREST / XGBOOST
+    # ========================================================
+
+    if hasattr(
+        model,
+        "feature_importances_"
+    ):
+
+        scores = (
+            model.feature_importances_
+        )
+
+        top_features = (
+            np.argsort(scores)[-top_n:]
+        )
+
+        features = [
+
+            (
+                feature_names[i],
+
+                round(
+                    float(scores[i]),
+                    4
+                )
+            )
+
+            for i in top_features[::-1]
+        ]
+
+        # ----------------------------------------------------
+        # Maintain UI compatibility
+        # ----------------------------------------------------
+
+        return {
+
+            "drives_nontech":
+                features,
+
+            "drives_tech":
+                []
+        }
+
+    # ========================================================
+    # FALLBACK
+    # ========================================================
 
     return {
 
-        "drives_nontech": [
+        "drives_nontech": [],
 
-            (
-                feature_names[i],
-                round(coefficients[i], 4)
-            )
-
-            for i in top_positive[::-1]
-        ],
-
-        "drives_tech": [
-
-            (
-                feature_names[i],
-                round(coefficients[i], 4)
-            )
-
-            for i in top_negative
-        ]
+        "drives_tech": []
     }
 
 

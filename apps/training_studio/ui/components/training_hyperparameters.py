@@ -14,13 +14,11 @@ components into a single payload.
 
 import streamlit as st
 
-from apps.training_studio.config.model_catalog import MODEL_CATALOG, PARAMETER_RENDERERS
+from apps.training_studio.config.model_catalog import (
+    PARAMETER_RENDERERS
+)
 from apps.training_studio.ui.components.training_parameters.model_pipeline_selector import (
     render_model_pipeline_selector
-)
-
-from apps.training_studio.ui.components.training_parameters.lr_parameters import (
-    render_lr_parameters
 )
 
 from apps.training_studio.ui.components.training_parameters.tfidf_parameters import (
@@ -51,12 +49,6 @@ def render_training_hyperparameters():
     # ========================================================
     # MODEL PARAMETERS
     # ========================================================
-
-    catalog_entry = (
-        MODEL_CATALOG[
-            model_key
-        ]
-    )
 
     if model_key in PARAMETER_RENDERERS:
 

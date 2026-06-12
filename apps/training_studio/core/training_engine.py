@@ -21,6 +21,11 @@ from apps.training_studio.config.model_catalog import (
     MODEL_CATALOG
 )
 
+from apps.training_studio.models.rf_tfidf import (
+    train_rf_tfidf,
+    fit_and_evaluate as fit_and_evaluate_rf
+)
+
 
 # ============================================================
 # TRAIN MODEL
@@ -113,8 +118,18 @@ def train_model(
 
     elif model_key == "tfidf_rf":
 
-        raise NotImplementedError(
-            "TF-IDF + Random Forest not implemented"
+        model, vectorizer, X_train_vec, X_test_vec = (
+
+            train_rf_tfidf(
+
+                X_train,
+
+                X_test,
+
+                y_train,
+                
+                params
+            )
         )
 
     elif model_key == "tfidf_xgb":
