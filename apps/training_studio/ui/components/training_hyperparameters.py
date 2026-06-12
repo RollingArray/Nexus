@@ -1,7 +1,30 @@
+"""
+Training Hyperparameters
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Aggregates pipeline-specific and
+shared training configuration
+components into a single payload.
+"""
+
 import streamlit as st
 
-from shared.ui.components.section_title import (
-    render_section_title
+from apps.training_studio.config.model_catalog import MODEL_CATALOG, PARAMETER_RENDERERS
+from apps.training_studio.ui.components.training_parameters.model_pipeline_selector import (
+    render_model_pipeline_selector
+)
+
+from apps.training_studio.ui.components.training_parameters.lr_parameters import (
+    render_lr_parameters
+)
+
+from apps.training_studio.ui.components.training_parameters.tfidf_parameters import (
+    render_tfidf_parameters
 )
 
 
@@ -12,208 +35,62 @@ from shared.ui.components.section_title import (
 def render_training_hyperparameters():
 
     # ========================================================
-    # SECTION
+    # PIPELINE SELECTION
     # ========================================================
-    with st.container(border=True):
-        render_section_title(
 
-            "⚙️ Model Configuration",
+    pipeline_config = (
+        render_model_pipeline_selector()
+    )
 
-            """
-            Configure training and vectorization
-            parameters that control model behavior,
-            learning characteristics, and feature
-            extraction.
-            """
-        )
-
-        # ========================================================
-        # ALGORITHM
-        # ========================================================
-
-        algorithm = st.selectbox(
-
-            "Algorithm",
-
-            [
-                "Logistic Regression"
-            ]
-        )
+    model_key = (
+        pipeline_config[
+            "model_key"
+        ]
+    )
 
     # ========================================================
     # MODEL PARAMETERS
     # ========================================================
 
-    with st.container(border=True):
-        render_section_title(
+    catalog_entry = (
+        MODEL_CATALOG[
+            model_key
+        ]
+    )
 
-            "➜ Training Parameters",
+    if model_key in PARAMETER_RENDERERS:
 
-            """
-            Configure optimization and class
-            balancing behavior.
-            """
+        model_params = (
+            PARAMETER_RENDERERS[
+                model_key
+            ]()
         )
 
-        c1, c2 = st.columns(2)
+    else:
 
-        with c1:
-
-            C = st.slider(
-
-                "Regularization Strength (C)",
-
-                min_value=0.01,
-
-                max_value=10.0,
-
-                value=1.0,
-
-                help="""
-                Lower values create simpler models.
-                Higher values allow more complexity.
-                """
-            )
-
-            solver = st.selectbox(
-
-                "Solver",
-
-                [
-                    "liblinear",
-                    "lbfgs"
-                ],
-
-                help="""
-                Optimization strategy used during
-                training.
-                """
-            )
-
-        with c2:
-
-            max_iter = st.slider(
-
-                "Max Iterations",
-
-                min_value=100,
-
-                max_value=2000,
-
-                value=1000,
-
-                help="""
-                Maximum optimization iterations.
-                """
-            )
-
-            class_weight = st.selectbox(
-
-                "Class Weight",
-
-                [
-                    "balanced",
-                    "none"
-                ],
-
-                help="""
-                Apply weighting to compensate
-                for class imbalance.
-                """
-            )
-
-    # ========================================================
-    # VECTORIZATION
-    # ========================================================
-
-    with st.container(border=True):
-        render_section_title(
-
-            "➜ Text Vectorization",
-
-            """
-            Configure how textual metadata is
-            transformed into machine learning
-            features.
-            """
+        st.info(
+            "Pipeline-specific parameters coming soon."
         )
 
-        c1, c2 = st.columns(2)
+        model_params = {}
 
-        with c1:
+    # ========================================================
+    # TF-IDF PARAMETERS
+    # ========================================================
 
-            max_features = st.slider(
+    tfidf_params = (
+        render_tfidf_parameters()
+    )
 
-                "Max Features",
+    # ========================================================
+    # RETURN
+    # ========================================================
 
-                min_value=1000,
+    return {
 
-                max_value=10000,
+        **pipeline_config,
 
-                value=3000
-            )
+        **model_params,
 
-            min_df = st.slider(
-
-                "Min Document Frequency",
-
-                min_value=1,
-
-                max_value=10,
-
-                value=2
-            )
-
-        with c2:
-
-            ngram = st.selectbox(
-
-                "N-Gram Range",
-
-                [
-                    "(1,1)",
-                    "(1,2)",
-                    "(1,3)"
-                ]
-            )
-
-            use_stopwords = st.checkbox(
-
-                "Remove Stop Words",
-
-                value=True
-            )
-
-        # ========================================================
-        # RETURN
-        # ========================================================
-
-        return {
-
-            "algorithm":
-                algorithm,
-
-            "C":
-                C,
-
-            "max_iter":
-                max_iter,
-
-            "solver":
-                solver,
-
-            "class_weight":
-                class_weight,
-
-            "max_features":
-                max_features,
-
-            "min_df":
-                min_df,
-
-            "ngram":
-                ngram,
-
-            "use_stopwords":
-                use_stopwords
-        }
+        **tfidf_params
+    }

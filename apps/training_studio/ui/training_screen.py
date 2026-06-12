@@ -156,8 +156,8 @@ def render_training_screen():
 
                 df=df_combined,
 
-                algorithm=training_config[
-                    "algorithm"
+                model_key=training_config[
+                    "model_key"
                 ],
 
                 params={
