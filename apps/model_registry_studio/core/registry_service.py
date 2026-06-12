@@ -1,3 +1,21 @@
+"""
+Model Registry Service
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Registry operations for trained models.
+
+Responsibilities:
+-----------------
+- Load registry
+- Load model metadata
+- Manage active model assignment
+"""
+
 import json
 import os
 from shared.config.constants import MODEL_REGISTRY_PATH
@@ -7,7 +25,11 @@ from shared.config.storage import save_json
 def load_registry():
     if not os.path.exists(MODEL_REGISTRY_PATH):
         return []
-    with open(MODEL_REGISTRY_PATH, "r") as f:
+    with open(
+        MODEL_REGISTRY_PATH,
+        "r",
+        encoding="utf-8"
+    ) as f:
         return json.load(f)
 
 
@@ -15,7 +37,11 @@ def load_metadata(model_path):
     meta_path = os.path.join(model_path, "metadata.json")
     if not os.path.exists(meta_path):
         return None
-    with open(meta_path, "r") as f:
+    with open(
+        meta_path,
+        "r",
+        encoding="utf-8"
+    ) as f:
         return json.load(f)
 
 
