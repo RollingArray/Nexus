@@ -88,28 +88,89 @@ def build_model_metadata(
         # MODEL PARAMS
         # ====================================================
 
-        "model_params": {
+        "model_params":
 
-            "C":
-                params.get("C"),
+            {
 
-            "max_iter":
-                params.get("max_iter"),
+                "C":
+                    params.get("C"),
 
-            "solver":
-                params.get("solver"),
+                "max_iter":
+                    params.get("max_iter"),
 
-            "penalty":
-                params.get(
-                    "penalty",
-                    "l2"
-                ),
+                "solver":
+                    params.get("solver"),
 
-            "class_weight":
-                params.get(
-                    "class_weight"
-                )
-        },
+                "penalty":
+                    params.get(
+                        "penalty",
+                        "l2"
+                    ),
+
+                "class_weight":
+                    params.get(
+                        "class_weight"
+                    )
+            }
+
+            if model_key == "tfidf_lr"
+
+            else
+
+            {
+
+                "n_estimators":
+                    params.get(
+                        "n_estimators"
+                    ),
+
+                "max_depth":
+                    params.get(
+                        "max_depth"
+                    ),
+
+                "min_samples_split":
+                    params.get(
+                        "min_samples_split"
+                    ),
+
+                "class_weight":
+                    params.get(
+                        "class_weight"
+                    )
+            }
+
+            if model_key == "tfidf_rf"
+
+            else
+
+            {
+
+                "n_estimators":
+                    params.get(
+                        "n_estimators"
+                    ),
+
+                "max_depth":
+                    params.get(
+                        "max_depth"
+                    ),
+
+                "learning_rate":
+                    params.get(
+                        "learning_rate"
+                    ),
+
+                "subsample":
+                    params.get(
+                        "subsample"
+                    ),
+
+                "scale_pos_weight":
+                    params.get(
+                        "scale_pos_weight"
+                    )
+            },
 
         # ====================================================
         # VECTORIZER PARAMS

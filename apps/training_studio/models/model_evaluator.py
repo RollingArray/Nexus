@@ -71,15 +71,42 @@ def evaluate_model(
         model.predict(X_test)
     )
 
+    # ========================================================
+    # XGBOOST LABEL DECODING
+    # ========================================================
+
+    if hasattr(
+        model,
+        "label_encoder_"
+    ):
+
+        predictions = (
+
+            model.label_encoder_
+            .inverse_transform(
+                predictions
+            )
+        )
+
     probabilities = (
         model.predict_proba(X_test)
     )
 
-    pos_index = list(
-        model.classes_
-    ).index(
-        POS_LABEL
-    )
+    # ========================================================
+    # POSITIVE CLASS INDEX
+    # ========================================================
+
+    if POS_LABEL in model.classes_:
+
+        pos_index = (
+            list(model.classes_)
+            .index(POS_LABEL)
+        )
+
+    else:
+
+        # XGBoost uses encoded classes
+        pos_index = 1
 
     pos_probs = (
         probabilities[:, pos_index]
@@ -152,6 +179,7 @@ def evaluate_model(
     # ========================================================
 
     precision_vals, recall_vals, _ = (
+
         precision_recall_curve(
 
             y_binary,

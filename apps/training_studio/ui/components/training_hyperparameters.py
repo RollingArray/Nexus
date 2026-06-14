@@ -24,15 +24,18 @@ from apps.training_studio.ui.components.training_parameters.model_pipeline_selec
 from apps.training_studio.ui.components.training_parameters.tfidf_parameters import (
     render_tfidf_parameters
 )
+from apps.training_studio.ui.components.training_parameters.xgb_parameters import render_xgb_parameters
 
 
 # ============================================================
 # TRAINING HYPERPARAMETERS
 # ============================================================
 
-def render_training_hyperparameters():
+def render_training_hyperparameters(
+        scale_pos_weight=None
+):
 
-    # ========================================================
+    # ======================pipeline_config==================================
     # PIPELINE SELECTION
     # ========================================================
 
@@ -52,11 +55,21 @@ def render_training_hyperparameters():
 
     if model_key in PARAMETER_RENDERERS:
 
-        model_params = (
-            PARAMETER_RENDERERS[
-                model_key
-            ]()
-        )
+        if model_key == "tfidf_xgb":
+
+            model_params = (
+                render_xgb_parameters(
+                    scale_pos_weight
+                )
+            )
+
+        else:
+
+            model_params = (
+                PARAMETER_RENDERERS[
+                    model_key
+                ]()
+            )
 
     else:
 

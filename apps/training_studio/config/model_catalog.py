@@ -28,6 +28,9 @@ from apps.training_studio.ui.components.training_parameters.lr_parameters import
 from apps.training_studio.ui.components.training_parameters.rf_parameters import (
     render_rf_parameters
 )
+from apps.training_studio.ui.components.training_parameters.xgb_parameters import (
+    render_xgb_parameters
+)
 
 MODEL_CATALOG = {
 
@@ -74,5 +77,8 @@ PARAMETER_RENDERERS = {
         render_lr_parameters,
 
     "tfidf_rf":
-        render_rf_parameters
+        render_rf_parameters,
+    
+    "tfidf_xgb":
+        render_xgb_parameters
 }

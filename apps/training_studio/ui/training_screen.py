@@ -95,12 +95,41 @@ def render_training_screen():
             dataset_config
         )
 
+        # ========================================================
+        # XGBOOST AUTO CLASS WEIGHT
+        # ========================================================
+
+        tech_count = int(
+            dataset_config[
+                "selected_tech"
+            ]["rows"]
+        )
+
+        nontech_count = int(
+            dataset_config[
+                "selected_nontech"
+            ]["rows"]
+        )
+
+        scale_pos_weight = (
+
+            nontech_count
+            /
+            tech_count
+
+            if tech_count > 0
+
+            else 1.0
+        )
         # ----------------------------------------------------
         # TRAINING CONFIGURATION
         # ----------------------------------------------------
 
         training_config = (
-            render_training_hyperparameters()
+            render_training_hyperparameters(
+                scale_pos_weight=
+                    scale_pos_weight
+            )
         )
 
         # ----------------------------------------------------

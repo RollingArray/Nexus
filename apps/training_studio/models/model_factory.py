@@ -16,6 +16,18 @@ from sklearn.feature_extraction.text import (
     TfidfVectorizer
 )
 
+from xgboost import (
+    XGBClassifier
+)
+
+from sklearn.linear_model import (
+    LogisticRegression
+)
+
+from sklearn.ensemble import (
+    RandomForestClassifier
+)
+
 from sklearn.linear_model import (
     LogisticRegression
 )
@@ -184,6 +196,61 @@ def build_random_forest(
         min_samples_split=min_samples_split,
 
         class_weight=class_weight,
+
+        random_state=42,
+
+        n_jobs=-1
+    )
+
+# ============================================================
+# XGBOOST
+# ============================================================
+
+def build_xgboost(
+    params
+):
+
+    n_estimators = params.get(
+        "n_estimators",
+        300
+    )
+
+    max_depth = params.get(
+        "max_depth",
+        6
+    )
+
+    learning_rate = params.get(
+        "learning_rate",
+        0.1
+    )
+
+    subsample = params.get(
+        "subsample",
+        0.8
+    )
+    scale_pos_weight = params.get(
+        "scale_pos_weight",
+        1.0
+    )
+
+
+
+    return XGBClassifier(
+
+        n_estimators=n_estimators,
+
+        max_depth=max_depth,
+
+        learning_rate=learning_rate,
+
+        subsample=subsample,
+
+        scale_pos_weight=scale_pos_weight,
+
+        objective="binary:logistic",
+
+        eval_metric="logloss",
 
         random_state=42,
 

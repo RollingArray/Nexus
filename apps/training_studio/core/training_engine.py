@@ -5,7 +5,8 @@ from sklearn.model_selection import (
 from shared.config.constants import (
     TEXT_COLUMNS,
     TARGET_COLUMN,
-    TEXT_FIELD_NAME
+    TEXT_FIELD_NAME,
+    LABELS
 )
 
 from apps.training_studio.models.lr_tfidf import (
@@ -26,6 +27,24 @@ from apps.training_studio.models.rf_tfidf import (
     fit_and_evaluate as fit_and_evaluate_rf
 )
 
+from apps.training_studio.models.xgb_tfidf import (
+    train_xgb_tfidf,
+    fit_and_evaluate as fit_and_evaluate_xgb
+)
+
+from apps.training_studio.models.lr_tfidf import (
+    train_lr_tfidf,
+    fit_and_evaluate
+)
+
+from apps.training_studio.models.rf_tfidf import (
+    train_rf_tfidf,
+    fit_and_evaluate as fit_and_evaluate_rf
+)
+
+from sklearn.preprocessing import (
+    LabelEncoder
+)
 
 # ============================================================
 # TRAIN MODEL
@@ -69,6 +88,31 @@ def train_model(
     y = df[
         TARGET_COLUMN
     ]
+
+    # ========================================================
+    # XGBOOST CLASS BALANCING
+    # ========================================================
+
+    if model_key == "tfidf_xgb":
+
+        class_counts = (
+            y.value_counts()
+        )
+
+        majority_count = (
+            class_counts.max()
+        )
+
+        minority_count = (
+            class_counts.min()
+        )
+
+        params["scale_pos_weight"] = (
+
+            majority_count
+            /
+            minority_count
+        )
 
     # ========================================================
     # SPLIT
@@ -134,8 +178,18 @@ def train_model(
 
     elif model_key == "tfidf_xgb":
 
-        raise NotImplementedError(
-            "TF-IDF + XGBoost not implemented"
+        model, vectorizer, X_train_vec, X_test_vec = (
+
+            train_xgb_tfidf(
+
+                X_train,
+
+                X_test,
+
+                y_train,
+
+                params
+            )
         )
 
     else:
