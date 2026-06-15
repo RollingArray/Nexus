@@ -81,6 +81,11 @@ def render_quick_action(
         width=25
     )
 
-    st.caption(
-        label
+    return st.button(
+
+        label,
+
+        use_container_width=True,
+
+        key=f"quick_action_{label}"
     )

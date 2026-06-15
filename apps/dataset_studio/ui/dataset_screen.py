@@ -68,7 +68,7 @@ def render_dataset_screen():
         datasets for AI model training and validation.
         """,
 
-        icon_name=ICONS["dataset_studio"]
+        icon_name=ICONS["logs"]
     )
 
     # ========================================================

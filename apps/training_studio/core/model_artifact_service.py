@@ -51,6 +51,10 @@ from apps.training_studio.config.model_catalog import (
     MODEL_CATALOG
 )
 
+from shared.services.activity_logger import (
+    log_activity
+)
+
 # ============================================================
 # SAVE TRAINED MODEL
 # ============================================================
@@ -237,9 +241,56 @@ def save_trained_model(
             model_dir
     })
 
+    # Save updated registry
+
     save_json(
         MODEL_REGISTRY_PATH,
         registry
+    )
+
+    # ========================================================
+    # ACTIVITY LOG
+    # ========================================================
+
+    log_activity(
+
+        event_type=
+            "model_trained",
+
+        entity_type=
+            "model",
+
+        entity_id=
+            model_id,
+
+        message=
+            (
+                f"Trained "
+                f"{catalog_entry['display_name']}"
+            ),
+
+        metadata={
+
+            "model_key":
+                model_key,
+
+            "pipeline":
+                catalog_entry[
+                    "display_name"
+                ],
+
+            "accuracy":
+                metadata[
+                    "metrics"
+                ][
+                    "accuracy"
+                ],
+
+            "parent_model_id":
+                metadata.get(
+                    "parent_model_id"
+                )
+        }
     )
 
     return {

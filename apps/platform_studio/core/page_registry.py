@@ -42,6 +42,13 @@ from apps.model_prediction_studio.ui.prediction_screen import (
     render_prediction_screen
 )
 
+# ============================================================
+# ACTIVITY LOG
+# ============================================================
+
+from apps.activity_studio.ui.activity_screen import (
+    render_activity_screen
+)
 
 # ============================================================
 # PAGE REGISTRY
@@ -55,6 +62,9 @@ PAGES = {
             "dataset_studio"
         ],
 
+        "section":
+            "main",
+
         "renderer":
             render_dataset_screen
     },
@@ -64,6 +74,9 @@ PAGES = {
         "icon": ICONS[
             "training_studio"
         ],
+
+        "section":
+            "main",
 
         "renderer":
             render_training_screen
@@ -75,6 +88,9 @@ PAGES = {
             "model_registry_studio"
         ],
 
+        "section":
+            "main",
+
         "renderer":
             render_model_registry_screen
     },
@@ -84,6 +100,9 @@ PAGES = {
         "icon": ICONS[
             "model_validation_studio"
         ],
+
+        "section":
+            "main",
 
         "renderer":
             render_validation_screen
@@ -95,7 +114,37 @@ PAGES = {
             "model_prediction_studio"
         ],
 
+        "section":
+            "main",
+
         "renderer":
             render_prediction_screen
-    }
+    },
+
+    "Activity Log": {
+
+        "icon": ICONS[
+            "logs"
+        ],
+
+        "section":
+            "utility",
+
+        "renderer":
+            render_activity_screen
+    },
+
+    "Documentation": {
+
+        "icon": ICONS[
+            "docs"
+        ],
+
+        "section":
+            "utility",
+
+        #"renderer":
+            #render_docs_screen
+    },
+    
 }
