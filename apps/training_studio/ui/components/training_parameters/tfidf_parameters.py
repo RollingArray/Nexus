@@ -29,7 +29,17 @@ from shared.ui.components.section_title import (
 # TF-IDF PARAMETERS
 # ============================================================
 
-def render_tfidf_parameters():
+def render_tfidf_parameters(
+    initial_values=None
+):
+
+    # ============================================================
+    # INITIAL VALUES
+    # ============================================================
+
+    initial_values = (
+        initial_values or {}
+    )
 
     with st.container(border=True):
 
@@ -61,12 +71,15 @@ def render_tfidf_parameters():
 
                 max_value=10000,
 
-                value=3000,
+                value=int(
 
-                help="""
-                Maximum vocabulary size used
-                during vectorization.
-                """
+                    initial_values.get(
+
+                        "max_features",
+
+                        3000
+                    )
+                )
             )
 
             min_df = st.slider(
@@ -77,13 +90,15 @@ def render_tfidf_parameters():
 
                 max_value=10,
 
-                value=2,
+                value=int(
 
-                help="""
-                Ignore terms appearing in
-                fewer than the specified
-                number of documents.
-                """
+                    initial_values.get(
+
+                        "min_df",
+
+                        2
+                    )
+                )
             )
 
         # ====================================================
@@ -92,15 +107,49 @@ def render_tfidf_parameters():
 
         with c2:
 
+            saved_ngram = tuple(
+
+                initial_values.get(
+
+                    "ngram_range",
+
+                    [1, 2]
+                )
+            )
+
+            ngram_mapping = {
+
+                (1, 1): "(1,1)",
+
+                (1, 2): "(1,2)",
+
+                (1, 3): "(1,3)"
+            }
+
+            ngram_options = [
+
+                "(1,1)",
+
+                "(1,2)",
+
+                "(1,3)"
+            ]
+
             ngram = st.selectbox(
 
                 "N-Gram Range",
 
-                [
-                    "(1,1)",
-                    "(1,2)",
-                    "(1,3)"
-                ],
+                ngram_options,
+
+                index=ngram_options.index(
+
+                    ngram_mapping.get(
+
+                        saved_ngram,
+
+                        "(1,2)"
+                    )
+                ),
 
                 help="""
                 Controls whether individual
@@ -108,12 +157,18 @@ def render_tfidf_parameters():
                 are used as features.
                 """
             )
-
+            
             use_stopwords = st.checkbox(
 
                 "Remove Stop Words",
 
-                value=True,
+                value=bool(
+
+                    initial_values.get(
+
+                        "stop_words"
+                    )
+                ),
 
                 help="""
                 Removes common English words

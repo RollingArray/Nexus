@@ -32,7 +32,34 @@ from apps.training_studio.config.model_catalog import (
 # MODEL PIPELINE SELECTOR
 # ============================================================
 
-def render_model_pipeline_selector():
+def render_model_pipeline_selector(
+        initial_config=None
+):
+
+    # ============================================================
+    # INITIAL VALUES
+    # ============================================================
+    selected_index = 0
+
+    if initial_config:
+
+        saved_model_key = (
+            initial_config.get(
+                "model_key"
+            )
+        )
+
+        model_keys = list(
+            MODEL_CATALOG.keys()
+        )
+
+        if saved_model_key in model_keys:
+
+            selected_index = (
+                model_keys.index(
+                    saved_model_key
+                )
+            )
 
     with st.container(border=True):
 
@@ -49,18 +76,33 @@ def render_model_pipeline_selector():
             """
         )
 
+        disabled = (
+            initial_config is not None
+        )
         model_key = st.selectbox(
 
-            "Pipeline",
+            "Model Pipeline",
 
             options=list(
                 MODEL_CATALOG.keys()
             ),
 
+            index=selected_index,
+
+            disabled=disabled,
+
             format_func=lambda key:
                 MODEL_CATALOG[key][
                     "display_name"
                 ]
+            ,
+            help="""
+                Select the machine learning 
+                pipeline to train and evaluate. 
+                Pipelines combine feature 
+                extraction and classification 
+                strategies."
+            """
         )
 
         selected_pipeline = (
@@ -69,13 +111,29 @@ def render_model_pipeline_selector():
             ]
         )
 
-        st.caption(
+        if initial_config:
 
-            f"""
-            Selected Pipeline:
-            {selected_pipeline['display_name']}
-            """
-        )
+            st.caption(
+                """
+                Pipeline is locked because
+                training has been initialized
+                from an existing model.
+                """
+            )
+        else:
+            
+            st.caption(
+
+                f"""
+                Selected Pipeline:
+                {selected_pipeline['display_name']}
+                The selected pipeline will be
+                used to train and evaluate the
+                model. Once training is
+                initialized, the pipeline
+                cannot be changed.
+                """
+            )
 
         return {
 

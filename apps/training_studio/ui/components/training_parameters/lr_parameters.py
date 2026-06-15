@@ -26,7 +26,17 @@ from shared.ui.components.section_title import (
 # LOGISTIC REGRESSION PARAMETERS
 # ============================================================
 
-def render_lr_parameters():
+def render_lr_parameters(
+    initial_values=None
+):
+
+    # ============================================================
+    # INITIAL VALUES
+    # ============================================================
+
+    initial_values = (
+        initial_values or {}
+    )
 
     with st.container(border=True):
 
@@ -58,28 +68,37 @@ def render_lr_parameters():
 
                 max_value=10.0,
 
-                value=1.0,
+                value=float(
 
-                help="""
-                Lower values create simpler
-                models with stronger
-                regularization.
-                """
+                    initial_values.get(
+                        "C",
+                        1.0
+                    )
+                )
             )
+
+            solver_options = [
+
+                "liblinear",
+
+                "lbfgs"
+            ]
 
             solver = st.selectbox(
 
                 "Solver",
 
-                [
-                    "liblinear",
-                    "lbfgs"
-                ],
+                solver_options,
 
-                help="""
-                Optimization strategy used
-                during model training.
-                """
+                index=solver_options.index(
+
+                    initial_values.get(
+
+                        "solver",
+
+                        "liblinear"
+                    )
+                )
             )
 
         # ====================================================
@@ -96,27 +115,43 @@ def render_lr_parameters():
 
                 max_value=2000,
 
-                value=1000,
+                value=int(
 
-                help="""
-                Maximum optimization
-                iterations allowed.
-                """
+                    initial_values.get(
+
+                        "max_iter",
+
+                        1000
+                    )
+                )
             )
+
+            class_weight_options = [
+
+                "balanced",
+
+                "none"
+            ]
+
+            saved_weight = (
+                initial_values.get(
+                    "class_weight"
+                )
+            )
+
+            if saved_weight is None:
+
+                saved_weight = "none"
 
             class_weight = st.selectbox(
 
                 "Class Weight",
 
-                [
-                    "balanced",
-                    "none"
-                ],
+                class_weight_options,
 
-                help="""
-                Compensates for class
-                imbalance during training.
-                """
+                index=class_weight_options.index(
+                    saved_weight
+                )
             )
 
         # ====================================================

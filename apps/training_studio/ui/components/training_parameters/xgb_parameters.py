@@ -24,8 +24,17 @@ from shared.ui.components.section_title import (
 # ============================================================
 
 def render_xgb_parameters(
-    scale_pos_weight=None
+    scale_pos_weight=None,
+    initial_values=None
 ):
+
+    # ============================================================
+    # INITIAL VALUES
+    # ============================================================
+
+    initial_values = (
+        initial_values or {}
+    )
 
     with st.container(border=True):
 
@@ -48,24 +57,51 @@ def render_xgb_parameters(
 
                 "Number of Trees",
 
-                min_value=50,
+                min_value=100,
 
                 max_value=1000,
 
-                value=300,
+                value=int(
 
-                step=50
+                    initial_values.get(
+
+                        "n_estimators",
+
+                        300
+                    )
+                ),
+                help="""
+                The number of trees to
+                build in the ensemble.
+                """
+
             )
 
             max_depth = st.slider(
 
                 "Max Tree Depth",
 
-                min_value=3,
+                min_value=2,
 
-                max_value=12,
+                max_value=20,
 
-                value=6
+                value=int(
+
+                    initial_values.get(
+
+                        "max_depth",
+
+                        6
+                    )
+                ),
+
+                help="""
+                The maximum depth of each
+                decision tree. Higher values
+                allow for more complex
+                decision boundaries but may
+                lead to overfitting.
+                """
             )
 
         with c2:
@@ -76,9 +112,26 @@ def render_xgb_parameters(
 
                 min_value=0.01,
 
-                max_value=0.5,
+                max_value=0.50,
 
-                value=0.1
+                value=float(
+
+                    initial_values.get(
+
+                        "learning_rate",
+
+                        0.10
+                    )
+                ),
+
+                help="""
+                The step size shrinkage
+                used in update to prevent
+                overfitting. Lower values
+                make the model more robust
+                but require more trees.
+                """
+
             )
 
             subsample = st.slider(
@@ -89,7 +142,23 @@ def render_xgb_parameters(
 
                 max_value=1.0,
 
-                value=0.8
+                value=float(
+
+                    initial_values.get(
+
+                        "subsample",
+
+                        0.8
+                    )
+                ),
+                help="""
+                The fraction of training
+                samples used to grow each
+                tree. Lower values prevent
+                overfitting but may lead to
+                underfitting.
+                """
+                
             )
 
             # ====================================================

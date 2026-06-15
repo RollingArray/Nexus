@@ -37,6 +37,13 @@ from shared.config.constants import (
     ICONS
 )
 
+from apps.training_studio.ui.components.training_model_initializer import (
+    render_training_model_initializer
+)
+
+from apps.training_studio.ui.components.training_model_summary import (
+    render_training_model_summary
+)
 
 # ============================================================
 # MAIN SCREEN
@@ -74,6 +81,18 @@ def render_training_screen():
     # ========================================================
 
     with left_panel:
+
+        # ----------------------------------------------------
+        # MODEL INITIALIZATION
+        # ----------------------------------------------------
+
+        initial_config = (
+            render_training_model_initializer()
+        )
+
+        render_training_model_summary(
+            initial_config
+        )
 
         # ----------------------------------------------------
         # DATASET SELECTION
@@ -127,8 +146,12 @@ def render_training_screen():
 
         training_config = (
             render_training_hyperparameters(
+
                 scale_pos_weight=
-                    scale_pos_weight
+                    scale_pos_weight,
+
+                initial_config=
+                    initial_config
             )
         )
 

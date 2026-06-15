@@ -32,7 +32,8 @@ from apps.training_studio.ui.components.training_parameters.xgb_parameters impor
 # ============================================================
 
 def render_training_hyperparameters(
-        scale_pos_weight=None
+        scale_pos_weight=None,
+        initial_config=None
 ):
 
     # ======================pipeline_config==================================
@@ -40,7 +41,9 @@ def render_training_hyperparameters(
     # ========================================================
 
     pipeline_config = (
-        render_model_pipeline_selector()
+        render_model_pipeline_selector(
+            initial_config
+        )
     )
 
     model_key = (
@@ -50,6 +53,33 @@ def render_training_hyperparameters(
     )
 
     # ========================================================
+    # INITIAL VALUES
+    # ========================================================
+
+    model_params = {}
+
+    vectorizer_params = {}
+
+    if initial_config:
+
+        model_params = (
+
+            initial_config.get(
+                "model_params",
+                {}
+            )
+        )
+
+        vectorizer_params = (
+
+            initial_config.get(
+                "vectorizer_params",
+                {}
+            )
+        )
+
+
+    # ========================================================
     # MODEL PARAMETERS
     # ========================================================
 
@@ -57,18 +87,28 @@ def render_training_hyperparameters(
 
         if model_key == "tfidf_xgb":
 
-            model_params = (
+            training_params = (
                 render_xgb_parameters(
-                    scale_pos_weight
+
+                    scale_pos_weight=
+                        scale_pos_weight,
+
+                    initial_values=
+                        model_params
                 )
             )
 
         else:
 
-            model_params = (
+            training_params = (
+
                 PARAMETER_RENDERERS[
                     model_key
-                ]()
+                ](
+
+                    initial_values=
+                        model_params
+                )
             )
 
     else:
@@ -84,7 +124,12 @@ def render_training_hyperparameters(
     # ========================================================
 
     tfidf_params = (
-        render_tfidf_parameters()
+
+        render_tfidf_parameters(
+
+            initial_values=
+                vectorizer_params
+        )
     )
 
     # ========================================================
@@ -95,7 +140,7 @@ def render_training_hyperparameters(
 
         **pipeline_config,
 
-        **model_params,
+        **training_params,
 
         **tfidf_params
     }

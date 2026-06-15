@@ -23,7 +23,17 @@ from shared.ui.components.section_title import (
 # RANDOM FOREST PARAMETERS
 # ============================================================
 
-def render_rf_parameters():
+def render_rf_parameters(
+    initial_values=None
+):
+
+    # ============================================================
+    # INITIAL VALUES
+    # ============================================================
+
+    initial_values = (
+        initial_values or {}
+    )
 
     with st.container(border=True):
 
@@ -51,13 +61,19 @@ def render_rf_parameters():
 
                 "Number of Trees",
 
-                min_value=50,
+                min_value=100,
 
                 max_value=1000,
 
-                value=200,
+                value=int(
 
-                step=50,
+                    initial_values.get(
+
+                        "n_estimators",
+
+                        300
+                    )
+                ),
 
                 help="""
                 Number of decision trees
@@ -67,18 +83,23 @@ def render_rf_parameters():
                 """
             )
 
-            max_depth_option = st.selectbox(
+            max_depth = st.slider(
 
                 "Max Tree Depth",
 
-                [
-                    "Unlimited",
-                    5,
-                    10,
-                    20,
-                    30,
-                    50
-                ],
+                min_value=2,
+
+                max_value=30,
+
+                value=int(
+
+                    initial_values.get(
+
+                        "max_depth",
+
+                        10
+                    )
+                ),
 
                 help="""
                 Controls how deep each tree
@@ -86,7 +107,7 @@ def render_rf_parameters():
                 reduce overfitting.
                 """
             )
-
+                        
         # ====================================================
         # COLUMN 2
         # ====================================================
@@ -95,49 +116,64 @@ def render_rf_parameters():
 
             min_samples_split = st.slider(
 
-                "Min Samples Split",
+                "Minimum Samples Split",
 
                 min_value=2,
 
                 max_value=20,
 
-                value=2,
+                value=int(
 
+                    initial_values.get(
+
+                        "min_samples_split",
+
+                        2
+                    )
+                ),
                 help="""
                 Minimum number of samples
                 required before a node
-                can be split.
+                can be split. Higher values
+                reduce overfitting.
                 """
             )
+
+            class_weight_options = [
+
+                "balanced",
+
+                "none"
+            ]
+
+            saved_weight = (
+                initial_values.get(
+                    "class_weight"
+                )
+            )
+
+            if saved_weight is None:
+
+                saved_weight = "none"
 
             class_weight = st.selectbox(
 
                 "Class Weight",
 
-                [
-                    "balanced",
-                    "none"
-                ],
+                class_weight_options,
 
+                index=class_weight_options.index(
+                    saved_weight
+                ),
                 help="""
-                Apply weighting to compensate
-                for class imbalance.
+                Adjusts the weight of each
+                class to handle imbalanced
+                datasets. Use 'balanced'
+                to automatically adjust weights
+                inversely proportional to class
+                frequencies.
                 """
             )
-
-        # ====================================================
-        # NORMALIZATION
-        # ====================================================
-
-        max_depth = (
-
-            None
-
-            if max_depth_option
-            == "Unlimited"
-
-            else max_depth_option
-        )
 
         # ====================================================
         # RETURN
