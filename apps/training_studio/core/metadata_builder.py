@@ -60,6 +60,12 @@ def build_model_metadata(
 
         "model_id": model_id,
 
+        "parent_model_id":
+
+            dataset_info.get(
+                "parent_model_id"
+            ),
+
         "model_key": model_key,
 
         "pipeline": pipeline,

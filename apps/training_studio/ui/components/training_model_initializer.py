@@ -105,6 +105,10 @@ def render_training_model_initializer():
             )
         )
 
+        config["source_model_id"] = (
+            selected_model
+        )
+
         if config:
 
             st.success(

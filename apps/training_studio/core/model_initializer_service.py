@@ -57,6 +57,11 @@ def load_model_configuration(
         "model_id":
             metadata["model_id"],
 
+        "parent_model_id":
+            metadata.get(
+                "parent_model_id"
+            ),
+            
         "model_key":
             metadata.get(
                 "model_key"

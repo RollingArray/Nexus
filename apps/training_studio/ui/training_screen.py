@@ -285,7 +285,17 @@ def render_training_screen():
                             "selected_nontech"
                         ][
                             "display_name"
-                        ]
+                        ],
+                    "parent_model_id":
+                        (
+                            initial_config[
+                                "source_model_id"
+                            ]
+
+                            if initial_config
+
+                            else None
+                        )
                 }
             )
 
