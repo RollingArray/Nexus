@@ -14,6 +14,9 @@ from apps.model_prediction_studio.core.prediction_state import (
     clear_prediction_state
 )
 
+from shared.services.activity_logger import (
+    log_activity
+)
 
 # ============================================================
 # PREDICTION CONTROLS
@@ -102,4 +105,72 @@ def render_prediction_controls(
                 Prediction completed
                 in {runtime_seconds} sec
                 """
+            )
+
+            # =================================================
+            # ACTIVITY LOG
+            # =================================================
+
+            log_activity(
+
+                event_type=
+                    "prediction_executed",
+
+                entity_type=
+                    "prediction",
+
+                entity_id=
+                    prediction_results[
+                        "summary"
+                    ].get(
+                        "prediction_id",
+                        "prediction"
+                    ),
+
+                message=
+                    (
+                        f"Executed predictions "
+                        f"using "
+                        f"{prediction_results['summary'].get('model_id', 'model')}"
+                    ),
+
+                metadata={
+
+                    "model_id":
+                        prediction_results[
+                            "summary"
+                        ].get(
+                            "model_id"
+                        ),
+                        
+                    "rows_processed":
+                        len(df),
+
+                    "runtime_seconds":
+                        runtime_seconds,
+
+                    "text_columns":
+                        text_columns,
+
+                    "predicted_nontech":
+                        prediction_results[
+                            "summary"
+                        ].get(
+                            "predicted_nontech"
+                        ),
+
+                    "predicted_tech":
+                        prediction_results[
+                            "summary"
+                        ].get(
+                            "predicted_tech"
+                        ),
+
+                    "avg_confidence":
+                        prediction_results[
+                            "summary"
+                        ].get(
+                            "avg_confidence"
+                        )
+                }
             )
