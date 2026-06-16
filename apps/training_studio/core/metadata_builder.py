@@ -62,7 +62,9 @@ def build_model_metadata(
 
         "parent_model_id":
 
-            dataset_info.get(
+            (
+                dataset_info or {}
+            ).get(
                 "parent_model_id"
             ),
 
@@ -71,6 +73,8 @@ def build_model_metadata(
         "pipeline": pipeline,
 
         "algorithm": algorithm,
+
+        "tags": [],
 
         "created_at": timestamp,
 

@@ -20,6 +20,10 @@ from shared.config.constants import (
     ICONS
 )
 
+from apps.model_registry_studio.ui.components.model_tag_manager import (
+    render_model_tag_manager
+)
+
 
 # ===========================
 # Main Screen Renderer
@@ -47,6 +51,28 @@ def render_model_registry_screen():
     # -------------------------
     registry = load_registry()
 
+    # ========================================================
+    # ENRICH REGISTRY WITH TAGS
+    # ========================================================
+
+    for model in registry:
+
+        metadata = load_metadata(
+            model["path"]
+        )
+
+        model["tags"] = (
+
+            metadata.get(
+                "tags",
+                []
+            )
+
+            if metadata
+
+            else []
+        )
+
     # -------------------------
     # Validation
     # -------------------------
@@ -58,9 +84,14 @@ def render_model_registry_screen():
     df = pd.DataFrame(registry).sort_values("accuracy", ascending=False)
 
     # -------------------------
+    # MODEL REGISTRY & TAG MANAGEMENT
+    # -------------------------
+    render_registry_table(df, registry)
+        
+
+    # -------------------------
     # Model Comparison Selector
     # -------------------------
-    render_registry_table(df)
 
     model_a, model_b, get_model_path = render_model_selector(df)
 

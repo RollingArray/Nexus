@@ -1,12 +1,15 @@
+
 import streamlit as st
 
 from apps.model_registry_studio.core.registry_service import (
     set_active_model
 )
 
+from apps.model_registry_studio.ui.components.model_tag_manager import render_model_tag_manager
 from shared.ui.components.section_title import (
     render_section_title
 )
+from shared.ui.components.tag_pills import render_tag_pills
 
 
 # ============================================================
@@ -34,7 +37,8 @@ def row_separator():
 # ============================================================
 
 def render_registry_table(
-    df
+    df,
+    registry
 ):
 
     if "active_model" not in st.session_state:
@@ -82,18 +86,36 @@ def render_registry_table(
         # ====================================================
 
         header = st.columns(
-            [4, 4, 2, 2, 2]
+            [4, 3, 3, 2, 2, 2, 2]
         )
 
-        header[0].markdown("**Model ID**")
+        header[0].markdown(
+            "**Model ID**"
+        )
 
-        header[1].markdown("**Pipeline**")
+        header[1].markdown(
+            "**Pipeline**"
+        )
 
-        header[2].markdown("**Accuracy**")
+        header[2].markdown(
+            "**Tags**"
+        )
 
-        header[3].markdown("**Created**")
+        header[3].markdown(
+            "**Accuracy**"
+        )
 
-        header[4].markdown("**Deployment**")
+        header[4].markdown(
+            "**Created**"
+        )
+
+        header[5].markdown(
+            "**Deployment**"
+        )
+
+        header[6].markdown(
+            "**Actions**"
+        )
 
         row_separator()
 
@@ -104,7 +126,7 @@ def render_registry_table(
         for idx, row in df.iterrows():
 
             cols = st.columns(
-                [4, 4, 2, 2, 2]
+                [4, 3, 3, 2, 2, 2, 2]
             )
 
             # -----------------------------------------------
@@ -134,10 +156,33 @@ def render_registry_table(
             )
 
             # -----------------------------------------------
+            # TAGS
+            # -----------------------------------------------
+
+            tags = row.get(
+                "tags",
+                []
+            )
+
+            if tags:
+
+                with cols[2]:
+
+                    render_tag_pills(
+                        tags
+                    )
+
+            else:
+
+                cols[2].caption(
+                    "No Tags Found"
+                )
+
+            # -----------------------------------------------
             # ACCURACY
             # -----------------------------------------------
 
-            cols[2].markdown(
+            cols[3].markdown(
                 f"""
                 <span style='font-size:13px'>
                 {row['accuracy'] * 100:.2f}%
@@ -150,7 +195,7 @@ def render_registry_table(
             # CREATED DATE
             # -----------------------------------------------
 
-            cols[3].markdown(
+            cols[4].markdown(
                 f"""
                 <span style='font-size:13px'>
                 {row['created_at']}
@@ -170,13 +215,13 @@ def render_registry_table(
 
             if is_active:
 
-                cols[4].success(
+                cols[5].success(
                     "Active"
                 )
 
             else:
 
-                if cols[4].button(
+                if cols[5].button(
 
                     "Promote",
 
@@ -213,7 +258,30 @@ def render_registry_table(
                             to {row['model_id']}
                             """
                         )
+            # -----------------------------------------------
+            # ACTIONS
+            # -----------------------------------------------
 
-                        st.rerun()
+            if cols[6].button(
+
+                "🏷 Tags",
+
+                key=f"tags_{idx}",
+
+                use_container_width=True
+            ):
+
+                st.session_state[
+                    "selected_model_for_tags"
+                ] = row["model_id"]
+
+                render_model_tag_manager(
+                    registry
+                )
 
             row_separator()
+        
+        # ====================================================
+        # MODEL 
+        # ====================================================
+        
