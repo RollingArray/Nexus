@@ -1,3 +1,27 @@
+"""
+Model Validation Screen
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Provides an interface for validating registered models
+against user-uploaded datasets with interactive threshold tuning and risk assessment.
+
+Features:
+---------
+- Model selection from registry
+- Validation dataset upload
+- Interactive threshold slider
+- Metrics display (accuracy, precision, recall)
+- Confusion matrix visualization
+- Validation summary with risk and coverage
+- Save validation configuration
+
+"""
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -73,6 +97,10 @@ from shared.ui.components.page_footer import (
 
 from shared.config.constants import (
     ICONS
+)
+
+from shared.services.activity_logger import (
+    log_activity
 )
 
 # ============================================================
@@ -332,6 +360,51 @@ def render_validation_screen():
 
             st.success(
                 "Validation completed"
+            )
+
+            # =================================================
+            # ACTIVITY LOG
+            # =================================================
+
+            log_activity(
+
+                event_type=
+                    "model_validated",
+
+                entity_type=
+                    "model",
+
+                entity_id=
+                    metadata[
+                        "model_id"
+                    ],
+
+                message=
+                    (
+                        f"Validated "
+                        f"{metadata['model_id']}"
+                    ),
+
+                metadata={
+
+                    "pipeline":
+                        metadata.get(
+                            "pipeline"
+                        ),
+
+                    "model_key":
+                        metadata.get(
+                            "model_key"
+                        ),
+
+                    "validation_rows":
+                        len(
+                            df_validation
+                        ),
+
+                    "target_column":
+                        target_col
+                }
             )
 
     # ========================================================

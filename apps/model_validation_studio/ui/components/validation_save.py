@@ -7,6 +7,9 @@ from shared.ui.components.section_title import (
 
 from shared.config.storage import save_json
 
+from shared.services.activity_logger import (
+    log_activity
+)
 
 # ============================================================
 # SAVE DEPLOYMENT THRESHOLD
@@ -43,6 +46,51 @@ def save_threshold_to_metadata(
     save_json(
         metadata_path,
         metadata
+    )
+
+    # ========================================================
+    # ACTIVITY LOG
+    # ========================================================
+
+    log_activity(
+
+        event_type=
+            "deployment_threshold_updated",
+
+        entity_type=
+            "model",
+
+        entity_id=
+            metadata[
+                "model_id"
+            ],
+
+        message=
+            (
+                f"Updated deployment threshold "
+                f"for {metadata['model_id']}"
+            ),
+
+        metadata={
+
+            "threshold":
+                round(
+                    float(threshold),
+                    2
+                ),
+
+            "risk_pct":
+                round(
+                    float(risk_pct),
+                    2
+                ),
+
+            "coverage_pct":
+                round(
+                    float(coverage_pct),
+                    2
+                )
+        }
     )
 
 
