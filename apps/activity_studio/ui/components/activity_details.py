@@ -42,6 +42,8 @@ def render_activity_details(
 
         label = (
 
+            f"{activity['timestamp']} | "
+
             f"{activity['event_type']} | "
 
             f"{activity['message']}"
