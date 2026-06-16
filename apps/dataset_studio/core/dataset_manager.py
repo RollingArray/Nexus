@@ -39,6 +39,9 @@ from apps.dataset_studio.core.dataset_metadata import (
     create_dataset_record
 )
 
+from shared.services.activity_logger import (
+    log_activity
+)
 
 # ============================================================
 # REGISTER DATASET
@@ -118,6 +121,42 @@ def register_dataset(
         DATASET_METADATA_PATH,
 
         metadata
+    )
+
+    # ========================================================
+    # ACTIVITY LOG
+    # ========================================================
+
+    log_activity(
+
+        event_type=
+            "dataset_created",
+
+        entity_type=
+            "dataset",
+
+        entity_id=
+            record[
+                "dataset_id"
+            ],
+
+        message=
+            (
+                f"Created "
+                f"{record['display_name']}"
+            ),
+
+        metadata={
+
+            "dataset_type":
+                dataset_type,
+
+            "row_count":
+                len(df),
+
+            "filename":
+                filename
+        }
     )
 
     return record
