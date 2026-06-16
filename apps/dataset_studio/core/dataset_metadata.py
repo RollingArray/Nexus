@@ -9,6 +9,10 @@ Purpose:
 --------
 Creates dataset metadata records
 for registry persistence.
+
+Responsibilities:
+-----------------
+
 """
 
 from datetime import datetime
@@ -75,6 +79,9 @@ def create_dataset_record(
 
         "created_at":
             datetime.now().isoformat(),
+        
+        "tags":
+            [],
 
         "status":
             "active"

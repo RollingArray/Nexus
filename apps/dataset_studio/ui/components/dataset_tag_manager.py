@@ -1,0 +1,175 @@
+"""
+Dataset Tag Manager
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Manage dataset tag assignments and maintain
+dataset categorization across the platform.
+
+Features:
+---------
+- Assign tags to datasets
+- Remove tags from datasets
+- Create new tags
+- Reuse platform-wide tags
+- Persist dataset tag metadata
+"""
+
+import streamlit as st
+
+from shared.ui.components.section_title import (
+    render_section_title
+)
+
+from shared.ui.components.guideline import (
+    render_guideline
+)
+
+from shared.services.tag_service import (
+    load_tags,
+    add_tag
+)
+
+from apps.dataset_studio.core.dataset_tag_service import (
+    update_dataset_tags
+)
+
+def render_dataset_tag_manager(
+    datasets
+):
+    # ====================================================
+    # TAG MANAGEMENT
+    # ====================================================
+
+    selected_dataset_id = (
+        st.session_state.get(
+            "selected_dataset_for_tags"
+        )
+    )
+
+    if selected_dataset_id:
+
+        render_section_title(
+
+            "⚙️ Dataset Tags",
+
+            """
+            Organize datasets using reusable tags to improve
+            discovery, categorization, and governance across
+            training, validation, and prediction workflows.
+            """
+        )
+
+        render_guideline(
+
+            title="Managing Dataset Tags",
+
+            items=[
+
+                "Select existing tags to classify the dataset",
+
+                "Add new tags to expand the platform tag catalog",
+
+                "Deselect tags and save to remove them from the dataset",
+
+                "Multiple tags can be assigned to a single dataset",
+
+                "Tags remain available for reuse across other assets"
+            ]
+        )
+    
+    selected_dataset = next(
+
+        (
+            dataset
+            for dataset in datasets
+
+            if dataset["dataset_id"]
+            == selected_dataset_id
+        ),
+
+        None
+    )
+
+    if not selected_dataset:
+
+        return
+
+    existing_tags = (
+        selected_dataset.get(
+            "tags",
+            []
+        )
+    )
+
+    available_tags = (
+        load_tags()
+    )
+
+    selected_tags = st.pills(
+
+        "Dataset Tags",
+
+        options=available_tags,
+
+        default=existing_tags,
+
+        selection_mode="multi"
+    )
+
+    new_tag = st.text_input(
+
+        "Add New Tag",
+
+        placeholder=
+            "Enter a new tag"
+    )
+
+    if st.button(
+
+        "Save Tags",
+
+        key="save_dataset_tags"
+    ):
+
+        # ------------------------------------
+        # Add newly created tag to catalog
+        # ------------------------------------
+
+        if new_tag:
+
+            add_tag(
+                new_tag
+            )
+
+            if (
+
+                new_tag
+                not in selected_tags
+
+            ):
+
+                selected_tags.append(
+                    new_tag
+                )
+
+        # ------------------------------------
+        # Save only dataset assignment
+        # ------------------------------------
+
+        update_dataset_tags(
+
+            selected_dataset_id,
+
+            selected_tags
+        )
+
+        st.success(
+            "Dataset tags updated"
+        )
+
+        st.rerun()

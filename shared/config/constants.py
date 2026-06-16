@@ -145,6 +145,7 @@ LABEL_ORDER = [LABELS["POS"], LABELS["NEG"]]
 DATASET_METADATA_PATH = "storage/metadata/datasets.json"
 MODEL_METADATA_PATH = "storage/metadata/models.json"
 ACTIVITY_LOG_PATH = "storage/metadata/activity_log.json"
+TAG_CATALOG_PATH = "storage/metadata/tags.json"
 DATASET_STORAGE_PATH = "storage/datasets/"
 MODEL_STORAGE_PATH = "storage/models/"
 # NEW: Global model registry file

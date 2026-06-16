@@ -21,7 +21,8 @@ FOLDERS = [
 FILES = {
     "storage/metadata/datasets.json": [],
     "storage/metadata/models.json": [],
-    "storage/metadata/activity_log.json": []
+    "storage/metadata/activity_log.json": [],
+    "storage/metadata/tags.json": []
 }
 
 

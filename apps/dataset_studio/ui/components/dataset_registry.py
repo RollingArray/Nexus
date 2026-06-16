@@ -42,6 +42,18 @@ from apps.dataset_studio.core.dataset_dependency import (
     get_dataset_dependencies
 )
 
+from apps.dataset_studio.core.dataset_tag_service import (
+    update_dataset_tags
+)
+
+from shared.ui.components.tag_pills import (
+    render_tag_pills
+)
+
+from apps.dataset_studio.ui.components.dataset_tag_manager import (
+    render_dataset_tag_manager
+)
+
 # ============================================================
 # REGISTRY TABLE
 # ============================================================
@@ -117,16 +129,17 @@ def render_dataset_registry():
         # TABLE HEADER
         # ====================================================
 
-        h1, h2, h3, h4, h5, h6 = st.columns(
-            [3, 1, 1, 2.5, 1.5, 3]
+        h1, h2, h3, h4, h5, h6, h7 = st.columns(
+            [3, 1, 1, 2.5, 3, 1.5, 2]
         )
 
         h1.markdown("**Dataset**")
         h2.markdown("**Type**")
         h3.markdown("**Rows**")
         h4.markdown("**Created**")
-        h5.markdown("**Usage**")
-        h6.markdown("**Actions**")
+        h5.markdown("**Tags**")
+        h6.markdown("**Usage**")
+        h7.markdown("**Actions**")
 
         st.divider()
 
@@ -140,8 +153,8 @@ def render_dataset_registry():
                 row["dataset_id"]
             )
 
-            c1, c2, c3, c4, c5, c6 = st.columns(
-                [3, 1, 1, 2.5, 1.5, 3]
+            c1, c2, c3, c4, c5, c6, c7 = st.columns(
+                [3, 1, 1, 2.5, 3, 1.5, 2]
             )
 
             c1.write(
@@ -161,18 +174,40 @@ def render_dataset_registry():
             )
 
             # ============================================
+            # TAGS
+            # ============================================
+            tags = row.get(
+                "tags",
+                []
+            )
+
+            if tags:
+
+                with c5:
+
+                    render_tag_pills(
+                        tags
+                    )
+
+            else:
+
+                c5.caption(
+                    "No Tags Found"
+                )
+
+            # ============================================
             # USAGE
             # ============================================
 
             if dependencies:
 
-                c5.warning(
+                c6.warning(
                     f"In use {len(dependencies)} model(s)"
                 )
 
             else:
 
-                c5.caption(
+                c6.caption(
                     "Unused"
                 )
 
@@ -180,7 +215,7 @@ def render_dataset_registry():
             # ACTIONS
             # ============================================
 
-            with c6:
+            with c7:
 
                 if st.button(
 
@@ -221,5 +256,27 @@ def render_dataset_registry():
                     st.session_state[
                         "delete_name"
                     ] = row["name"]
+                
+                if st.button(
+
+                    "🏷 Tags",
+
+                    key=f"tags_{idx}",
+
+                    use_container_width=True
+                ):
+
+                    st.session_state[
+                        "selected_dataset_for_tags"
+                    ] = row["dataset_id"]
             
             st.divider()
+
+            # ============================================
+            # TAG MANAGEMENT
+            # ============================================
+            render_dataset_tag_manager(
+                datasets
+            )
+
+            
