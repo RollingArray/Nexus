@@ -269,14 +269,16 @@ def render_dataset_registry():
                     st.session_state[
                         "selected_dataset_for_tags"
                     ] = row["dataset_id"]
+
+                    # ============================================
+                    # TAG MANAGEMENT
+                    # ============================================
+                    render_dataset_tag_manager(
+                        datasets
+                    )
             
             st.divider()
 
-            # ============================================
-            # TAG MANAGEMENT
-            # ============================================
-            render_dataset_tag_manager(
-                datasets
-            )
+            
 
             

@@ -38,6 +38,10 @@ from apps.dataset_studio.core.dataset_tag_service import (
     update_dataset_tags
 )
 
+@st.dialog(
+    " ",
+    width="large"
+)
 def render_dataset_tag_manager(
     datasets
 ):
@@ -82,6 +86,8 @@ def render_dataset_tag_manager(
             ]
         )
     
+    
+
     selected_dataset = next(
 
         (
@@ -99,6 +105,20 @@ def render_dataset_tag_manager(
 
         return
 
+    # ========================================================
+    # SELECTED DATASET
+    # ========================================================
+    st.info(
+
+        f"""
+        Selected Dataset:
+        {selected_dataset["display_name"]}
+        """
+    )
+
+    # ========================================================
+    # AVAILABLE TAGS
+    # ========================================================
     existing_tags = (
         selected_dataset.get(
             "tags",
