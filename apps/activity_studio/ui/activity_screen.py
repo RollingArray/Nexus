@@ -35,6 +35,10 @@ from shared.ui.components.page_footer import (
     render_page_footer
 )
 
+from apps.activity_studio.ui.components.activity_details import (
+    render_activity_details
+)
+
 
 # ============================================================
 # ACTIVITY SCREEN
@@ -243,6 +247,10 @@ def render_activity_screen():
         ]
         
     render_activity_table(
+        activities
+    )
+
+    render_activity_details(
         activities
     )
 
