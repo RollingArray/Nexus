@@ -249,6 +249,34 @@ def save_trained_model(
     )
 
     # ========================================================
+    # ACTIVITY MESSAGE
+    # ========================================================
+
+    parent_model_id = (
+        metadata.get(
+            "parent_model_id"
+        )
+    )
+
+    if parent_model_id:
+
+        activity_message = (
+
+            f"Created "
+            f"{model_id} "
+            f"from "
+            f"{parent_model_id}"
+        )
+
+    else:
+
+        activity_message = (
+
+            f"Created "
+            f"{model_id}"
+        )
+        
+    # ========================================================
     # ACTIVITY LOG
     # ========================================================
 
@@ -264,10 +292,7 @@ def save_trained_model(
             model_id,
 
         message=
-            (
-                f"Trained "
-                f"{catalog_entry['display_name']}"
-            ),
+            activity_message,
 
         metadata={
 
