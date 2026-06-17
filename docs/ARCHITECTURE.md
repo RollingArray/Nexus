@@ -2,85 +2,85 @@
 
 ## Overview
 
-DataLense is a modular Enterprise AI Operations Platform designed for metadata classification, model lifecycle management, runtime prediction, and operational analytics.
+DataLense is a modular AI Operations Platform for dataset management, model training, model governance, validation, deployment, and runtime prediction.
 
-The platform follows a domain-driven modular architecture where each studio owns its business capability while leveraging a shared platform layer for common services, UI components, configuration, and utilities.
-
----
-
-# Architectural Principles
-
-## Modular by Business Capability
-
-Each studio is independently organized around a business function:
-
-* Dataset Studio
-* Training Studio
-* Model Registry Studio
-* Model Validation Studio
-* Model Prediction Studio
-
-This allows capabilities to evolve independently while maintaining a consistent user experience.
+The platform follows a studio-based architecture where each business capability is implemented as an independent studio while leveraging a shared platform layer for common services, user interface components, configuration, and utilities.
 
 ---
 
-## Shared Platform Components
+# Architecture Decision Records (ADRs)
 
-Cross-cutting concerns are centralized under the shared layer.
+The authoritative source for architectural decisions is maintained under:
 
-Examples:
+```text
+docs/adr/
+```
 
-* Configuration
-* UI Components
-* Utilities
-* Visualization Components
-* File Operations
-* Application Metadata
-* Styling
+Current ADRs:
 
----
+```text
+ADR-001 Studio-Based Modular Architecture
+ADR-002 Layered Application Structure
+ADR-003 Shared Platform Services
+ADR-004 File-Based Persistence Architecture
+ADR-005 Model Registry Governance
+ADR-006 Active Deployment Strategy
+ADR-007 Metadata-Driven Asset Management
+ADR-008 Tagging Framework
+ADR-009 Activity Logging Architecture
+ADR-010 Dialog Framework
+ADR-011 Model Explainability Strategy
+ADR-012 Python Runtime Standardization
+```
 
-## Reusable Design System
-
-The platform uses a reusable UI framework built around:
-
-* Page Headers
-* Page Footers
-* Section Titles
-* Navigation Components
-* Charts
-* KPI Cards
-* Operational Dashboards
-
-All studios consume the same design system.
+New architectural decisions should be documented as ADRs before implementation whenever practical.
 
 ---
 
 # High-Level Architecture
 
 ```text
-┌──────────────────────────────────────────┐
-│              DataLense Platform          │
-└────────────────────┬─────────────────────┘
-                     │
-                     ▼
-┌──────────────────────────────────────────┐
-│           Platform Navigation            │
-└────────────────────┬─────────────────────┘
-                     │
-     ┌───────────────┼───────────────┐
-     ▼               ▼               ▼
+                         DataLense Platform
 
- Dataset      Training Studio    Registry Studio
- Studio
+┌─────────────────────────────────────────────────────┐
+│                   Platform Studio                   │
+└───────────────────────┬─────────────────────────────┘
+                        │
+                        ▼
 
-     ▼               ▼               ▼
+┌─────────────────────────────────────────────────────┐
+│                 Business Studios                    │
+├─────────────────────────────────────────────────────┤
+│ Dataset Studio                                      │
+│ Training Studio                                     │
+│ Model Registry Studio                               │
+│ Model Validation Studio                             │
+│ Model Prediction Studio                             │
+│ Activity Studio                                     │
+└───────────────────────┬─────────────────────────────┘
+                        │
+                        ▼
 
- Validation Studio    Prediction Studio
+┌─────────────────────────────────────────────────────┐
+│               Shared Platform Layer                 │
+├─────────────────────────────────────────────────────┤
+│ Configuration                                       │
+│ Shared Services                                     │
+│ UI Components                                       │
+│ Utilities                                           │
+│ Preprocessing                                       │
+└───────────────────────┬─────────────────────────────┘
+                        │
+                        ▼
 
-                     ▼
-
-             Shared Platform Layer
+┌─────────────────────────────────────────────────────┐
+│                Persistence Layer                    │
+├─────────────────────────────────────────────────────┤
+│ Datasets                                            │
+│ Models                                              │
+│ Metadata Registries                                 │
+│ Deployment Artifacts                                │
+└─────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -88,199 +88,76 @@ All studios consume the same design system.
 # Repository Structure
 
 ```text
-Data-Lense-Platform/
+apps/
+├── activity_studio/
+├── dataset_studio/
+├── model_prediction_studio/
+├── model_registry_studio/
+├── model_validation_studio/
+├── platform_studio/
+└── training_studio/
 
-├── apps/
-│
-│   ├── dataset_studio/
-│   ├── training_studio/
-│   ├── model_registry_studio/
-│   ├── model_validation_studio/
-│   ├── model_prediction_studio/
-│   └── platform_studio/
-│
-├── assets/
-│
-├── deployments/
-│
-├── models/
-│
-├── shared/
-│
-├── data/
-│
-└── logs/
-```
-
----
-
-# Studio Architecture Pattern
-
-Each studio follows a consistent structure.
-
-```text
-studio/
-
-├── core/
-├── ui/
-│   ├── screens/
-│   └── components/
-├── services/
-└── state/
-```
-
----
-
-# Core Layer
-
-The core layer contains business logic.
-
-Examples:
-
-* Model training
-* Prediction execution
-* Validation calculations
-* ROI calculations
-
-The core layer should never contain UI code.
-
----
-
-# UI Layer
-
-Responsible for:
-
-* User interaction
-* Layout rendering
-* Visualization rendering
-* Workflow orchestration
-
-UI components remain lightweight and delegate logic to the core layer.
-
----
-
-# Shared Layer
-
-The shared layer contains reusable platform assets.
-
-```text
 shared/
-
 ├── config/
-├── ui/
-├── utilities/
+├── preprocessing/
 ├── services/
+├── ui/
+└── utils/
+
+storage/
+├── datasets/
+├── metadata/
+└── models/
+
+docs/
+├── adr/
+├── ARCHITECTURE.md
+├── DEPLOYMENT_GUIDE.md
+└── USER_GUIDE.md
 ```
 
 ---
 
-# Model Lifecycle
+# Architectural Principles
 
-DataLense implements a complete AI model lifecycle.
+## Studio Ownership
+
+Each studio owns a specific business capability and its associated workflows.
+
+## Shared Platform Services
+
+Cross-cutting concerns are implemented once and reused across the platform.
+
+## Metadata-Driven Management
+
+Datasets, models, tags, deployments, and activities are managed through metadata registries.
+
+## Governed Model Lifecycle
+
+Models progress through training, registration, validation, promotion, deployment, and prediction workflows.
+
+## Explainability First
+
+Model selection prioritizes transparency, governance, and stakeholder trust alongside predictive performance.
+
+---
+
+# Related Documentation
+
+User Documentation
 
 ```text
-Dataset
-   │
-   ▼
-Training
-   │
-   ▼
-Validation
-   │
-   ▼
-Registry
-   │
-   ▼
-Deployment
-   │
-   ▼
-Prediction
+docs/USER_GUIDE.md
 ```
 
----
-
-# Prediction Workflow
+Deployment Documentation
 
 ```text
-Dataset Upload
-       │
-       ▼
-Text Preparation
-       │
-       ▼
-Vectorization
-       │
-       ▼
-Prediction
-       │
-       ▼
-Threshold Application
-       │
-       ▼
-Classification
-       │
-       ▼
-Review Queue
-       │
-       ▼
-Operational Analytics
+docs/DEPLOYMENT_GUIDE.md
 ```
 
----
+Architecture Decisions
 
-# Operational Analytics
-
-Prediction Studio includes:
-
-* Automation Coverage
-* Review Queue Analysis
-* Confidence Distribution
-* Threshold Impact Analysis
-* ROI Simulation
-* Operational Savings Forecasting
-
----
-
-# Scalability Considerations
-
-Future roadmap:
-
-* Database-backed model registry
-* REST APIs
-* User authentication
-* RBAC
-* Audit logging
-* Model monitoring
-* Active learning
-* Human feedback loops
-* Cloud deployment
-
----
-
-# Technology Stack
-
-Frontend
-
-* Streamlit
-
-Machine Learning
-
-* Scikit-Learn
-* NumPy
-* Pandas
-
-Visualization
-
-* Plotly
-
-Serialization
-
-* Joblib
-
-Data Processing
-
-* Pandas
-
-Deployment
-
-* Streamlit Runtime
+```text
+docs/adr/
+```
