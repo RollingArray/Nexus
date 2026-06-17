@@ -42,8 +42,16 @@ from apps.training_studio.models.rf_tfidf import (
     fit_and_evaluate as fit_and_evaluate_rf
 )
 
+from apps.training_studio.models.svm_tfidf import (
+    train_svm_tfidf
+)
+
 from sklearn.preprocessing import (
     LabelEncoder
+)
+
+from sklearn.svm import (
+    LinearSVC
 )
 
 # ============================================================
@@ -114,6 +122,7 @@ def train_model(
             minority_count
         )
 
+
     # ========================================================
     # SPLIT
     # ========================================================
@@ -181,6 +190,22 @@ def train_model(
         model, vectorizer, X_train_vec, X_test_vec = (
 
             train_xgb_tfidf(
+
+                X_train,
+
+                X_test,
+
+                y_train,
+
+                params
+            )
+        )
+    
+    elif model_key == "tfidf_svm":
+
+        model, vectorizer, X_train_vec, X_test_vec = (
+
+            train_svm_tfidf(
 
                 X_train,
 

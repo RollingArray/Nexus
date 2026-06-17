@@ -15,6 +15,7 @@ Supported Pipelines:
 - TF-IDF + Logistic Regression
 - TF-IDF + Random Forest
 - TF-IDF + XGBoost
+- TF-IDF + Support Vector Machine
 """
 
 import streamlit as st

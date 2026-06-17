@@ -38,9 +38,16 @@ def generate_feature_importance(
         "coef_"
     ):
 
-        scores = (
-            model.coef_[0]
-        )
+        scores = model.coef_
+
+        if hasattr(
+            scores,
+            "toarray"
+        ):
+
+            scores = scores.toarray()
+
+        scores = scores[0]
 
         top_positive = (
             np.argsort(scores)[-top_n:]

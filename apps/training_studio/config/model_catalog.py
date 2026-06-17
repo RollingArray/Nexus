@@ -31,6 +31,9 @@ from apps.training_studio.ui.components.training_parameters.rf_parameters import
 from apps.training_studio.ui.components.training_parameters.xgb_parameters import (
     render_xgb_parameters
 )
+from apps.training_studio.ui.components.training_parameters.svm_parameters import (
+    render_svm_parameters
+)
 
 MODEL_CATALOG = {
 
@@ -68,7 +71,19 @@ MODEL_CATALOG = {
 
         "algorithm":
             "XGBoost"
-    }
+    },
+
+    "tfidf_svm": {
+
+        "display_name":
+            "TF-IDF + Support Vector Machine",
+
+        "short_name":
+            "svm",
+
+        "algorithm":
+            "Linear Support Vector Machine"
+    },
 }
 
 PARAMETER_RENDERERS = {
@@ -80,5 +95,8 @@ PARAMETER_RENDERERS = {
         render_rf_parameters,
     
     "tfidf_xgb":
-        render_xgb_parameters
+        render_xgb_parameters,
+    
+    "tfidf_svm":
+        render_svm_parameters,
 }
