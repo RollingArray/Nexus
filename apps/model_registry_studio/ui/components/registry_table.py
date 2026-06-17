@@ -216,7 +216,7 @@ def render_registry_table(
             if is_active:
 
                 cols[5].success(
-                    "Active"
+                    "🟢 Active"
                 )
 
             else:
@@ -230,34 +230,11 @@ def render_registry_table(
                     use_container_width=True
                 ):
 
-                    if (
-                        row["model_id"]
-                        ==
-                        st.session_state.get(
-                            "active_model"
-                        )
-                    ):
+                    st.session_state[
+                        "promote_model_id"
+                    ] = row["model_id"]
 
-                        st.info(
-                            "Model is already active."
-                        )
-
-                    else:
-
-                        set_active_model(
-                            row["model_id"]
-                        )
-
-                        st.session_state.active_model = (
-                            row["model_id"]
-                        )
-
-                        st.success(
-                            f"""
-                            Active deployment updated
-                            to {row['model_id']}
-                            """
-                        )
+                    st.rerun()
             # -----------------------------------------------
             # ACTIONS
             # -----------------------------------------------
