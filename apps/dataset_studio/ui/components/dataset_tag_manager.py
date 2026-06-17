@@ -38,28 +38,41 @@ from apps.dataset_studio.core.dataset_tag_service import (
     update_dataset_tags
 )
 
+from shared.services.dialog_service import (
+    get_dialog_payload,
+    close_dialog
+)
+
 @st.dialog(
-    " ",
+    "⚙️ Dataset Tags",
     width="large"
 )
-def render_dataset_tag_manager(
-    datasets
-):
+def render_dataset_tag_manager():
     # ====================================================
     # TAG MANAGEMENT
     # ====================================================
 
+    payload = (
+        get_dialog_payload()
+    )
+
+    if not payload:
+
+        return
+
     selected_dataset_id = (
-        st.session_state.get(
-            "selected_dataset_for_tags"
-        )
+        payload["dataset_id"]
+    )
+
+    datasets = (
+        payload["datasets"]
     )
 
     if selected_dataset_id:
 
         render_section_title(
 
-            "⚙️ Dataset Tags",
+            None,
 
             """
             Organize datasets using reusable tags to improve
@@ -149,47 +162,75 @@ def render_dataset_tag_manager(
             "Enter a new tag"
     )
 
-    if st.button(
+    c1, c2 = st.columns(2)
 
-        "Save Tags",
+    # ========================================================
+    # SAVE
+    # ========================================================
+    with c1:
+        if st.button(
 
-        key="save_dataset_tags"
-    ):
+            "Yes, Save Tags",
 
-        # ------------------------------------
-        # Add newly created tag to catalog
-        # ------------------------------------
+            type="primary",
 
-        if new_tag:
+            use_container_width=True,
 
-            add_tag(
-                new_tag
-            )
+            key="save_dataset_tags"
+        ):
 
-            if (
+            # ------------------------------------
+            # Add newly created tag to catalog
+            # ------------------------------------
 
-                new_tag
-                not in selected_tags
+            if new_tag:
 
-            ):
-
-                selected_tags.append(
+                add_tag(
                     new_tag
                 )
 
-        # ------------------------------------
-        # Save only dataset assignment
-        # ------------------------------------
+                if (
 
-        update_dataset_tags(
+                    new_tag
+                    not in selected_tags
 
-            selected_dataset_id,
+                ):
 
-            selected_tags
-        )
+                    selected_tags.append(
+                        new_tag
+                    )
 
-        st.success(
-            "Dataset tags updated"
-        )
+            # ------------------------------------
+            # Save only dataset assignment
+            # ------------------------------------
 
-        st.rerun()
+            update_dataset_tags(
+
+                selected_dataset_id,
+
+                selected_tags
+            )
+
+            st.success(
+                "Dataset tags updated"
+            )
+
+            close_dialog()
+
+            st.rerun()
+        
+    # ========================================================
+    # SAVE
+    # ========================================================
+    
+    with c2:
+        if st.button(
+
+            "Cancel",
+
+            use_container_width=True
+        ):
+
+            close_dialog()
+
+            st.rerun()

@@ -40,28 +40,36 @@ from apps.model_registry_studio.core.model_tag_service import (
     update_model_tags
 )
 
+from shared.services.dialog_service import (
+    get_dialog_payload,
+    close_dialog
+)
 
 # ============================================================
 # MODEL TAG MANAGER
 # ============================================================
 
 @st.dialog(
-    " ",
+    "⚙️ Model Tags",
     width="large"
 )
-def render_model_tag_manager(
-    registry
-):
+def render_model_tag_manager():
 
-    selected_model_id = (
-        st.session_state.get(
-            "selected_model_for_tags"
-        )
+    payload = (
+        get_dialog_payload()
     )
 
-    if not selected_model_id:
+    if not payload:
 
         return
+
+    selected_model_id = (
+        payload["model_id"]
+    )
+
+    registry = (
+        payload["registry"]
+    )
 
     selected_model = next(
 
@@ -86,7 +94,7 @@ def render_model_tag_manager(
 
     render_section_title(
 
-        "⚙️ Model Tags",
+        None,
 
         """
         Organize trained models using reusable tags
@@ -168,43 +176,68 @@ def render_model_tag_manager(
             "Enter a new tag"
     )
 
+    c1, c2 = st.columns(2)
+
     # ========================================================
     # SAVE
     # ========================================================
+    with c1:
+        if st.button(
 
-    if st.button(
+            "Yes, Save Tags",
 
-        "Save Tags",
+            type="primary",
 
-        key="save_model_tags"
-    ):
+            use_container_width=True,
 
-        if new_tag:
+            key="save_model_tags"
+        ):
 
-            add_tag(
-                new_tag
-            )
+            if new_tag:
 
-            if (
-
-                new_tag
-                not in selected_tags
-
-            ):
-
-                selected_tags.append(
+                add_tag(
                     new_tag
                 )
 
-        update_model_tags(
+                if (
 
-            selected_model["path"],
+                    new_tag
+                    not in selected_tags
 
-            selected_tags
-        )
+                ):
 
-        st.success(
-            "Model tags updated"
-        )
+                    selected_tags.append(
+                        new_tag
+                    )
 
-        st.rerun()
+            update_model_tags(
+
+                selected_model["path"],
+
+                selected_tags
+            )
+
+            st.success(
+                "Model tags updated"
+            )
+
+            close_dialog()
+
+            st.rerun()
+        
+    # ========================================================
+    # SAVE
+    # ========================================================
+    
+    with c2:
+        if st.button(
+
+            "Cancel",
+
+            use_container_width=True
+        ):
+
+            close_dialog()
+
+            st.rerun()
+    

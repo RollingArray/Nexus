@@ -23,19 +23,32 @@ from apps.model_registry_studio.core.registry_service import (
     set_active_model
 )
 
+from shared.services.dialog_service import (
+    get_dialog_payload,
+    close_dialog
+)
+
 
 # ============================================================
 # PROMOTE CONFIRMATION
 # ============================================================
 
 @st.dialog(
-    "🚀 Confirm Model Promotion"
+    "⚙️ Confirm Model Promotion"
 )
 def render_model_promote_confirmation():
 
+    payload = (
+        get_dialog_payload()
+    )
+
+    if not payload:
+
+        return
+
     model_id = (
-        st.session_state.get(
-            "promote_model_id"
+        payload.get(
+            "model_id"
         )
     )
 
@@ -65,19 +78,18 @@ def render_model_promote_confirmation():
 
         if st.button(
 
-            "✅ Confirm",
+            "Confirm",
 
-            use_container_width=True
+            type="primary",
+
+            use_container_width=True,  
         ):
 
             set_active_model(
                 model_id
             )
 
-            st.session_state.pop(
-                "promote_model_id",
-                None
-            )
+            close_dialog()
 
             st.rerun()
 
@@ -89,14 +101,11 @@ def render_model_promote_confirmation():
 
         if st.button(
 
-            "❌ Cancel",
+            "Cancel",
 
             use_container_width=True
         ):
 
-            st.session_state.pop(
-                "promote_model_id",
-                None
-            )
+            close_dialog()
 
             st.rerun()

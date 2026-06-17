@@ -28,14 +28,6 @@ from apps.dataset_studio.ui.components.dataset_registry import (
     render_dataset_registry
 )
 
-from apps.dataset_studio.ui.components.dataset_preview import (
-    render_dataset_preview
-)
-
-from apps.dataset_studio.ui.components.dataset_delete_confirmation import (
-    render_dataset_delete_confirmation
-)
-
 from shared.ui.components.page_header import (
     render_page_header
 )
@@ -46,6 +38,14 @@ from shared.ui.components.page_footer import (
 
 from shared.config.constants import (
     ICONS
+)
+
+from shared.ui.components.dialog_router import (
+    render_dialog_router
+)
+
+from shared.ui.components.dialog_router import (
+    render_dialog_router
 )
 
 
@@ -95,10 +95,12 @@ def render_dataset_screen():
 
         render_dataset_registry()
 
-        render_dataset_delete_confirmation()
+    # ========================================================
+    # DIALOG ROUTER
+    # ========================================================
 
-        render_dataset_preview()
-
+    render_dialog_router()
+    
     # ========================================================
     # PAGE FOOTER
     # ========================================================

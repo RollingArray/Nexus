@@ -150,3 +150,27 @@ DATASET_STORAGE_PATH = "storage/datasets/"
 MODEL_STORAGE_PATH = "storage/models/"
 # NEW: Global model registry file
 MODEL_REGISTRY_PATH = "storage/metadata/models.json"
+
+# ============================================================
+# DIALOGS
+# ============================================================
+
+DIALOG_DATASET_PREVIEW = (
+    "dataset_preview"
+)
+
+DIALOG_DATASET_DELETE = (
+    "dataset_delete"
+)
+
+DIALOG_DATASET_TAGS = (
+    "dataset_tags"
+)
+
+DIALOG_MODEL_PROMOTE = (
+    "model_promote"
+)
+
+DIALOG_MODEL_TAGS = (
+    "model_tags"
+)

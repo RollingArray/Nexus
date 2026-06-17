@@ -22,19 +22,38 @@ import streamlit as st
 from apps.dataset_studio.core.dataset_lifecycle import (
     soft_delete_dataset
 )
+from shared.services.dialog_service import (
+    get_dialog_payload,
+    close_dialog
+)
 
 # ============================================================
 # DELETE CONFIRMATION
 # ============================================================
 
+@st.dialog(
+    "⚙️ Confirm Dataset Delete"
+)
 def render_dataset_delete_confirmation():
 
-    file_path = st.session_state.get(
-        "confirm_delete"
+    payload = (
+        get_dialog_payload()
     )
 
-    dataset_name = st.session_state.get(
-        "delete_name"
+    if not payload:
+
+        return
+
+    file_path = (
+        payload["file_path"]
+    )
+
+    dataset_name = (
+        payload["dataset_name"]
+    )
+
+    dataset_id = (
+        payload["dataset_id"]
     )
 
     if not file_path:
@@ -64,7 +83,9 @@ def render_dataset_delete_confirmation():
 
             if st.button(
 
-                "🗑 Yes, Delete",
+                "Yes, Delete",
+
+                type="primary",
 
                 use_container_width=True
             ):
@@ -77,15 +98,7 @@ def render_dataset_delete_confirmation():
                     "Dataset deleted."
                 )
 
-                st.session_state.pop(
-                    "confirm_delete",
-                    None
-                )
-
-                st.session_state.pop(
-                    "delete_name",
-                    None
-                )
+                close_dialog()
 
                 st.rerun()
 
@@ -99,17 +112,11 @@ def render_dataset_delete_confirmation():
 
                 "Cancel",
 
+                type="secondary",
+
                 use_container_width=True
             ):
 
-                st.session_state.pop(
-                    "confirm_delete",
-                    None
-                )
-
-                st.session_state.pop(
-                    "delete_name",
-                    None
-                )
+                close_dialog()
 
                 st.rerun()

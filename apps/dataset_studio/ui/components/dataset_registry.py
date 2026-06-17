@@ -17,6 +17,7 @@ Features:
 - Archive dataset
 - Delete dataset
 - Action controls
+
 """
 
 import streamlit as st
@@ -52,6 +53,19 @@ from shared.ui.components.tag_pills import (
 
 from apps.dataset_studio.ui.components.dataset_tag_manager import (
     render_dataset_tag_manager
+)
+
+from shared.services.dialog_service import (
+    open_dialog
+)
+
+from shared.config.constants import (
+
+    DIALOG_DATASET_PREVIEW,
+
+    DIALOG_DATASET_DELETE,
+
+    DIALOG_DATASET_TAGS
 )
 
 # ============================================================
@@ -226,9 +240,15 @@ def render_dataset_registry():
                     use_container_width=True
                 ):
 
-                    st.session_state[
-                        "preview_dataset"
-                    ] = row["file_path"]
+                    open_dialog(
+
+                        DIALOG_DATASET_PREVIEW,
+
+                        payload={
+                            "file_path":
+                                row["file_path"]
+                        }
+                    )
 
                 delete_disabled = (
                     len(dependencies) > 0
@@ -245,17 +265,22 @@ def render_dataset_registry():
                     use_container_width=True
                 ):
 
-                    st.session_state[
-                        "confirm_delete"
-                    ] = row["file_path"]
+                    open_dialog(
 
-                    st.session_state[
-                        "delete_dataset_id"
-                    ] = row["dataset_id"]
+                        DIALOG_DATASET_DELETE,
 
-                    st.session_state[
-                        "delete_name"
-                    ] = row["name"]
+                        payload={
+
+                            "file_path":
+                                row["file_path"],
+
+                            "dataset_id":
+                                row["dataset_id"],
+
+                            "dataset_name":
+                                row["name"]
+                        }
+                    )
                 
                 if st.button(
 
@@ -266,15 +291,18 @@ def render_dataset_registry():
                     use_container_width=True
                 ):
 
-                    st.session_state[
-                        "selected_dataset_for_tags"
-                    ] = row["dataset_id"]
+                    open_dialog(
 
-                    # ============================================
-                    # TAG MANAGEMENT
-                    # ============================================
-                    render_dataset_tag_manager(
-                        datasets
+                        DIALOG_DATASET_TAGS,
+
+                        payload={
+
+                            "dataset_id":
+                                row["dataset_id"],
+
+                            "datasets":
+                                datasets
+                        }
                     )
             
             st.divider()

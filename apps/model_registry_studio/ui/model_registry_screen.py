@@ -65,10 +65,13 @@ from apps.model_registry_studio.ui.components.model_promote_confirmation import 
     render_model_promote_confirmation
 )
 
-
 # ============================================================
 # SHARED COMPONENTS
 # ============================================================
+
+from shared.ui.components.dialog_router import (
+    render_dialog_router
+)
 
 from shared.ui.components.page_header import (
     render_page_header
@@ -185,11 +188,7 @@ def render_model_registry_screen():
     # PROMOTION CONFIRMATION
     # ========================================================
 
-    if st.session_state.get(
-        "promote_model_id"
-    ):
-
-        render_model_promote_confirmation()
+    render_dialog_router()
 
     # ========================================================
     # MODEL SELECTION

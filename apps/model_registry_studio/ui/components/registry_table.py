@@ -1,15 +1,46 @@
+"""
+Model Registry Table
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Displays registered models and
+supports deployment governance
+operations.
+
+Responsibilities:
+-----------------
+- Display registered model inventory
+- Surface model metadata and tags
+- Show deployment status
+- Initiate model promotion workflows
+- Launch model tag management
+- Provide model lifecycle visibility
+"""
 
 import streamlit as st
 
-from apps.model_registry_studio.core.registry_service import (
-    set_active_model
+from shared.services.dialog_service import (
+    open_dialog
 )
 
-from apps.model_registry_studio.ui.components.model_tag_manager import render_model_tag_manager
+from shared.config.constants import (
+
+    DIALOG_MODEL_PROMOTE,
+
+    DIALOG_MODEL_TAGS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
-from shared.ui.components.tag_pills import render_tag_pills
+
+from shared.ui.components.tag_pills import (
+    render_tag_pills
+)
 
 
 # ============================================================
@@ -40,10 +71,6 @@ def render_registry_table(
     df,
     registry
 ):
-
-    if "active_model" not in st.session_state:
-
-        st.session_state.active_model = None
 
     with st.container(border=True):
 
@@ -129,9 +156,9 @@ def render_registry_table(
                 [4, 3, 3, 2, 2, 2, 2]
             )
 
-            # -----------------------------------------------
+            # ====================================================
             # MODEL ID
-            # -----------------------------------------------
+            # ====================================================
 
             cols[0].markdown(
                 f"""
@@ -142,9 +169,9 @@ def render_registry_table(
                 unsafe_allow_html=True
             )
 
-            # -----------------------------------------------
+            # ====================================================
             # PIPELINE
-            # -----------------------------------------------
+            # ====================================================
 
             cols[1].markdown(
                 f"""
@@ -155,9 +182,9 @@ def render_registry_table(
                 unsafe_allow_html=True
             )
 
-            # -----------------------------------------------
+            # ====================================================
             # TAGS
-            # -----------------------------------------------
+            # ====================================================
 
             tags = row.get(
                 "tags",
@@ -178,9 +205,9 @@ def render_registry_table(
                     "No Tags Found"
                 )
 
-            # -----------------------------------------------
+            # ====================================================
             # ACCURACY
-            # -----------------------------------------------
+            # ====================================================
 
             cols[3].markdown(
                 f"""
@@ -191,9 +218,9 @@ def render_registry_table(
                 unsafe_allow_html=True
             )
 
-            # -----------------------------------------------
+            # ====================================================
             # CREATED DATE
-            # -----------------------------------------------
+            # ====================================================
 
             cols[4].markdown(
                 f"""
@@ -204,9 +231,9 @@ def render_registry_table(
                 unsafe_allow_html=True
             )
 
-            # -----------------------------------------------
+            # ====================================================
             # DEPLOYMENT STATUS
-            # -----------------------------------------------
+            # ====================================================
 
             is_active = row.get(
                 "is_active",
@@ -230,35 +257,44 @@ def render_registry_table(
                     use_container_width=True
                 ):
 
-                    st.session_state[
-                        "promote_model_id"
-                    ] = row["model_id"]
+                    open_dialog(
+
+                        DIALOG_MODEL_PROMOTE,
+
+                        payload={
+
+                            "model_id":
+                                row["model_id"]
+                        }
+                    )
 
                     st.rerun()
-            # -----------------------------------------------
+            # ====================================================
             # ACTIONS
-            # -----------------------------------------------
+            # ====================================================
 
             if cols[6].button(
 
-                "🏷 Tags",
+                "Tags",
 
                 key=f"tags_{idx}",
 
                 use_container_width=True
             ):
 
-                st.session_state[
-                    "selected_model_for_tags"
-                ] = row["model_id"]
+                open_dialog(
 
-                render_model_tag_manager(
-                    registry
+                    DIALOG_MODEL_TAGS,
+
+                    payload={
+
+                        "model_id":
+                            row["model_id"],
+
+                        "registry":
+                            registry
+                    }
                 )
 
-            row_separator()
-        
-        # ====================================================
-        # MODEL 
-        # ====================================================
+                st.rerun()
         

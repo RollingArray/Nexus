@@ -7,9 +7,9 @@ import streamlit as st
 
 def render_section_title(
 
-    title,
+    title = None,
 
-    tooltip
+    tooltip = None
 ):
 
     # ========================================================
@@ -79,15 +79,29 @@ def render_section_title(
 
     st.markdown(
 
-        f"<div class='dl-section-title-container'>"
+        f"<div class='dl-section-title-container'>",
 
-        f"<div class='dl-section-title'>"
-        f"{title}"
-        f"</div>"
+        unsafe_allow_html=True
+    )
+    if title:
+        st.markdown(
 
-        f"<div class='dl-section-tooltip'>"
-        f"ℹ️ {tooltip}"
-        f"</div>"
+            f"<div class='dl-section-title'>"
+            f"{title}"
+            f"</div>",
+
+            unsafe_allow_html=True
+        )
+    if tooltip:
+        st.markdown(
+
+            f"<div class='dl-section-tooltip'>"
+            f"ℹ️ {tooltip}"
+            f"</div>",
+            unsafe_allow_html=True
+        )
+    
+    st.markdown(
 
         f"<hr class='dl-section-divider'>"
 
