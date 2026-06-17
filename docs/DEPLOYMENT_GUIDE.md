@@ -8,18 +8,39 @@ This guide describes how to deploy DataLense in local, development, and enterpri
 
 # Prerequisites
 
-Minimum Requirements
+## Supported Python Version
 
-* Python 3.10+
+DataLense officially supports:
+
+```text
+Python 3.11.x
+```
+
+Python 3.13 is currently not recommended due to compatibility limitations with:
+
+* PyTorch
+* Sentence Transformers
+* Hugging Face Transformers
+
+These libraries are required for current and future NLP model pipelines, including semantic embedding models such as MiniLM.
+
+---
+
+## Minimum Requirements
+
+* Python 3.11
 * 8 GB RAM
 * 2 CPU Cores
 * 2 GB Free Disk Space
 
-Recommended
+---
+
+## Recommended Requirements
 
 * Python 3.11
 * 16 GB RAM
 * SSD Storage
+* 4+ CPU Cores
 
 ---
 
@@ -35,22 +56,44 @@ cd Data-Lense-Platform
 
 ---
 
-## Create Virtual Environment
-
-macOS/Linux
+## Verify Python Version
 
 ```bash
-python3 -m venv .venv
+python3.11 --version
+```
+
+Expected:
+
+```text
+Python 3.11.x
+```
+
+---
+
+## Create Virtual Environment
+
+### macOS / Linux
+
+```bash
+python3.11 -m venv .venv
 
 source .venv/bin/activate
 ```
 
-Windows
+### Windows
 
 ```bash
-python -m venv .venv
+py -3.11 -m venv .venv
 
 .venv\Scripts\activate
+```
+
+---
+
+## Upgrade pip
+
+```bash
+python -m pip install --upgrade pip
 ```
 
 ---
@@ -63,9 +106,23 @@ pip install -r requirements.txt
 
 ---
 
+## Verify Installation
+
+```bash
+streamlit --version
+```
+
+Expected:
+
+```text
+Streamlit x.x.x
+```
+
+---
+
 # Folder Preparation
 
-Ensure the following directories exist.
+Ensure the following directories exist:
 
 ```text
 data/
@@ -74,7 +131,7 @@ models/
 deployments/
 ```
 
-Create them if missing.
+Create them if missing:
 
 ```bash
 mkdir data logs models deployments
@@ -90,7 +147,7 @@ Shared platform configuration resides under:
 shared/config/
 ```
 
-Key configuration areas:
+Key configuration areas include:
 
 * Labels
 * Paths
@@ -103,7 +160,7 @@ Key configuration areas:
 
 # Launch Application
 
-From repository root:
+From the repository root:
 
 ```bash
 streamlit run apps/platform_studio/app.py
@@ -123,23 +180,9 @@ http://localhost:8501
 
 # Production Deployment
 
-## Option 1
+## Docker
 
-Internal VM
-
-Recommended for:
-
-* Proof of Concept
-* Internal teams
-* Small user groups
-
----
-
-## Option 2
-
-Docker
-
-Example:
+Example Dockerfile:
 
 ```dockerfile
 FROM python:3.11
@@ -155,40 +198,16 @@ EXPOSE 8501
 CMD ["streamlit", "run", "apps/platform_studio/app.py"]
 ```
 
-Build
+Build:
 
 ```bash
 docker build -t datalense .
 ```
 
-Run
+Run:
 
 ```bash
 docker run -p 8501:8501 datalense
-```
-
----
-
-## Option 3
-
-Kubernetes
-
-Recommended for:
-
-* Enterprise deployment
-* Multi-user environments
-* High availability
-
-Potential future architecture:
-
-```text
-Ingress
-   │
-   ▼
-DataLense Pods
-   │
-   ▼
-Shared Storage
 ```
 
 ---
@@ -204,7 +223,7 @@ deployments/
 Each deployment contains:
 
 * Model Artifact
-* Vectorizer
+* Feature Encoder
 * Metadata
 * Threshold Configuration
 
@@ -238,10 +257,10 @@ logs/
 data/
 ```
 
-Backup Frequency
+Backup frequency:
 
-* Daily for development
-* Hourly for production
+* Daily for Development
+* Hourly for Production
 
 ---
 
@@ -273,7 +292,7 @@ Recommended enterprise controls:
 
 ## Missing Model
 
-Verify active deployment exists:
+Verify the active deployment exists under:
 
 ```text
 deployments/
@@ -283,7 +302,7 @@ deployments/
 
 ## Missing Dependencies
 
-Reinstall:
+Reinstall dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -297,12 +316,13 @@ Verify:
 
 ```bash
 python --version
+streamlit --version
 ```
 
-and
+Expected Python version:
 
-```bash
-streamlit --version
+```text
+Python 3.11.x
 ```
 
 ---
@@ -311,4 +331,6 @@ streamlit --version
 
 Current Release
 
+```text
 v1.0.0
+```

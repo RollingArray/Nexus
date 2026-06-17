@@ -6,3 +6,6 @@ plotly
 joblib
 openpyxl
 xlsxwriter 
+xgboost
+sentence-transformers
+torch
