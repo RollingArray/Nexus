@@ -20,6 +20,10 @@ small number of tunable parameters.
 
 import streamlit as st
 
+from shared.ui.components.section_title import (
+    render_section_title
+)
+
 
 # ============================================================
 # SVM PARAMETERS
@@ -29,52 +33,66 @@ def render_svm_parameters(
     initial_values=None
 ):
 
-    # ============================================================
-    # INITIAL VALUES
-    # ============================================================
+    with st.container(border=True):
 
-    initial_values = (
-        initial_values or {}
-    )
-        
-    c_value = st.number_input(
+        render_section_title(
 
-        "Regularization (C)",
+            "➜ Linear SVM Parameters",
 
-        min_value=0.01,
+            """
+            Configure regularization,
+            class balancing, and
+            decision boundary behavior
+            for the Linear Support
+            Vector Machine classifier.
+            """
+        )
+        # ============================================================
+        # INITIAL VALUES
+        # ============================================================
 
-        max_value=100.0,
+        initial_values = (
+            initial_values or {}
+        )
+            
+        c_value = st.number_input(
 
-        value=1.0,
+            "Regularization (C)",
 
-        step=0.1,
+            min_value=0.01,
 
-        help="""
-        Controls the tradeoff between
-        maximizing the decision margin
-        and minimizing classification
-        errors.
-        """
-    )
+            max_value=100.0,
 
-    max_iter = st.number_input(
+            value=1.0,
 
-        "Maximum Iterations",
+            step=0.1,
 
-        min_value=100,
+            help="""
+            Controls the tradeoff between
+            maximizing the decision margin
+            and minimizing classification
+            errors.
+            """
+        )
 
-        max_value=10000,
+        max_iter = st.number_input(
 
-        value=1000,
+            "Maximum Iterations",
 
-        step=100
-    )
+            min_value=100,
 
-    return {
+            max_value=10000,
 
-        "C":
-            c_value,
+            value=1000,
 
-        "max_iter":
-            max_iter,
-    }
+            step=100
+        )
+
+        return {
+
+            "C":
+                c_value,
+
+            "max_iter":
+                max_iter,
+        }

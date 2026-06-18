@@ -25,14 +25,21 @@ Used By:
 from apps.training_studio.ui.components.training_parameters.lr_parameters import (
     render_lr_parameters
 )
+
 from apps.training_studio.ui.components.training_parameters.rf_parameters import (
     render_rf_parameters
 )
+
 from apps.training_studio.ui.components.training_parameters.xgb_parameters import (
     render_xgb_parameters
 )
+
 from apps.training_studio.ui.components.training_parameters.svm_parameters import (
     render_svm_parameters
+)
+
+from apps.training_studio.ui.components.training_parameters.minilm_lr_parameters import (
+    render_minilm_lr_parameters
 )
 
 MODEL_CATALOG = {
@@ -46,7 +53,10 @@ MODEL_CATALOG = {
             "lr",
 
         "algorithm":
-            "Logistic Regression"
+            "Logistic Regression",
+
+        "feature_type":
+            "tfidf"
     },
 
     "tfidf_rf": {
@@ -58,7 +68,10 @@ MODEL_CATALOG = {
             "rf",
 
         "algorithm":
-            "Random Forest"
+            "Random Forest",
+        
+        "feature_type":
+            "tfidf"
     },
 
     "tfidf_xgb": {
@@ -70,7 +83,10 @@ MODEL_CATALOG = {
             "xgb",
 
         "algorithm":
-            "XGBoost"
+            "XGBoost",
+        
+        "feature_type":
+            "tfidf"
     },
 
     "tfidf_svm": {
@@ -82,8 +98,25 @@ MODEL_CATALOG = {
             "svm",
 
         "algorithm":
-            "Linear Support Vector Machine"
+            "Linear Support Vector Machine",
+        
+        "feature_type":
+            "tfidf"
     },
+    "minilm_lr": {
+
+        "display_name":
+            "MiniLM + Logistic Regression",
+
+        "short_name":
+            "minilm_lr",
+
+        "algorithm":
+            "MiniLM Embeddings + Logistic Regression",
+
+        "feature_type":
+            "embedding"
+    }
 }
 
 PARAMETER_RENDERERS = {
@@ -99,4 +132,7 @@ PARAMETER_RENDERERS = {
     
     "tfidf_svm":
         render_svm_parameters,
+
+    "minilm_lr":
+        render_minilm_lr_parameters,
 }
