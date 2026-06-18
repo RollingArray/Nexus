@@ -24,8 +24,14 @@ from apps.training_studio.ui.components.training_parameters.model_pipeline_selec
 from apps.training_studio.ui.components.training_parameters.tfidf_parameters import (
     render_tfidf_parameters
 )
-from apps.training_studio.ui.components.training_parameters.xgb_parameters import render_xgb_parameters
 
+from apps.training_studio.ui.components.training_parameters.xgb_parameters import (
+    render_xgb_parameters
+)
+
+from apps.training_studio.ui.components.training_parameters.embedding_parameters import (
+    render_embedding_parameters
+)
 
 # ============================================================
 # TRAINING HYPERPARAMETERS
@@ -120,17 +126,33 @@ def render_training_hyperparameters(
         model_params = {}
 
     # ========================================================
-    # TF-IDF PARAMETERS
+    # FEATURE PARAMETERS
     # ========================================================
 
-    tfidf_params = (
+    feature_type = (
 
-        render_tfidf_parameters(
-
-            initial_values=
-                vectorizer_params
+        pipeline_config.get(
+            "feature_type",
+            "tfidf"
         )
     )
+
+    if feature_type == "embedding":
+
+        feature_params = (
+            render_embedding_parameters()
+        )
+
+    else:
+
+        feature_params = (
+
+            render_tfidf_parameters(
+
+                initial_values=
+                    vectorizer_params
+            )
+        )
 
     # ========================================================
     # RETURN
@@ -142,5 +164,5 @@ def render_training_hyperparameters(
 
         **training_params,
 
-        **tfidf_params
+        **feature_params
     }

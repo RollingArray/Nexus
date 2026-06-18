@@ -123,7 +123,10 @@ def build_model_metadata(
                     )
             }
 
-            if model_key == "tfidf_lr"
+            if model_key in [
+                "tfidf_lr",
+                "minilm_lr"
+            ]
 
             else
 
@@ -242,15 +245,38 @@ def build_model_metadata(
         # FEATURE SPACE
         # ====================================================
 
-        "feature_space": {
+        "feature_space":
 
-            "vocab_size":
-                int(
-                    len(
-                        vectorizer.get_feature_names_out()
+            {
+
+                "type":
+                    "embedding",
+
+                "embedding_model":
+                    params.get(
+                        "embedding_model"
+                    ),
+
+                "embedding_dimension":
+                    384
+            }
+
+            if model_key == "minilm_lr"
+
+            else
+
+            {
+
+                "type":
+                    "tfidf",
+
+                "vocab_size":
+                    int(
+                        len(
+                            vectorizer.get_feature_names_out()
+                        )
                     )
-                )
-        },
+            },
 
         # ====================================================
         # LABELS
@@ -312,15 +338,30 @@ def build_model_metadata(
         # ARTIFACTS
         # ====================================================
 
-        "artifacts": {
+        "artifacts":
 
-            "model":
-                "model.pkl",
+            {
 
-            "vectorizer":
-                "vectorizer.pkl",
+                "model":
+                    "model.pkl",
 
-            "label_encoder":
-                "label_encoder.pkl"
-        }
+                "label_encoder":
+                    "label_encoder.pkl"
+            }
+
+            if model_key == "minilm_lr"
+
+            else
+
+            {
+
+                "model":
+                    "model.pkl",
+
+                "vectorizer":
+                    "vectorizer.pkl",
+
+                "label_encoder":
+                    "label_encoder.pkl"
+            },
     }

@@ -143,10 +143,14 @@ def save_trained_model(
         model_path
     )
 
-    joblib.dump(
-        vectorizer,
-        vectorizer_path
-    )
+    if vectorizer is not None:
+
+        joblib.dump(
+
+            vectorizer,
+
+            vectorizer_path
+        )
 
     encoder = LabelEncoder()
 

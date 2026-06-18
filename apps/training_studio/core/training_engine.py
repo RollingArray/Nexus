@@ -54,6 +54,10 @@ from sklearn.svm import (
     LinearSVC
 )
 
+from apps.training_studio.models.minilm_lr import (
+    train_minilm_lr
+)
+
 # ============================================================
 # TRAIN MODEL
 # ============================================================
@@ -66,10 +70,32 @@ def train_model(
 
     params=None,
 
-    dataset_info=None
+    dataset_info=None,
+
+    status=None
 ):
 
+    # ========================================================
+    # UPDATE TRAINING PROGRESS STATUS
+    # ========================================================
+
+    if status:
+
+        status.write(
+            "Preparing Dataset ..."
+        )
+    
     params = params or {}
+
+    # ========================================================
+    # UPDATE TRAINING PROGRESS STATUS
+    # ========================================================
+
+    if status:
+
+        status.write(
+            "Preparing Training Data ..."
+        )
 
     # ========================================================
     # TEXT PREPARATION
@@ -150,6 +176,15 @@ def train_model(
     )
         
     # ========================================================
+    # UPDATE TRAINING PROGRESS STATUS
+    # ========================================================
+
+    if status:
+
+        status.write(
+            "Generating Features ..."
+        )
+    # ========================================================
     # MODEL ROUTING
     # ========================================================
 
@@ -216,11 +251,37 @@ def train_model(
                 params
             )
         )
+    
+    elif model_key == "minilm_lr":
+
+        model, vectorizer, X_train_vec, X_test_vec = (
+
+            train_minilm_lr(
+
+                X_train,
+
+                X_test,
+
+                y_train,
+
+                params
+            )
+        )
 
     else:
 
         raise NotImplementedError(
             f"{model_key} not implemented"
+        )
+
+    # ========================================================
+    # UPDATE TRAINING PROGRESS STATUS
+    # ========================================================
+
+    if status:
+
+        status.write(
+            "Running Validation ..."
         )
 
     # ========================================================
@@ -243,6 +304,20 @@ def train_model(
 
         params
     )
+
+    results["feature_type"] = (
+        catalog_entry["feature_type"]
+    )
+        
+    # ========================================================
+    # UPDATE TRAINING PROGRESS STATUS
+    # ========================================================
+
+    if status:
+
+        status.write(
+            "Building Diagnostics ..."
+        )
 
     # ========================================================
     # SAVE CALLBACK

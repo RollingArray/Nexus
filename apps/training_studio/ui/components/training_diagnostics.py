@@ -80,20 +80,52 @@ def render_training_diagnostics(
     # MODEL EXPLAINABILITY
     # ========================================================
 
-    with st.container(border=True):
-        render_section_title(
+    st.write(
+        "Feature Type:",
+        results.get("feature_type")
+    )
+    
+    if results.get("feature_type") == "tfidf":
 
-            "⚙️ Model Explainability",
+        with st.container(border=True):
 
-            """
-            Understand the most influential
-            features contributing to model decisions.
-            """
-        )
+            render_section_title(
+                "⚙️ Model Explainability",
+                """
+                Understand the most influential
+                features contributing to model decisions.
+                """
+            )
 
-        render_feature_importance(
-            results["plots"]["features"]
-        )
+            
+                        
+            if results.get("feature_type") == "tfidf":
+                render_feature_importance(
+                    results["plots"]["features"]
+                )
+            
+            
+            if results.get("feature_type") == "embedding":
+
+                st.info(
+                    """
+                    MiniLM generates semantic embeddings
+                    rather than vocabulary-based features.
+
+                    Word-level feature importance is not
+                    available for embedding-based models.
+
+                    Model trust should be evaluated using:
+
+                    • Precision
+                    • Recall
+                    • Confusion Matrix
+                    • Confidence Distribution
+                    • Validation Performance
+                    """
+                )
+    
+    
 
     # ========================================================
     # CONFIDENCE ANALYSIS

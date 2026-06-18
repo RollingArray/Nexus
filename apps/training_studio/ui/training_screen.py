@@ -140,10 +140,10 @@ def render_training_screen():
 
             else 1.0
         )
-        # ----------------------------------------------------
+        # ========================================================
         # TRAINING CONFIGURATION
-        # ----------------------------------------------------
-
+        # ========================================================
+        
         training_config = (
             render_training_hyperparameters(
 
@@ -155,13 +155,21 @@ def render_training_screen():
             )
         )
 
-        # ----------------------------------------------------
+        # ========================================================
         # TRAIN CONTROLS
-        # ----------------------------------------------------
-
+        # ========================================================
+        
         train_clicked = (
             render_training_controls()
         )
+
+        # ========================================================
+        # MODEL TRAINING STATUS PLACEHOLDER
+        # ========================================================
+        
+        status_placeholder = st.empty()
+
+        
 
     # ========================================================
     # TRAIN MODEL
@@ -181,129 +189,145 @@ def render_training_screen():
 
             return
 
-        with st.spinner(
-            "Training model..."
-        ):
+        with status_placeholder.container():
+            with st.status(
+                "Training Model",
+                expanded=True
+            ) as status:
 
-            ngram_map = {
+                ngram_map = {
 
-                "(1,1)": (1, 1),
+                    "(1,1)": (1, 1),
 
-                "(1,2)": (1, 2),
+                    "(1,2)": (1, 2),
 
-                "(1,3)": (1, 3)
-            }
+                    "(1,3)": (1, 3)
+                }
 
-            # ========================================================
-            # BUILD TRAINING PARAMETERS
-            # ========================================================
+                # ========================================================
+                # BUILD TRAINING PARAMETERS
+                # ========================================================
 
-            params = dict(
-                training_config
-            )
-
-            # ========================================================
-            # NORMALIZE NGRAM
-            # ========================================================
-
-            params["ngram_range"] = (
-
-                ngram_map[
-                    params["ngram"]
-                ]
-            )
-
-            # ========================================================
-            # NORMALIZE CLASS WEIGHT
-            # ========================================================
-
-            if "class_weight" in params:
-
-                params["class_weight"] = (
-
-                    None
-
-                    if params["class_weight"]
-                    == "none"
-
-                    else "balanced"
+                params = dict(
+                    training_config
                 )
 
-            # ========================================================
-            # REMOVE UI-ONLY FIELDS
-            # ========================================================
+                # ========================================================
+                # NORMALIZE FEATURE PARAMETERS
+                # ========================================================
 
-            params.pop(
-                "model_key",
-                None
-            )
+                if training_config.get(
+                    "feature_type"
+                ) == "tfidf":
 
-            params.pop(
-                "ngram",
-                None
-            )
+                    params["ngram_range"] = (
 
-            # ========================================================
-            # TRAIN
-            # ========================================================
+                        ngram_map[
+                            params["ngram"]
+                        ]
+                    )
 
-            results = train_model(
+                # ========================================================
+                # NORMALIZE CLASS WEIGHT
+                # ========================================================
 
-                df=df_combined,
+                if "class_weight" in params:
 
-                model_key=training_config[
-                    "model_key"
-                ],
+                    params["class_weight"] = (
 
-                params=params,
+                        None
 
-                dataset_info={
+                        if params["class_weight"]
+                        == "none"
 
-                    "tech_dataset_id":
-                        dataset_config[
-                            "selected_tech"
-                        ][
-                            "dataset_id"
-                        ],
+                        else "balanced"
+                    )
 
-                    "tech_dataset":
-                        dataset_config[
-                            "selected_tech"
-                        ][
-                            "display_name"
-                        ],
+                # ========================================================
+                # REMOVE UI-ONLY FIELDS
+                # ========================================================
 
-                    "nontech_dataset_id":
-                        dataset_config[
-                            "selected_nontech"
-                        ][
-                            "dataset_id"
-                        ],
+                params.pop(
+                    "model_key",
+                    None
+                )
 
-                    "nontech_dataset":
-                        dataset_config[
-                            "selected_nontech"
-                        ][
-                            "display_name"
-                        ],
-                    "parent_model_id":
-                        (
-                            initial_config[
-                                "source_model_id"
-                            ]
+                params.pop(
+                    "ngram",
+                    None
+                )
 
-                            if initial_config
+                # ========================================================
+                # TRAIN
+                # ========================================================
 
-                            else None
-                        )
-                }
-            )
+                status.write(
+                    "Preparing training configuration"
+                )
+                results = train_model(
+                    df=df_combined,
 
-            set_training_results(
-                results
-            )
+                    model_key=training_config[
+                        "model_key"
+                    ],
 
-            st.rerun()
+                    params=params,
+
+                    dataset_info={
+
+                        "tech_dataset_id":
+                            dataset_config[
+                                "selected_tech"
+                            ][
+                                "dataset_id"
+                            ],
+
+                        "tech_dataset":
+                            dataset_config[
+                                "selected_tech"
+                            ][
+                                "display_name"
+                            ],
+
+                        "nontech_dataset_id":
+                            dataset_config[
+                                "selected_nontech"
+                            ][
+                                "dataset_id"
+                            ],
+
+                        "nontech_dataset":
+                            dataset_config[
+                                "selected_nontech"
+                            ][
+                                "display_name"
+                            ],
+                        "parent_model_id":
+                            (
+                                initial_config[
+                                    "source_model_id"
+                                ]
+
+                                if initial_config
+
+                                else None
+                            )
+                    },
+
+                    status=status
+                )
+
+                set_training_results(
+                    results
+                )
+
+                status.update(
+
+                    label="Training Complete",
+
+                    state="complete"
+                )
+                st.rerun()
 
     # ========================================================
     # RIGHT PANEL

@@ -12,9 +12,9 @@ from shared.config.constants import (
 POS_LABEL = LABELS["POS"]
 
 
-# ============================================================
+# ========================================================
 # FEATURE IMPORTANCE
-# ============================================================
+# ========================================================
 
 def generate_feature_importance(
 
@@ -25,13 +25,37 @@ def generate_feature_importance(
     top_n=15
 ):
 
+    # ====================================================
+    # EMBEDDING MODELS (SENTENCE EMBEDDING)
+    # ====================================================
+
+    if vectorizer is None:
+
+        return {
+
+            "drives_nontech": [],
+
+            "drives_tech": [],
+
+            "supported": False,
+
+            "message":
+                """
+                Feature importance is not
+                available for embedding-based
+                models.
+                """
+        }
+
     feature_names = (
-        vectorizer.get_feature_names_out()
+
+        vectorizer
+        .get_feature_names_out()
     )
 
-    # ========================================================
-    # LOGISTIC REGRESSION
-    # ========================================================
+    # ====================================================
+    # LINEAR MODELS (LOGISTIC REGRESSION)
+    # ====================================================
 
     if hasattr(
         model,
@@ -44,10 +68,11 @@ def generate_feature_importance(
             scores,
             "toarray"
         ):
-
             scores = scores.toarray()
 
-        scores = scores[0]
+        scores = np.asarray(
+            scores
+        ).flatten()
 
         top_positive = (
             np.argsort(scores)[-top_n:]
@@ -58,6 +83,8 @@ def generate_feature_importance(
         )
 
         return {
+
+            "supported": True,
 
             "drives_nontech": [
 
@@ -88,9 +115,9 @@ def generate_feature_importance(
             ]
         }
 
-    # ========================================================
-    # RANDOM FOREST / XGBOOST
-    # ========================================================
+    # ====================================================
+    # TREE MODELS (RANDOM FOREST / XGBOOST)
+    # ====================================================
 
     if hasattr(
         model,
@@ -119,11 +146,9 @@ def generate_feature_importance(
             for i in top_features[::-1]
         ]
 
-        # ----------------------------------------------------
-        # Maintain UI compatibility
-        # ----------------------------------------------------
-
         return {
+
+            "supported": True,
 
             "drives_nontech":
                 features,
@@ -132,11 +157,13 @@ def generate_feature_importance(
                 []
         }
 
-    # ========================================================
+    # ====================================================
     # FALLBACK
-    # ========================================================
+    # ====================================================
 
     return {
+
+        "supported": False,
 
         "drives_nontech": [],
 

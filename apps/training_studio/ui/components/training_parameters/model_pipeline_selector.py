@@ -144,5 +144,11 @@ def render_model_pipeline_selector(
             "pipeline":
                 selected_pipeline[
                     "display_name"
-                ]
+                ],
+
+            "feature_type":
+                selected_pipeline.get(
+                    "feature_type",
+                    "tfidf"
+                )
         }
