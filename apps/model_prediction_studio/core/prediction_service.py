@@ -67,13 +67,32 @@ def load_active_model_artifacts():
         "metadata.json"
     )
 
+    metadata = load_json(
+        metadata_file
+    )
+
+    feature_space = (
+
+        metadata.get(
+            "feature_space",
+            {}
+        )
+    )
+
+    feature_type = (
+
+        feature_space.get(
+            "type",
+            "tfidf"
+        )
+    )
+
     # ========================================================
     # VALIDATE FILES
     # ========================================================
 
     required_files = [
         model_file,
-        vectorizer_file,
         metadata_file
     ]
 
@@ -93,13 +112,19 @@ def load_active_model_artifacts():
         model_file
     )
 
-    vectorizer = joblib.load(
-        vectorizer_file
-    )
+    # ========================================================
+    # LOAD FEATURE ARTIFACT
+    # ========================================================
 
-    metadata = load_json(
-        metadata_file
-    )
+    if feature_type == "tfidf":
+
+        vectorizer = joblib.load(
+            vectorizer_file
+        )
+
+    else:
+
+        vectorizer = None
 
     # ========================================================
     # DEPLOYMENT CONFIG
@@ -126,6 +151,8 @@ def load_active_model_artifacts():
         "vectorizer": vectorizer,
 
         "metadata": metadata,
+
+        "feature_type": feature_type,
 
         "threshold": threshold,
 
@@ -171,7 +198,11 @@ def execute_prediction_pipeline(
         vectorizer=vectorizer,
         df=df,
         text_columns=text_columns,
-        threshold=threshold
+        threshold=threshold,
+        feature_type=artifacts.get(
+            "feature_type",
+            "tfidf"
+        )
     )
 
     # ========================================================

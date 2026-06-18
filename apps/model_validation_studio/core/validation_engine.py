@@ -1,5 +1,8 @@
 import numpy as np
 
+from apps.training_studio.embeddings.minilm_embedder import (
+    generate_embeddings
+)
 
 # ============================================================
 # CONFUSION MATRIX BREAKDOWN
@@ -117,7 +120,8 @@ def evaluate_on_validation_data(
     vectorizer,
     df,
     text_cols,
-    target_col
+    target_col,
+    feature_type="tfidf"
 ):
     """
     Runs inference on uploaded validation dataset.
@@ -138,10 +142,20 @@ def evaluate_on_validation_data(
     y_true = df[target_col]
 
     # ========================================================
-    # VECTORIZE
+    # FEATURE GENERATION
     # ========================================================
 
-    X_vec = vectorizer.transform(X)
+    if feature_type == "embedding":
+
+        X_vec = generate_embeddings(
+            X.tolist()
+        )
+
+    else:
+
+        X_vec = vectorizer.transform(
+            X
+        )
 
     # ========================================================
     # PREDICTION

@@ -5,6 +5,10 @@ from shared.config.constants import (
     LABELS
 )
 
+from apps.training_studio.embeddings.minilm_embedder import (
+    generate_embeddings
+)
+
 # ============================================================
 # COMBINE TEXT
 # ============================================================
@@ -64,7 +68,8 @@ def run_predictions(
     vectorizer,
     df,
     text_columns,
-    threshold
+    threshold,
+    feature_type="tfidf"
 ):
 
     # ========================================================
@@ -77,12 +82,20 @@ def run_predictions(
     )
 
     # ========================================================
-    # VECTORIZE
+    # FEATURE GENERATION
     # ========================================================
 
-    X_vec = vectorizer.transform(
-        combined_text
-    )
+    if feature_type == "embedding":
+
+        X_vec = generate_embeddings(
+            combined_text.tolist()
+        )
+
+    else:
+
+        X_vec = vectorizer.transform(
+            combined_text
+        )
 
     # ========================================================
     # PREDICT PROBABILITIES

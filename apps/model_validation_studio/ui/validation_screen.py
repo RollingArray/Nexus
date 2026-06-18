@@ -300,18 +300,32 @@ def render_validation_screen():
             try:
 
                 model = joblib.load(
+
                     os.path.join(
+
                         model_path,
+
                         "model.pkl"
                     )
                 )
 
-                vectorizer = joblib.load(
-                    os.path.join(
-                        model_path,
-                        "vectorizer.pkl"
+                feature_type=feature_type
+
+                if feature_type == "tfidf":
+
+                    vectorizer = joblib.load(
+
+                        os.path.join(
+
+                            model_path,
+
+                            "vectorizer.pkl"
+                        )
                     )
-                )
+
+                else:
+
+                    vectorizer = None
 
             except Exception as e:
 
@@ -335,7 +349,14 @@ def render_validation_screen():
                         vectorizer,
                         df_validation,
                         text_cols,
-                        target_col
+                        target_col,
+                        feature_type=metadata.get(
+                            "feature_space",
+                            {}
+                        ).get(
+                            "type",
+                            "tfidf"
+                        )
                     )
                 )
 
