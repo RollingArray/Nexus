@@ -79,11 +79,6 @@ def render_training_diagnostics(
     # ========================================================
     # MODEL EXPLAINABILITY
     # ========================================================
-
-    st.write(
-        "Feature Type:",
-        results.get("feature_type")
-    )
     
     if results.get("feature_type") == "tfidf":
 

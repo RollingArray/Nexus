@@ -63,7 +63,12 @@ def render_svm_parameters(
 
             max_value=100.0,
 
-            value=1.0,
+            value=float(
+                initial_values.get(
+                    "C",
+                    1.0
+                )
+            ),
 
             step=0.1,
 
@@ -83,7 +88,12 @@ def render_svm_parameters(
 
             max_value=10000,
 
-            value=1000,
+            value=int(
+                initial_values.get(
+                    "max_iter",
+                    1000
+                )
+            ),
 
             step=100
         )

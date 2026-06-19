@@ -28,6 +28,19 @@ from shared.utils.serializer import (
     to_serializable
 )
 
+def remove_none_values(data):
+
+    if data is None:
+        return None
+
+    return {
+
+        k: v
+
+        for k, v in data.items()
+
+        if v is not None
+    }
 
 # ============================================================
 # BUILD MODEL METADATA
@@ -56,142 +69,130 @@ def build_model_metadata(
     dataset_info
 ):
 
-    return {
+    # ============================================================
+    # MODEL PARAMS
+    # ============================================================
 
-        "model_id": model_id,
+    if model_key == "tfidf_lr": 
 
-        "parent_model_id":
+        model_params = {
 
-            (
-                dataset_info or {}
-            ).get(
-                "parent_model_id"
-            ),
+            "C":
+                params.get("C"),
 
-        "model_key": model_key,
+            "max_iter":
+                params.get("max_iter"),
 
-        "pipeline": pipeline,
+            "solver":
+                params.get("solver"),
 
-        "algorithm": algorithm,
+            "penalty":
+                params.get(
+                    "penalty",
+                    "l2"
+                ),
 
-        "tags": [],
+            "class_weight":
+                params.get(
+                    "class_weight"
+                )
+        }
 
-        "is_active": False,
+    elif model_key == "tfidf_svm":
 
-        "created_at": timestamp,
+        model_params = {
 
-        # ====================================================
-        # METRICS
-        # ====================================================
+            "C":
+                params.get("C"),
 
-        "metrics": {
+            "max_iter":
+                params.get(
+                    "max_iter"
+                )
+        }
+    
+    elif model_key == "tfidf_rf":
 
-            "accuracy":
-                float(results["accuracy"]),
+        model_params = {
 
-            "precision":
-                float(results["precision"]),
+            "n_estimators":
+                params.get(
+                    "n_estimators"
+                ),
 
-            "recall":
-                float(results["recall"])
-        },
+            "max_depth":
+                params.get(
+                    "max_depth"
+                ),
 
-        # ====================================================
-        # MODEL PARAMS
-        # ====================================================
+            "min_samples_split":
+                params.get(
+                    "min_samples_split"
+                ),
 
-        "model_params":
+            "class_weight":
+                params.get(
+                    "class_weight"
+                )
+        }
 
-            {
+    elif model_key == "tfidf_xgb":
 
-                "C":
-                    params.get("C"),
+        model_params = {
 
-                "max_iter":
-                    params.get("max_iter"),
+            "n_estimators":
+                params.get(
+                    "n_estimators"
+                ),
 
-                "solver":
-                    params.get("solver"),
+            "max_depth":
+                params.get(
+                    "max_depth"
+                ),
 
-                "penalty":
-                    params.get(
-                        "penalty",
-                        "l2"
-                    ),
+            "learning_rate":
+                params.get(
+                    "learning_rate"
+                ),
 
-                "class_weight":
-                    params.get(
-                        "class_weight"
-                    )
-            }
+            "subsample":
+                params.get(
+                    "subsample"
+                ),
 
-            if model_key in [
-                "tfidf_lr",
-                "minilm_lr"
-            ]
+            "scale_pos_weight":
+                params.get(
+                    "scale_pos_weight"
+                )
 
-            else
+        }
 
-            {
+    elif model_key == "minilm_lr":
 
-                "n_estimators":
-                    params.get(
-                        "n_estimators"
-                    ),
+        model_params = {
 
-                "max_depth":
-                    params.get(
-                        "max_depth"
-                    ),
+            "C":
+                params.get("C"),
 
-                "min_samples_split":
-                    params.get(
-                        "min_samples_split"
-                    ),
+            "max_iter":
+                params.get(
+                    "max_iter"
+                )
+        }
 
-                "class_weight":
-                    params.get(
-                        "class_weight"
-                    )
-            }
+    else:
 
-            if model_key == "tfidf_rf"
+        model_params = {}
+    
+    # ============================================================
+    # FEATURE GENERATION PARAMS
+    # ============================================================
 
-            else
+    vectorizer_params = None
 
-            {
+    if model_key != "minilm_lr":
 
-                "n_estimators":
-                    params.get(
-                        "n_estimators"
-                    ),
-
-                "max_depth":
-                    params.get(
-                        "max_depth"
-                    ),
-
-                "learning_rate":
-                    params.get(
-                        "learning_rate"
-                    ),
-
-                "subsample":
-                    params.get(
-                        "subsample"
-                    ),
-
-                "scale_pos_weight":
-                    params.get(
-                        "scale_pos_weight"
-                    )
-            },
-
-        # ====================================================
-        # VECTORIZER PARAMS
-        # ====================================================
-
-        "vectorizer_params": {
+        vectorizer_params = {
 
             "max_features":
                 params.get(
@@ -219,151 +220,212 @@ def build_model_metadata(
                     )
                     else None
                 )
-        },
+        }
+    
+    # ====================================================
+    # METRICS PARAMS
+    # ====================================================
 
-        # ====================================================
-        # TRAINING DATA
-        # ====================================================
+    metrics_param = {
+
+        "accuracy":
+            float(results["accuracy"]),
+
+        "precision":
+            float(results["precision"]),
+
+        "recall":
+            float(results["recall"])
+    }
+
+    # ====================================================
+    # EVALUATION PARAMS
+    # ====================================================
+
+    evaluation_info_params =  {
+
+        "test_size": 0.2,
+
+        "random_state": 42,
+
+        "stratified": True,
+
+        "baseline_threshold": 0.5
+    }
+
+    # ====================================================
+    # FEATURE SPACE PARAMS
+    # ====================================================
+
+    if model_key == "minilm_lr":
+        feature_type_params = {
+
+            "type":
+                "embedding",
+
+            "embedding_model":
+                params.get(
+                    "embedding_model"
+                ),
+
+            "embedding_dimension":
+                384
+        }
+    else:
+        feature_type_params = {
+
+            "type":
+                "tfidf",
+
+            "vocab_size":
+                int(
+                    len(
+                        vectorizer.get_feature_names_out()
+                    )
+                )
+        }
+    
+    # ====================================================
+    # LABELS PARAMS
+    # ====================================================
+
+    labels_params = {
+
+        "positive":
+            LABELS["POS"],
+
+        "negative":
+            LABELS["NEG"]
+    }
+
+    # ====================================================
+    # DIAGNOSTICS PARAMS
+    # ====================================================
+
+    diagnostics_params = to_serializable(
+        {
+
+            "confusion_matrix":
+                results[
+                    "confusion_matrix"
+                ],
+
+            "roc": {
+
+                "fpr":
+                    results["plots"]["roc"][0],
+
+                "tpr":
+                    results["plots"]["roc"][1],
+
+                "auc":
+                    results["plots"]["roc"][2]
+            },
+
+            "pr": {
+
+                "precision":
+                    results["plots"]["pr"][0],
+
+                "recall":
+                    results["plots"]["pr"][1]
+            },
+
+            "features":
+                results["plots"]["features"],
+
+            "confidence_bands":
+                results["plots"][
+                    "confidence_bands"
+                ]
+        }
+    )
+
+    # ====================================================
+    # ARTIFACTS
+    # ====================================================
+
+    if model_key == "minilm_lr":
+        artifacts_params = {
+
+            "model":
+                "model.pkl",
+
+            "label_encoder":
+                "label_encoder.pkl"
+        }
+    else:
+
+        artifacts_params = {
+
+            "model":
+                "model.pkl",
+
+            "vectorizer":
+                "vectorizer.pkl",
+
+            "label_encoder":
+                "label_encoder.pkl"
+        }
+
+    # ====================================================
+    # RETURN
+    # ====================================================
+
+    return {
+
+        "model_id": 
+            model_id,
+
+        "parent_model_id":
+
+            (
+                dataset_info or {}
+            ).get(
+                "parent_model_id"
+            ),
+
+        "model_key": 
+            model_key,
+
+        "pipeline": 
+            pipeline,
+
+        "algorithm": 
+            algorithm,
+
+        "tags": [],
+
+        "created_at": 
+            timestamp,
+
+        "metrics": 
+            metrics_param,
+
+        "model_params":
+
+            remove_none_values(model_params),
+
+        "vectorizer_params":
+
+            remove_none_values(vectorizer_params),
 
         "training_data":
             dataset_info or {},
 
-        # ====================================================
-        # EVALUATION
-        # ====================================================
-
-        "evaluation_info": {
-
-            "test_size": 0.2,
-
-            "random_state": 42,
-
-            "stratified": True,
-
-            "baseline_threshold": 0.5
-        },
-
-        # ====================================================
-        # FEATURE SPACE
-        # ====================================================
+        "evaluation_info": 
+            remove_none_values(evaluation_info_params),
 
         "feature_type":
+            remove_none_values(feature_type_params),
 
-            {
-
-                "type":
-                    "embedding",
-
-                "embedding_model":
-                    params.get(
-                        "embedding_model"
-                    ),
-
-                "embedding_dimension":
-                    384
-            }
-
-            if model_key == "minilm_lr"
-
-            else
-
-            {
-
-                "type":
-                    "tfidf",
-
-                "vocab_size":
-                    int(
-                        len(
-                            vectorizer.get_feature_names_out()
-                        )
-                    )
-            },
-
-        # ====================================================
-        # LABELS
-        # ====================================================
-
-        "labels": {
-
-            "positive":
-                LABELS["POS"],
-
-            "negative":
-                LABELS["NEG"]
-        },
-
-        # ====================================================
-        # DIAGNOSTICS
-        # ====================================================
+        "labels": 
+            remove_none_values(labels_params),
 
         "diagnostics":
 
-            to_serializable({
-
-                "confusion_matrix":
-                    results[
-                        "confusion_matrix"
-                    ],
-
-                "roc": {
-
-                    "fpr":
-                        results["plots"]["roc"][0],
-
-                    "tpr":
-                        results["plots"]["roc"][1],
-
-                    "auc":
-                        results["plots"]["roc"][2]
-                },
-
-                "pr": {
-
-                    "precision":
-                        results["plots"]["pr"][0],
-
-                    "recall":
-                        results["plots"]["pr"][1]
-                },
-
-                "features":
-                    results["plots"]["features"],
-
-                "confidence_bands":
-                    results["plots"][
-                        "confidence_bands"
-                    ]
-            }),
-
-        # ====================================================
-        # ARTIFACTS
-        # ====================================================
+            remove_none_values(diagnostics_params),
 
         "artifacts":
-
-            {
-
-                "model":
-                    "model.pkl",
-
-                "label_encoder":
-                    "label_encoder.pkl"
-            }
-
-            if model_key == "minilm_lr"
-
-            else
-
-            {
-
-                "model":
-                    "model.pkl",
-
-                "vectorizer":
-                    "vectorizer.pkl",
-
-                "label_encoder":
-                    "label_encoder.pkl"
-            },
+            remove_none_values(artifacts_params)
     }
