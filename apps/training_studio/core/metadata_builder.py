@@ -76,6 +76,8 @@ def build_model_metadata(
 
         "tags": [],
 
+        "is_active": False,
+
         "created_at": timestamp,
 
         # ====================================================

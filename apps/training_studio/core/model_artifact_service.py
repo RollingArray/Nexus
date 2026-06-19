@@ -242,7 +242,10 @@ def save_trained_model(
             timestamp,
 
         "path":
-            model_dir
+            model_dir,
+        
+        "is_active":
+            False
     })
 
     # Save updated registry
