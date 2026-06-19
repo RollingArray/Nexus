@@ -461,9 +461,15 @@ def render_validation_screen():
     # THRESHOLD PREDICTIONS
     # ========================================================
 
-    pos_index = model_classes.index(
-        POS_LABEL
-    )
+    if POS_LABEL in model_classes:
+
+        pos_index = model_classes.index(
+            POS_LABEL
+        )
+
+    else:
+
+        pos_index = 1
 
     pos_probs = probs[:, pos_index]
 

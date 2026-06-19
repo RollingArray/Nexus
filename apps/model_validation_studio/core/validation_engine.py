@@ -166,10 +166,4 @@ def evaluate_on_validation_data(
 
     probs = model.predict_proba(X_vec)
 
-    pos_index = list(
-        model.classes_
-    ).index(LABELS["POS"])
-
-    pos_probs = probs[:, pos_index]
-
     return y_true, preds, probs
