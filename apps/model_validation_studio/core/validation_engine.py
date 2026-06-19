@@ -3,6 +3,7 @@ import numpy as np
 from apps.training_studio.embeddings.minilm_embedder import (
     generate_embeddings
 )
+from shared.config.constants import LABELS
 
 # ============================================================
 # CONFUSION MATRIX BREAKDOWN
@@ -164,5 +165,11 @@ def evaluate_on_validation_data(
     preds = model.predict(X_vec)
 
     probs = model.predict_proba(X_vec)
+
+    pos_index = list(
+        model.classes_
+    ).index(LABELS["POS"])
+
+    pos_probs = probs[:, pos_index]
 
     return y_true, preds, probs

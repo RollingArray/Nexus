@@ -74,7 +74,7 @@ def load_active_model_artifacts():
     feature_space = (
 
         metadata.get(
-            "feature_space",
+            "feature_type",
             {}
         )
     )

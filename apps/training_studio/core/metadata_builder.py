@@ -245,7 +245,7 @@ def build_model_metadata(
         # FEATURE SPACE
         # ====================================================
 
-        "feature_space":
+        "feature_type":
 
             {
 

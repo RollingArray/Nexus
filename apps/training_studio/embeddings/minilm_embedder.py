@@ -25,6 +25,7 @@ Used By:
 """
 
 import os
+from tracemalloc import start
 
 import torch
 
@@ -103,7 +104,7 @@ def generate_embeddings(
 
     embeddings = model.encode(
         texts,
-        batch_size=32,
+        batch_size=16,
         show_progress_bar=True,
         convert_to_numpy=True
     )

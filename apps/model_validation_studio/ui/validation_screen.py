@@ -207,6 +207,16 @@ def render_validation_screen():
         )
         return
 
+    feature_type = (
+        metadata.get(
+            "feature_type",
+            {}
+        ).get(
+            "type",
+            "tfidf"
+        )
+    )
+
     # ========================================================
     # DEPLOYMENT CONFIG
     # ========================================================
@@ -350,13 +360,7 @@ def render_validation_screen():
                         df_validation,
                         text_cols,
                         target_col,
-                        feature_type=metadata.get(
-                            "feature_space",
-                            {}
-                        ).get(
-                            "type",
-                            "tfidf"
-                        )
+                        feature_type=feature_type
                     )
                 )
 
