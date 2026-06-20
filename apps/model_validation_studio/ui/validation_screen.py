@@ -54,6 +54,10 @@ from apps.model_validation_studio.core.validation_state import (
     clear_validation_state
 )
 
+from apps.model_validation_studio.core.validation_run_service import (
+    create_validation_run
+)
+
 # ============================================================
 # UI COMPONENTS
 # ============================================================
@@ -101,6 +105,10 @@ from shared.config.constants import (
 
 from shared.services.activity_logger import (
     log_activity
+)
+
+from apps.model_validation_studio.ui.components.validation_history import (
+    render_validation_history_dialog
 )
 
 # ============================================================
@@ -242,9 +250,18 @@ def render_validation_screen():
     if not dataset_config:
         return
 
-    df_validation = dataset_config["df"]
-    text_cols = dataset_config["text_cols"]
-    target_col = dataset_config["target_col"]
+    df_validation = dataset_config[
+        "df"
+    ]
+    text_cols = dataset_config[
+        "text_cols"
+    ]
+    target_col = dataset_config[
+        "target_col"
+    ]
+    dataset_files = dataset_config[
+        "dataset_files"
+    ]
 
     # ========================================================
     # RUN VALIDATION
@@ -257,15 +274,33 @@ def render_validation_screen():
             "Runs inference once and stores results for interactive threshold tuning."
         )
 
-        run_validation = st.button(
-            "Run Validation",
-            key="run_validation_btn"
+        col1, col2, col3 = st.columns(
+            [4, 4, 2]
         )
 
-        clear_results = st.button(
-            "Clear Validation",
-            key="clear_validation_btn"
-        )
+        with col1:
+            run_validation = st.button(
+                "Run Validation",
+                use_container_width=True,
+                key="run_validation_btn"
+            )
+        with col2:
+
+            if st.button(
+
+                "Run History",
+
+                use_container_width=True
+            ):
+
+                render_validation_history_dialog()
+
+        with col3:
+            clear_results = st.button(
+                "Clear Validation",
+                use_container_width=True,
+                key="clear_validation_btn"
+            )
 
         # ====================================================
         # CLEAR STATE
@@ -318,8 +353,6 @@ def render_validation_screen():
                         "model.pkl"
                     )
                 )
-
-                feature_type=feature_type
 
                 if feature_type == "tfidf":
 
@@ -387,6 +420,10 @@ def render_validation_screen():
                 "Validation completed"
             )
 
+            st.session_state[
+                "validation_run_requested"
+            ] = True
+
             # =================================================
             # ACTIVITY LOG
             # =================================================
@@ -411,6 +448,9 @@ def render_validation_screen():
                     ),
 
                 metadata={
+                    
+                    "dataset_files":
+                        dataset_files,
 
                     "pipeline":
                         metadata.get(
@@ -523,6 +563,58 @@ def render_validation_screen():
         ).sum()
         / len(preds)
     ) * 100
+
+    # ========================================================
+    # SAVE VALIDATION RUN
+    # ========================================================
+
+    if st.session_state.get(
+        "validation_run_requested",
+        False
+    ):
+
+        create_validation_run(
+
+            metadata=
+                metadata,
+            
+            dataset_files=
+                dataset_files,
+
+            validation_rows=
+                len(df_validation),
+
+            target_column=
+                target_col,
+
+            threshold=
+                threshold,
+
+            accuracy=
+                metrics["accuracy"],
+
+            precision=
+                metrics["precision"],
+
+            recall=
+                metrics["recall"],
+
+            risk_pct=
+                risk["risk_pct"],
+
+            coverage_pct=
+                coverage_pct,
+
+            wrong_auto=
+                risk["wrong_auto"],
+
+            missed_auto=
+                risk["missed_auto"]
+        )
+
+        st.session_state[
+            "validation_run_requested"
+        ] = False
 
     # ========================================================
     # VALIDATION METRICS

@@ -120,7 +120,17 @@ def render_validation_dataset_upload():
         # ====================================================
 
         return {
+
             "df": df_validation,
+
             "text_cols": text_cols,
-            "target_col": target_col
+
+            "target_col": target_col,
+
+            "dataset_files": [
+
+                file.name
+
+                for file in uploaded_files
+            ]
         }

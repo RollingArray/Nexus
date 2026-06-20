@@ -1,0 +1,17 @@
+{
+    "run_id": "ea21861d-c345-42c3-b2db-a74231781b32",
+    "timestamp": "2026-06-20T05:02:03.963408",
+    "model_id": "model_svm_2026-06-19_18-28-37",
+    "model_key": "tfidf_svm",
+    "pipeline": "TF-IDF + Support Vector Machine",
+    "validation_rows": 44,
+    "target_column": "Tech Data Indicator (GT)",
+    "deployment_threshold": 0.99,
+    "accuracy": 1.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "risk_pct": 0.0,
+    "coverage_pct": 0.0,
+    "wrong_auto": 0,
+    "missed_auto": 0
+}

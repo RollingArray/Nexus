@@ -15,7 +15,8 @@ BASE_STORAGE_PATH = "storage"
 FOLDERS = [
     "storage/metadata",
     "storage/models",
-    "storage/datasets"
+    "storage/datasets",
+    "storage/validation_runs"
 ]
 
 FILES = {
