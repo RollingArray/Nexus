@@ -46,10 +46,6 @@ APP_VERSION = (
     "v1.0.0"
 )
 
-ENVIRONMENT = (
-    "Proof of Concept"
-)
-
 COPYRIGHT_TEXT = (
     "DataLense AI Platform © 2026 Collins Aerospace"
 )
@@ -148,6 +144,8 @@ ACTIVITY_LOG_PATH = "storage/metadata/activity_log.json"
 TAG_CATALOG_PATH = "storage/metadata/tags.json"
 DATASET_STORAGE_PATH = "storage/datasets/"
 MODEL_STORAGE_PATH = "storage/models/"
+VALIDATION_RUNS_PATH = "storage/validation_runs"
+
 # NEW: Global model registry file
 MODEL_REGISTRY_PATH = "storage/metadata/models.json"
 

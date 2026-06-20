@@ -5,8 +5,6 @@ from shared.config.constants import (
 
     APP_VERSION,
 
-    ENVIRONMENT,
-
     COPYRIGHT_TEXT,
 
     ORG_LOGO_PATH
@@ -31,14 +29,6 @@ def render_sidebar_footer():
 
     st.sidebar.caption(
         f"Version: {APP_VERSION}"
-    )
-
-    # ========================================================
-    # ENVIRONMENT
-    # ========================================================
-
-    st.sidebar.error(
-        f"🔴 {ENVIRONMENT}"
     )
 
     st.sidebar.divider()
