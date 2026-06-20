@@ -42,8 +42,7 @@ def render_validation_history_dialog():
 
     render_section_title(
 
-        "Validation Run History",
-
+        None, 
         """
         Review historical validation
         executions across all models.

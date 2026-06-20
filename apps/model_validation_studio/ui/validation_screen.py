@@ -62,6 +62,7 @@ from apps.model_validation_studio.core.validation_run_service import (
 # UI COMPONENTS
 # ============================================================
 
+from shared.domain.enums.validation_run_type_enum import ValidationRunTypeEnum
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -186,44 +187,110 @@ def render_validation_screen():
         .reset_index(drop=True)
     )
 
-    model_options = (
-        df_registry["model_id"]
-        .tolist()
+    model_display_map = {}
+
+    for _, row in df_registry.iterrows():
+
+        model_display_map[
+            f"{row['model_id']} | {row['pipeline']}"
+        ] = row["model_id"]
+
+    # ========================================================
+    # MODEL SELECTION & VALIDATION HISTORY
+    # ========================================================
+
+    
+    col1, col2 = st.columns(
+        [8, 2]
     )
 
     # ========================================================
     # MODEL SELECTION
     # ========================================================
 
-    selected_model = st.selectbox(
-        "Select Model",
-        model_options,
-        key="validation_model_select",
-        on_change=on_validation_model_change
-    )
+    with col1:    
+        with st.container(border=True):    
+            render_section_title(
 
-    model_path = get_model_path(
-        df_registry,
-        selected_model
-    )
+                "⚙️ Model Selection",
 
-    metadata = load_metadata(model_path)
+                """
+                Select a registered model
+                for validation.
+                """
+            )
 
-    if not metadata:
-        st.error(
-            "Unable to load model metadata"
-        )
-        return
+            selected_display = st.selectbox(
 
-    feature_type = (
-        metadata.get(
-            "feature_type",
-            {}
-        ).get(
-            "type",
-            "tfidf"
-        )
-    )
+                "Select Model",
+
+                list(
+                    model_display_map.keys()
+                ),
+
+                key=
+                    "validation_model_select",
+
+                on_change=
+                    on_validation_model_change
+            )
+
+            selected_model = model_display_map[
+                selected_display
+            ]
+                    
+            model_path = get_model_path(
+                df_registry,
+                selected_model
+            )
+
+            metadata = load_metadata(model_path)
+
+            if not metadata:
+                st.error(
+                    "Unable to load model metadata"
+                )
+                return
+
+            feature_type = (
+                metadata.get(
+                    "feature_type",
+                    {}
+                ).get(
+                    "type",
+                    "tfidf"
+                )
+            )
+    
+    # ========================================================
+    # VALIDATION HISTORY
+    # ========================================================
+
+    with col2:
+        with st.container(border=True):
+            render_section_title(
+
+                "⚙️ History",
+
+                """
+                Review previous
+                validation runs.
+                """
+            )
+
+            st.write("")
+            st.write("")
+
+            if st.button(
+
+                "Open History",
+
+                type="primary",
+
+                use_container_width=True
+            ):
+
+                render_validation_history_dialog()
 
     # ========================================================
     # DEPLOYMENT CONFIG
@@ -263,341 +330,467 @@ def render_validation_screen():
         "dataset_files"
     ]
 
-    # ========================================================
-    # RUN VALIDATION
-    # ========================================================
+    bottom_col1, bottom_col2 = st.columns(
+        [5, 5]
+    )
 
-    with st.container(border=True):
+    with bottom_col1:
+        # ========================================================
+        # RUN VALIDATION
+        # ========================================================
+        with st.container(border=True):
 
-        render_section_title(
-            "⚙️ Execute Validation",
-            "Runs inference once and stores results for interactive threshold tuning."
-        )
-
-        col1, col2, col3 = st.columns(
-            [4, 4, 2]
-        )
-
-        with col1:
-            run_validation = st.button(
-                "Run Validation",
-                use_container_width=True,
-                key="run_validation_btn"
-            )
-        with col2:
-
-            if st.button(
-
-                "Run History",
-
-                use_container_width=True
-            ):
-
-                render_validation_history_dialog()
-
-        with col3:
-            clear_results = st.button(
-                "Clear Validation",
-                use_container_width=True,
-                key="clear_validation_btn"
+            render_section_title(
+                "⚙️ Execute Validation",
+                "Runs inference once and stores results for interactive threshold tuning."
             )
 
-        # ====================================================
-        # CLEAR STATE
-        # ====================================================
-
-        if clear_results:
-
-            clear_validation_state()
-
-            st.success(
-                "Validation state cleared"
+            run_validation_col1, run_validation_col2 = st.columns(
+                [6,4]
             )
 
-            st.rerun()
-
-        # ====================================================
-        # EXECUTE VALIDATION
-        # ====================================================
-
-        if run_validation:
-
-            if not text_cols:
-
-                st.error(
-                    "Select at least one text column"
+            with run_validation_col1:
+                run_validation = st.button(
+                    "Run Validation",
+                    type="primary",
+                    use_container_width=True,
+                    key="run_validation_btn"
+                )
+            
+            with run_validation_col2:
+                clear_results = st.button(
+                    "Clear Validation",
+                    use_container_width=True,
+                    key="clear_validation_btn"
                 )
 
-                return
+            # ====================================================
+            # CLEAR STATE
+            # ====================================================
 
-            if target_col not in df_validation.columns:
+            if clear_results:
 
-                st.error(
-                    "Invalid target column"
+                clear_validation_state()
+
+                st.toast(
+                    "Validation state cleared"
                 )
 
-                return
+                st.rerun()
 
-            # =================================================
-            # LOAD MODEL
-            # =================================================
+            # ====================================================
+            # EXECUTE VALIDATION
+            # ====================================================
 
-            try:
+            if run_validation:
 
-                model = joblib.load(
+                if not text_cols:
 
-                    os.path.join(
-
-                        model_path,
-
-                        "model.pkl"
+                    st.error(
+                        "Select at least one text column"
                     )
+
+                    return
+
+                if target_col not in df_validation.columns:
+
+                    st.error(
+                        "Invalid target column"
+                    )
+
+                    return
+
+                # ====================================================
+                # VALIDATE LABEL COLUMN
+                # ====================================================
+
+                target_values = set(
+
+                    df_validation[
+                        target_col
+                    ]
+
+                    .dropna()
+
+                    .astype(str)
+
+                    .unique()
                 )
 
-                if feature_type == "tfidf":
+                expected_labels = {
 
-                    vectorizer = joblib.load(
+                    POS_LABEL,
+
+                    NEG_LABEL
+                }
+
+                if not target_values.intersection(
+                    expected_labels
+                ):
+
+                    st.error(
+
+                        f"""
+                        Selected label column '{target_col}'
+                        does not contain valid classification labels.
+
+                        Expected values:
+                        {POS_LABEL} / {NEG_LABEL}
+                        """
+                    )
+
+                    return
+
+                # ====================================================
+                # CONTINUE VALIDATION
+                # ====================================================
+
+                # =================================================
+                # LOAD MODEL
+                # =================================================
+
+                try:
+
+                    model = joblib.load(
 
                         os.path.join(
 
                             model_path,
 
-                            "vectorizer.pkl"
+                            "model.pkl"
                         )
                     )
 
-                else:
+                    if feature_type == "tfidf":
 
-                    vectorizer = None
+                        vectorizer = joblib.load(
 
-            except Exception as e:
+                            os.path.join(
 
-                st.error(
-                    f"Error loading model: {e}"
-                )
+                                model_path,
 
-                return
+                                "vectorizer.pkl"
+                            )
+                        )
 
-            # =================================================
-            # RUN INFERENCE
-            # =================================================
+                    else:
 
-            with st.spinner(
-                "Running validation..."
-            ):
+                        vectorizer = None
 
-                y_true, _, probs = (
-                    evaluate_on_validation_data(
-                        model,
-                        vectorizer,
-                        df_validation,
-                        text_cols,
-                        target_col,
-                        feature_type=feature_type
+                except Exception as e:
+
+                    st.error(
+                        f"Error loading model: {e}"
                     )
+
+                    return
+
+                # =================================================
+                # RUN INFERENCE
+                # =================================================
+
+                with st.spinner(
+                    "Running validation..."
+                ):
+
+                    y_true, _, probs = (
+                        evaluate_on_validation_data(
+                            model,
+                            vectorizer,
+                            df_validation,
+                            text_cols,
+                            target_col,
+                            feature_type=feature_type
+                        )
+                    )
+
+                # =================================================
+                # SAVE STATE
+                # =================================================
+
+                save_validation_state({
+
+                    "y_true": y_true,
+
+                    "probs": probs,
+
+                    "model_classes": (
+                        model.classes_.tolist()
+                    ),
+
+                    "model_path": model_path,
+
+                    "metadata": metadata
+                })
+
+                st.success(
+                    "Validation completed"
                 )
 
-            # =================================================
-            # SAVE STATE
-            # =================================================
+                st.session_state[
+                    "validation_run_requested"
+                ] = True
 
-            save_validation_state({
+                # =================================================
+                # ACTIVITY LOG
+                # =================================================
 
-                "y_true": y_true,
+                log_activity(
 
-                "probs": probs,
+                    event_type=
+                        "model_validated",
 
-                "model_classes": (
-                    model.classes_.tolist()
-                ),
+                    entity_type=
+                        "model",
 
-                "model_path": model_path,
+                    entity_id=
+                        metadata[
+                            "model_id"
+                        ],
 
-                "metadata": metadata
-            })
+                    message=
+                        (
+                            f"Validated "
+                            f"{metadata['model_id']}"
+                        ),
 
-            st.success(
-                "Validation completed"
+                    metadata={
+                        
+                        "dataset_files":
+                            dataset_files,
+
+                        "pipeline":
+                            metadata.get(
+                                "pipeline"
+                            ),
+
+                        "model_key":
+                            metadata.get(
+                                "model_key"
+                            ),
+
+                        "validation_rows":
+                            len(
+                                df_validation
+                            ),
+
+                        "target_column":
+                            target_col
+                    }
+                )
+
+    with bottom_col2:
+        # ========================================================
+        # GET VALIDATION STATE
+        # ========================================================
+
+        validation_state = (
+            get_validation_state()
+        )
+
+        if not validation_state:
+            st.info(
+                """
+                Validation has not been executed.
+
+                Run a validation against an external ground-truth dataset
+                to assess model accuracy, automation coverage, review load,
+                and operational risk before deployment.
+                """
             )
+            return
+
+        y_true = validation_state["y_true"]
+        probs = validation_state["probs"]
+        model_classes = (
+            validation_state["model_classes"]
+        )
+
+        # ========================================================
+        # THRESHOLD SLIDER
+        # ========================================================
+
+        threshold = render_threshold_slider(
+            default_threshold
+        )
+
+        # ========================================================
+        # THRESHOLD PREDICTIONS
+        # ========================================================
+
+        if POS_LABEL in model_classes:
+
+            pos_index = model_classes.index(
+                POS_LABEL
+            )
+
+        else:
+
+            pos_index = 1
+
+        pos_probs = probs[:, pos_index]
+
+        preds = np.where(
+            pos_probs >= threshold,
+            POS_LABEL,
+            NEG_LABEL
+        )
+
+        # ========================================================
+        # METRICS
+        # ========================================================
+
+        cm = confusion_matrix(
+            y_true,
+            preds,
+            labels=LABEL_ORDER
+        )
+
+        metrics = {
+
+            "accuracy": accuracy_score(
+                y_true,
+                preds
+            ),
+
+            "precision": precision_score(
+                y_true,
+                preds,
+                pos_label=POS_LABEL,
+                zero_division=0
+            ),
+
+            "recall": recall_score(
+                y_true,
+                preds,
+                pos_label=POS_LABEL,
+                zero_division=0
+            )
+        }
+
+        # ========================================================
+        # RISK
+        # ========================================================
+
+        risk = extract_risk_metrics(cm)
+
+        coverage_pct = (
+            (
+                preds == POS_LABEL
+            ).sum()
+            / len(preds)
+        ) * 100
+
+        # ========================================================
+        # SAVE VALIDATION RUN
+        # ========================================================
+
+        if st.session_state.get(
+            "validation_run_requested",
+            False
+        ):
+
+            validation_run = (
+                create_validation_run(
+
+                    run_type=
+                        ValidationRunTypeEnum.VALIDATION,
+
+                    parent_run_id=
+                        None,
+
+                    metadata=
+                        metadata,
+
+                    dataset_files=
+                        dataset_files,
+
+                    validation_rows=
+                        len(df_validation),
+
+                    target_column=
+                        target_col,
+
+                    threshold=
+                        threshold,
+
+                    accuracy=
+                        metrics["accuracy"],
+
+                    precision=
+                        metrics["precision"],
+
+                    recall=
+                        metrics["recall"],
+
+                    risk_pct=
+                        risk["risk_pct"],
+
+                    coverage_pct=
+                        coverage_pct,
+
+                    wrong_auto=
+                        risk["wrong_auto"],
+
+                    missed_auto=
+                        risk["missed_auto"]
+                )
+            )
+
+            # ====================================================
+            # STORE ROOT VALIDATION RUN
+            # ====================================================
+
+            st.session_state[
+                "current_validation_run"
+            ] = validation_run
+
+            st.session_state[
+                "current_validation_run_id"
+            ] = validation_run[
+                "run_id"
+            ]
 
             st.session_state[
                 "validation_run_requested"
-            ] = True
+            ] = False
 
-            # =================================================
-            # ACTIVITY LOG
-            # =================================================
+        # ========================================================
+        # VALIDATION METRICS
+        # ========================================================
 
-            log_activity(
+        with st.container(border=True):
 
-                event_type=
-                    "model_validated",
+            render_metrics(metrics)
 
-                entity_type=
-                    "model",
+        # ========================================================
+        # VALIDATION SUMMARY
+        # ========================================================
 
-                entity_id=
-                    metadata[
-                        "model_id"
-                    ],
-
-                message=
-                    (
-                        f"Validated "
-                        f"{metadata['model_id']}"
-                    ),
-
-                metadata={
-                    
-                    "dataset_files":
-                        dataset_files,
-
-                    "pipeline":
-                        metadata.get(
-                            "pipeline"
-                        ),
-
-                    "model_key":
-                        metadata.get(
-                            "model_key"
-                        ),
-
-                    "validation_rows":
-                        len(
-                            df_validation
-                        ),
-
-                    "target_column":
-                        target_col
-                }
-            )
-
-    # ========================================================
-    # GET VALIDATION STATE
-    # ========================================================
-
-    validation_state = (
-        get_validation_state()
-    )
-
-    if not validation_state:
-        return
-
-    y_true = validation_state["y_true"]
-    probs = validation_state["probs"]
-    model_classes = (
-        validation_state["model_classes"]
-    )
-
-    # ========================================================
-    # THRESHOLD SLIDER
-    # ========================================================
-
-    threshold = render_threshold_slider(
-        default_threshold
-    )
-
-    # ========================================================
-    # THRESHOLD PREDICTIONS
-    # ========================================================
-
-    if POS_LABEL in model_classes:
-
-        pos_index = model_classes.index(
-            POS_LABEL
+        render_validation_summary(
+            risk,
+            coverage_pct
         )
 
-    else:
+        # ========================================================
+        # CONFUSION MATRIX
+        # ========================================================
 
-        pos_index = 1
+        render_confusion_matrix(cm)
+        # ========================================================
+        # SAVE THRESHOLD
+        # ========================================================
 
-    pos_probs = probs[:, pos_index]
+        render_validation_save(
 
-    preds = np.where(
-        pos_probs >= threshold,
-        POS_LABEL,
-        NEG_LABEL
-    )
-
-    # ========================================================
-    # METRICS
-    # ========================================================
-
-    cm = confusion_matrix(
-        y_true,
-        preds,
-        labels=LABEL_ORDER
-    )
-
-    metrics = {
-
-        "accuracy": accuracy_score(
-            y_true,
-            preds
-        ),
-
-        "precision": precision_score(
-            y_true,
-            preds,
-            pos_label=POS_LABEL,
-            zero_division=0
-        ),
-
-        "recall": recall_score(
-            y_true,
-            preds,
-            pos_label=POS_LABEL,
-            zero_division=0
-        )
-    }
-
-    # ========================================================
-    # RISK
-    # ========================================================
-
-    risk = extract_risk_metrics(cm)
-
-    coverage_pct = (
-        (
-            preds == POS_LABEL
-        ).sum()
-        / len(preds)
-    ) * 100
-
-    # ========================================================
-    # SAVE VALIDATION RUN
-    # ========================================================
-
-    if st.session_state.get(
-        "validation_run_requested",
-        False
-    ):
-
-        create_validation_run(
+            model_path=
+                model_path,
 
             metadata=
                 metadata,
-            
-            dataset_files=
-                dataset_files,
-
-            validation_rows=
-                len(df_validation),
-
-            target_column=
-                target_col,
 
             threshold=
                 threshold,
-
-            accuracy=
-                metrics["accuracy"],
-
-            precision=
-                metrics["precision"],
-
-            recall=
-                metrics["recall"],
 
             risk_pct=
                 risk["risk_pct"],
@@ -605,53 +798,11 @@ def render_validation_screen():
             coverage_pct=
                 coverage_pct,
 
-            wrong_auto=
-                risk["wrong_auto"],
-
-            missed_auto=
-                risk["missed_auto"]
+            parent_run_id=
+                st.session_state.get(
+                    "current_validation_run_id"
+                )
         )
-
-        st.session_state[
-            "validation_run_requested"
-        ] = False
-
-    # ========================================================
-    # VALIDATION METRICS
-    # ========================================================
-
-    with st.container(border=True):
-
-        render_metrics(metrics)
-
-    # ========================================================
-    # VALIDATION SUMMARY
-    # ========================================================
-
-    render_validation_summary(
-        risk,
-        coverage_pct
-    )
-
-    # ========================================================
-    # CONFUSION MATRIX
-    # ========================================================
-
-    with st.container(border=True):
-
-        render_confusion_matrix(cm)
-
-    # ========================================================
-    # SAVE THRESHOLD
-    # ========================================================
-
-    render_validation_save(
-        model_path=model_path,
-        metadata=metadata,
-        threshold=threshold,
-        risk_pct=risk["risk_pct"],
-        coverage_pct=coverage_pct
-    )
 
     # ========================================================
     # PAGE FOOTER

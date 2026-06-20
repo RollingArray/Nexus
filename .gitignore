@@ -7,6 +7,8 @@ experiment_notebooks/data/
 storage/metadata/*
 storage/models/*
 storage/datasets/*
+storage/validation_runs/*
 !storage/metadata/.gitkeep
 !storage/models/.gitkeep
 !storage/datasets/.gitkeep
+!storage/validation_runs/.gitkeep

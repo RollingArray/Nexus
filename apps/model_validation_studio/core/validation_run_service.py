@@ -23,6 +23,14 @@ from shared.services.activity_logger import (
     log_activity
 )
 
+from shared.domain.models.validation_run_model import (
+    ValidationRunModel
+)
+
+from shared.domain.enums.validation_run_type_enum import (
+    ValidationRunTypeEnum
+)
+
 # ============================================================
 # SAVE VALIDATION RUN
 # ============================================================
@@ -51,86 +59,101 @@ def create_validation_run(
 
     wrong_auto,
 
-    missed_auto
+    missed_auto,
+
+    run_type=
+        ValidationRunTypeEnum.VALIDATION,
+
+    parent_run_id=None
 ):
     # ========================================================
     # BUILD VALIDATION RUN OBJECT
     # ========================================================
-    run = {
-
-        "run_id":
+    validation_run = ValidationRunModel(
+        run_id=
             str(
                 uuid.uuid4()
             ),
 
-        "timestamp":
+        run_type=
+            run_type,
+
+        parent_run_id=
+            parent_run_id,
+
+        timestamp=
             datetime.utcnow()
             .isoformat(),
 
-        "model_id":
+        model_id=
             metadata["model_id"],
 
-        "model_key":
+        model_key=
             metadata["model_key"],
 
-        "pipeline":
+        pipeline=
             metadata["pipeline"],
-        
-        "dataset_files":
+
+        dataset_files=
             dataset_files,
 
-        "validation_rows":
+        validation_rows=
             validation_rows,
 
-        "target_column":
+        target_column=
             target_column,
 
-        "deployment_threshold":
+        deployment_threshold=
             round(
                 float(threshold),
                 2
             ),
 
-        "accuracy":
+        accuracy=
             round(
                 float(accuracy),
                 4
             ),
 
-        "precision":
+        precision=
             round(
                 float(precision),
                 4
             ),
 
-        "recall":
+        recall=
             round(
                 float(recall),
                 4
             ),
 
-        "risk_pct":
+        risk_pct=
             round(
                 float(risk_pct),
                 2
             ),
 
-        "coverage_pct":
+        coverage_pct=
             round(
                 float(coverage_pct),
                 2
             ),
 
-        "wrong_auto":
+        wrong_auto=
             int(
                 wrong_auto
             ),
 
-        "missed_auto":
+        missed_auto=
             int(
                 missed_auto
             )
-    }
+    )
+
+    run = (
+        validation_run
+        .to_dict()
+    )
     
     # ========================================================
     # SAVE VALIDATION RUN
@@ -154,7 +177,7 @@ def create_validation_run(
             metadata[
                 "model_id"
             ],
-
+        
         message=
             (
                 f"Validated "
@@ -165,6 +188,12 @@ def create_validation_run(
 
             "run_id":
                 run["run_id"],
+
+            "run_type":
+                run["run_type"],
+
+            "parent_run_id":
+                run["parent_run_id"],
 
             "pipeline":
                 metadata[
@@ -183,7 +212,9 @@ def create_validation_run(
                 validation_rows,
 
             "target_column":
-                target_column
+                target_column,
+            
+            
         }
     )
 

@@ -12,9 +12,6 @@ for future comparison and audit.
 """
 
 import os
-import uuid
-
-from datetime import datetime
 
 from shared.config.constants import (
     VALIDATION_RUNS_PATH
@@ -52,6 +49,31 @@ def save_validation_run(
     return path
 
 # ============================================================
+# LOAD VALIDATION RUN
+# ============================================================
+
+def load_validation_run(
+    run_id
+):
+
+    path = os.path.join(
+
+        VALIDATION_RUNS_PATH,
+
+        f"{run_id}.json"
+    )
+
+    if not os.path.exists(
+        path
+    ):
+
+        return None
+
+    return load_json(
+        path
+    )
+
+# ============================================================
 # LOAD VALIDATION RUNS
 # ============================================================
 
@@ -64,8 +86,13 @@ def load_validation_runs():
 
     runs = []
 
-    for file_name in os.listdir(
-        VALIDATION_RUNS_PATH
+    for file_name in sorted(
+
+        os.listdir(
+            VALIDATION_RUNS_PATH
+        ),
+
+        reverse=True
     ):
 
         if not file_name.endswith(
@@ -116,4 +143,24 @@ def load_model_validation_runs(
         if run.get(
             "model_id"
         ) == model_id
+    ]
+
+# ============================================================
+# LOAD CHILD VALIDATION RUNS
+# ============================================================
+
+def load_child_validation_runs(
+    parent_run_id
+):
+
+    return [
+
+        run
+
+        for run in
+        load_validation_runs()
+
+        if run.get(
+            "parent_run_id"
+        ) == parent_run_id
     ]
