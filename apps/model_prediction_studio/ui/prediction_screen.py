@@ -101,9 +101,18 @@ def render_prediction_screen():
 
     render_prediction_runtime(
 
-        model_id=artifacts["model_id"],
+        model_key=artifacts["metadata"]["model_key"],
 
-        threshold=artifacts["threshold"]
+        model_id=artifacts["metadata"]["model_id"],
+
+        pipeline=artifacts["metadata"]["pipeline"],
+
+        accuracy=artifacts["metadata"]["metrics"]["accuracy"],
+
+        threshold=artifacts["threshold"],
+
+        created_at=artifacts["metadata"]["created_at"]
+        
     )
 
     # ========================================================

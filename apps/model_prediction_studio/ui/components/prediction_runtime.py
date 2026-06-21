@@ -4,14 +4,21 @@ from shared.ui.components.section_title import (
     render_section_title
 )
 
+from shared.utils.model_utils import (
+    format_model_version
+)
 
 # ============================================================
 # ACTIVE DEPLOYMENT
 # ============================================================
 
 def render_prediction_runtime(
+    model_key,
     model_id,
-    threshold
+    pipeline,
+    accuracy,
+    threshold,
+    created_at
 ):
 
     with st.container(border=True):
@@ -21,20 +28,57 @@ def render_prediction_runtime(
             "Current production AI configuration."
         )
 
-        c1, c2 = st.columns(2)
+        model_version = format_model_version(
+            created_at
+        )
+                
+        c1, c2, c3, c4 = st.columns(4)
 
-        c1.success(
-            f"""
-            Active Model
+        c1.metric(
 
-            {model_id}
+            label="Active Model",
+
+            value=model_key.upper(),
+
+            delta=pipeline,
+
+            help=f"""
+            Model currently used by
+            Prediction Studio
             """
         )
 
-        c2.info(
-            f"""
-            Deployment Threshold
+        c2.metric(
 
-            {threshold:.2f}
+            label="Model Version",
+
+            value=model_version,
+
+            help="version of the active model"
+        )
+
+        c3.metric(
+
+            label="Threshold",
+
+            value=f"{threshold:.2f}",
+
+            help="""
+            Production decision threshold
+            used for runtime predictions.
             """
         )
+
+        c4.metric(
+
+            label="Validation Accuracy",
+
+            value=f"{accuracy:.1%}",
+
+            help="""
+            Accuracy achieved during
+            model registration.
+            """
+        )
+
+        
