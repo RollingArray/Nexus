@@ -1,5 +1,9 @@
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -44,9 +48,11 @@ def render_training_controls():
 
         return st.button(
 
-            "🚀 Train Model",
+            "Train Model",
 
             use_container_width=True,
 
-            type="primary"
+            type="primary",
+
+            icon=MATERIAL_ICONS["train"]
         )

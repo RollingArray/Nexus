@@ -181,7 +181,10 @@ def render_dataset_tag_manager():
 
             use_container_width=True,
 
-            key="save_dataset_tags"
+            key="save_dataset_tags",
+
+            icon=MATERIAL_ICONS["save"]
+            
         ):
 
             # ------------------------------------
@@ -234,7 +237,11 @@ def render_dataset_tag_manager():
 
             "Cancel",
 
-            use_container_width=True
+            type="secondary",
+
+            use_container_width=True,
+
+            icon=MATERIAL_ICONS["close"]
         ):
 
             close_dialog()

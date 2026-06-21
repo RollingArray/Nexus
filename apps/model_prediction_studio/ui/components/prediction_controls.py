@@ -42,12 +42,18 @@ def render_prediction_controls(
 
         run_prediction = c1.button(
             "Run Prediction",
-            key="run_prediction_btn"
+            key="run_prediction_btn",
+            icon=MATERIAL_ICONS["prediction"],
+            type="primary",
+            use_container_width=True,
         )
 
         clear_results = c2.button(
             "Clear Results",
-            key="clear_prediction_btn"
+            key="clear_prediction_btn",
+            icon=MATERIAL_ICONS["close"],
+            type="secondary",
+            use_container_width=True,
         )
 
         # ====================================================

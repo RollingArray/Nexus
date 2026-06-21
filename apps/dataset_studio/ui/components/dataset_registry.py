@@ -220,7 +220,7 @@ def render_dataset_registry():
             if dependencies:
 
                 c6.warning(
-                    f"In use {len(dependencies)} model(s)"
+                    f"Used In {len(dependencies)} model(s)"
                 )
 
             else:
@@ -237,11 +237,15 @@ def render_dataset_registry():
 
                 if st.button(
 
-                    "👁 Preview",
+                    "Preview",
+
+                    type="primary",
 
                     key=f"preview_{idx}",
 
-                    use_container_width=True
+                    use_container_width=True,
+
+                    icon=MATERIAL_ICONS["preview"]
                 ):
 
                     open_dialog(
@@ -260,13 +264,17 @@ def render_dataset_registry():
 
                 if st.button(
 
-                    "🗑 Delete",
+                    "Delete",
+
+                    type="primary",
 
                     key=f"delete_{idx}",
 
                     disabled=delete_disabled,
 
-                    use_container_width=True
+                    use_container_width=True,
+
+                     icon=MATERIAL_ICONS["delete"]
                 ):
 
                     open_dialog(
@@ -288,11 +296,15 @@ def render_dataset_registry():
                 
                 if st.button(
 
-                    "🏷 Tags",
+                    "Tags",
+
+                    type="primary",
 
                     key=f"tags_{idx}",
 
-                    use_container_width=True
+                    use_container_width=True,
+
+                    icon=MATERIAL_ICONS["add"]
                 ):
 
                     open_dialog(

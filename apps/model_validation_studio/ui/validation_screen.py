@@ -291,7 +291,9 @@ def render_validation_screen():
 
                 type="primary",
 
-                use_container_width=True
+                use_container_width=True,
+
+                icon=MATERIAL_ICONS["history"]
             ):
 
                 render_validation_history_dialog()
@@ -358,14 +360,17 @@ def render_validation_screen():
                     "Run Validation",
                     type="primary",
                     use_container_width=True,
-                    key="run_validation_btn"
+                    key="run_validation_btn",
+                    icon=MATERIAL_ICONS["validation"]
                 )
             
             with run_validation_col2:
                 clear_results = st.button(
                     "Clear Validation",
+                    type="secondary",
                     use_container_width=True,
-                    key="clear_validation_btn"
+                    key="clear_validation_btn",
+                    icon=MATERIAL_ICONS["close"]
                 )
 
             # ====================================================

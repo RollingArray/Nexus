@@ -209,9 +209,13 @@ def render_dataset_upload():
 
         if st.button(
 
-            "💾 Register Dataset",
+            "Register Dataset",
 
-            use_container_width=True
+            type="primary",
+
+            use_container_width=True,
+
+            icon=MATERIAL_ICONS["registry"]
         ):
 
             record = register_dataset(

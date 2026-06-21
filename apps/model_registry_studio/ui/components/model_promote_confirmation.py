@@ -88,6 +88,8 @@ def render_model_promote_confirmation():
             type="primary",
 
             use_container_width=True,  
+
+            icon=MATERIAL_ICONS["confirm"]
         ):
 
             set_active_model(
@@ -108,7 +110,11 @@ def render_model_promote_confirmation():
 
             "Cancel",
 
-            use_container_width=True
+            type="secondary",
+
+            use_container_width=True,
+
+            icon=MATERIAL_ICONS["close"]
         ):
 
             close_dialog()

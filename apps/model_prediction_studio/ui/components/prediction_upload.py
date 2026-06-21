@@ -8,6 +8,9 @@ from shared.config.constants import (
 from shared.ui.components.section_title import (
     render_section_title
 )
+from shared.ui.components.sub_section_title import (
+    render_subsection_title
+)
 
 
 # ============================================================
@@ -122,8 +125,11 @@ def render_prediction_upload():
         # PREVIEW
         # ====================================================
 
-        st.markdown(
-            "### 👀 Dataset Preview"
+        render_subsection_title(
+
+            "Dataset Preview",
+
+            "Preview uploaded records before registration."
         )
 
         st.dataframe(
@@ -151,8 +157,13 @@ def render_prediction_upload():
         # TEXT CONFIGURATION
         # ====================================================
 
-        st.markdown(
-            "### 🧩 Configure Text Columns"
+        render_subsection_title(
+
+            title="Configure Dataset",
+
+            description="""
+            Select the text columns.
+            """,
         )
 
         text_columns = st.multiselect(

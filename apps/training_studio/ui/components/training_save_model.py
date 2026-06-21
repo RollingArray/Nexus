@@ -56,11 +56,13 @@ def render_training_save_model(
 
         if st.button(
 
-            "💾 Register Model",
+            "Register Model",
 
             use_container_width=True,
 
-            type="primary"
+            type="primary",
+
+            icon=MATERIAL_ICONS["registry"]
         ):
 
             paths = results["save_model"]()
@@ -76,11 +78,16 @@ def render_training_save_model(
 
             st.button(
 
-                "📦 Open Model Registry",
+                "Open Model Registry",
+
+                type="primary",
 
                 use_container_width=True,
 
+                icon=MATERIAL_ICONS["view"],
+
                 on_click=lambda:
+
                 st.session_state.update(
                     {
                         "active_page":

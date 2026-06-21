@@ -32,7 +32,7 @@ from shared.config.constants import (
     DIALOG_MODEL_PROMOTE,
 
     DIALOG_MODEL_TAGS,
-    
+
     MATERIAL_ICONS
 )
 
@@ -257,7 +257,11 @@ def render_registry_table(
 
                     key=f"active_{idx}",
 
-                    use_container_width=True
+                    icon=MATERIAL_ICONS["production"],
+
+                    type="primary",
+
+                    use_container_width=True,
                 ):
 
                     open_dialog(
@@ -282,7 +286,11 @@ def render_registry_table(
 
                 key=f"tags_{idx}",
 
-                use_container_width=True
+                icon=MATERIAL_ICONS["add"],
+
+                type="primary",
+
+                use_container_width=True,
             ):
 
                 open_dialog(

@@ -145,9 +145,11 @@ def render_dataset_preview():
 
         "Close",
 
-        type="primary",
+        type="secondary",
 
-        use_container_width=True
+        use_container_width=True,
+
+        icon=MATERIAL_ICONS["close"]
     ):
 
         close_dialog()

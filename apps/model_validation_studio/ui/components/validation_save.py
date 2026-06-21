@@ -67,7 +67,7 @@ def render_validation_save(
             type="primary",
             use_container_width=True,
             key="save_validation_threshold".capitalize,
-            icon=":material/save:"
+            icon=MATERIAL_ICONS["save"]
         ):
 
             save_threshold_to_metadata(

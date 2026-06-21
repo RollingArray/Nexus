@@ -91,7 +91,9 @@ def render_dataset_delete_confirmation():
 
                 type="primary",
 
-                use_container_width=True
+                use_container_width=True,
+
+                icon=MATERIAL_ICONS["delete"]
             ):
 
                 soft_delete_dataset(
@@ -119,7 +121,9 @@ def render_dataset_delete_confirmation():
 
                 type="secondary",
 
-                use_container_width=True
+                use_container_width=True,
+
+                icon=MATERIAL_ICONS["close"]
             ):
 
                 close_dialog()

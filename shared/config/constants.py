@@ -184,6 +184,9 @@ MATERIAL_ICONS = {
     "remove":
         ":material/remove_circle:",
 
+    "confirm":
+        ":material/check_circle:",
+    
     # ========================================================
     # TRAINING STUDIO
     # ========================================================
