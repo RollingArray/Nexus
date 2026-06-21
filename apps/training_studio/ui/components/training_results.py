@@ -16,6 +16,10 @@ from apps.training_studio.ui.components.training_save_model import (
     render_training_save_model
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 
 # ============================================================
 # TRAINING RESULTS
@@ -42,7 +46,8 @@ def render_training_results():
     # ========================================================
 
     st.success(
-        "Model trained successfully."
+        "Model trained successfully.",
+        icon=MATERIAL_ICONS["success"]
     )
 
     # ========================================================

@@ -22,6 +22,9 @@ import streamlit as st
 from apps.dataset_studio.core.dataset_lifecycle import (
     soft_delete_dataset
 )
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 from shared.services.dialog_service import (
     get_dialog_payload,
     close_dialog
@@ -70,7 +73,8 @@ def render_dataset_delete_confirmation():
 
             The dataset will be soft deleted and
             can be recovered from metadata if required.
-            """
+            """,
+            icon=MATERIAL_ICONS["warning"]
         )
 
         c1, c2 = st.columns(2)
@@ -95,7 +99,8 @@ def render_dataset_delete_confirmation():
                 )
 
                 st.success(
-                    "Dataset deleted."
+                    "Dataset deleted.",
+                    icon=MATERIAL_ICONS["success"]
                 )
 
                 close_dialog()

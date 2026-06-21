@@ -1,5 +1,6 @@
 import streamlit as st
 
+from shared.config.constants import MATERIAL_ICONS
 from shared.ui.components.metrics import render_metrics
 from shared.ui.components.confusion_matrix import render_confusion_matrix
 from shared.ui.components.roc_curve import render_roc_curve
@@ -10,7 +11,10 @@ from shared.ui.components.confidence_bands import render_confidence_bands
 def render_model_panel(model_name, metadata):
 
     if not metadata:
-        st.info("No model selected")
+        st.info(
+            "No model selected",
+            icon=MATERIAL_ICONS["info"]
+        )
         return
 
     with st.container(border=True):

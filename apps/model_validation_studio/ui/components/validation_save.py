@@ -19,6 +19,10 @@ from shared.domain.enums.validation_run_type_enum import (
     ValidationRunTypeEnum
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 # ============================================================
 # SAVE UI
 # ============================================================
@@ -50,7 +54,8 @@ def render_validation_save(
                 f"""
                 Existing Saved Threshold: 
                 {current_config.get('threshold', 'N/A')}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
         # ====================================================
@@ -152,7 +157,8 @@ def render_validation_save(
             )
 
             st.success(
-                "Deployment threshold saved successfully"
+                "Deployment threshold saved successfully",
+                icon=MATERIAL_ICONS["success"]
             )
 
             st.caption(

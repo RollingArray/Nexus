@@ -8,6 +8,9 @@ from shared.ui.components.guideline import (
     render_guideline
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 
 # ============================================================
 # MODEL REGISTRATION
@@ -63,7 +66,8 @@ def render_training_save_model(
             paths = results["save_model"]()
 
             st.success(
-                "Model registered successfully."
+                "Model registered successfully.",
+                icon=MATERIAL_ICONS["success"]
             )
 
             st.caption(

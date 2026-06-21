@@ -43,6 +43,10 @@ from shared.services.dialog_service import (
     close_dialog
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 @st.dialog(
     "⚙️ Dataset Tags",
     width="large"
@@ -126,7 +130,8 @@ def render_dataset_tag_manager():
         f"""
         Selected Dataset:
         {selected_dataset["display_name"]}
-        """
+        """,
+        icon=MATERIAL_ICONS["info"]
     )
 
     # ========================================================
@@ -212,7 +217,8 @@ def render_dataset_tag_manager():
             )
 
             st.success(
-                "Dataset tags updated"
+                "Dataset tags updated",
+                icon=MATERIAL_ICONS["success"]
             )
 
             close_dialog()

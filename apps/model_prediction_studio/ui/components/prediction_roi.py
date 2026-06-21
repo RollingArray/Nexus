@@ -13,6 +13,9 @@ from shared.ui.components.operational_cost_trend import (
     render_operational_cost_trend
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 
 # ============================================================
 # OPERATIONAL EFFICIENCY SIMULATION
@@ -347,7 +350,8 @@ def render_prediction_roi(
             operational savings using DataLense:
 
             ${roi['five_year_savings']:,.0f}
-            """
+            """,
+            icon=MATERIAL_ICONS["success"]
         )
 
         # ====================================================
@@ -368,7 +372,8 @@ def render_prediction_roi(
                 Automated Fields
 
                 {roi['auto_fields']:,}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
             st.info(
@@ -376,7 +381,8 @@ def render_prediction_roi(
                 Review Queue Fields
 
                 {roi['review_fields']:,}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
         with b2:
@@ -386,7 +392,8 @@ def render_prediction_roi(
                 Audit Sampled Fields
 
                 {roi['audit_fields']:,}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
             st.success(
@@ -394,7 +401,8 @@ def render_prediction_roi(
                 Manual Review Reduction
 
                 {roi['review_reduction_pct']}%
-                """
+                """,
+                icon=MATERIAL_ICONS["success"]
             )
 
         st.caption(

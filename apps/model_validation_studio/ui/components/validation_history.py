@@ -19,6 +19,10 @@ from apps.model_validation_studio.core.validation_run_repository import (
     load_validation_runs
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -35,7 +39,8 @@ def render_validation_history_dialog():
     if not runs:
 
         st.info(
-            "No validation runs available."
+            "No validation runs available.",
+            icon=MATERIAL_ICONS["info"]
         )
 
         return

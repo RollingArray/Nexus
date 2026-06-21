@@ -21,6 +21,9 @@ Features:
 import pandas as pd
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 from shared.services.dialog_service import (
     get_dialog_payload,
     close_dialog
@@ -85,7 +88,8 @@ def render_dataset_preview():
     except Exception as e:
 
         st.error(
-            f"Failed to load dataset: {e}"
+            f"Failed to load dataset: {e}",
+            icon=MATERIAL_ICONS["error"]
         )
 
         return

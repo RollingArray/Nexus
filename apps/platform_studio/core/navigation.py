@@ -19,6 +19,9 @@ from apps.platform_studio.ui.components.sidebar_navigation import (
 from apps.platform_studio.ui.components.sidebar_footer import (
     render_sidebar_footer
 )
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 
 
 # ============================================================
@@ -57,7 +60,8 @@ def render_selected_page(
     if not page_config:
 
         st.error(
-            f"Unknown page: {page_name}"
+            f"Unknown page: {page_name}",
+            icon=MATERIAL_ICONS["error"]
         )
 
         return

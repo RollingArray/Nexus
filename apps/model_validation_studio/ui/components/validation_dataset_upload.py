@@ -1,9 +1,14 @@
 import streamlit as st
 import pandas as pd
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
+
 from shared.ui.components.sub_section_title import (
     render_subsection_title
 )
@@ -57,7 +62,8 @@ def render_validation_dataset_upload():
             except Exception as e:
 
                 st.error(
-                    f"Error reading {file.name}: {e}"
+                    f"Error reading {file.name}: {e}",
+                    icon=MATERIAL_ICONS["error"]
                 )
 
         if not dfs:

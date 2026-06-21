@@ -82,7 +82,8 @@ from shared.ui.components.page_footer import (
 )
 
 from shared.config.constants import (
-    ICONS
+    ICONS,
+    MATERIAL_ICONS
 )
 
 
@@ -155,7 +156,8 @@ def render_model_registry_screen():
     if not registry:
 
         st.info(
-            "No models available"
+            "No models available",
+            icon=MATERIAL_ICONS["info"]
         )
 
         return
@@ -227,7 +229,8 @@ def render_model_registry_screen():
     if not meta_a:
 
         st.error(
-            "Failed to load Model A"
+            "Failed to load Model A",
+            icon=MATERIAL_ICONS["error"]
         )
 
         return
@@ -279,7 +282,8 @@ def render_model_registry_screen():
                 """
                 Select a different model
                 to compare side-by-side.
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
         else:

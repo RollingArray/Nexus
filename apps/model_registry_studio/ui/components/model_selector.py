@@ -1,5 +1,8 @@
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -24,7 +27,8 @@ def render_model_selector(
             No registered models available for comparison.
             Train and register models to begin performance
             and safety analysis. 
-            """
+            """,
+            icon=MATERIAL_ICONS["info"]
         )
 
         return None, None, None

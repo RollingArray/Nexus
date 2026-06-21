@@ -2,6 +2,10 @@ import streamlit as st
 import plotly.graph_objects as go
 import numpy as np
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -139,5 +143,6 @@ def render_threshold_impact(
             Higher thresholds reduce automation coverage
             but increase manual review workload and improve
             operational safety.
-            """
+            """,
+            icon=MATERIAL_ICONS["info"]
         )

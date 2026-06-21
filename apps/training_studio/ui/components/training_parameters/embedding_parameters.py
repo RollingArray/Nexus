@@ -13,6 +13,10 @@ for embedding-based pipelines.
 
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -40,15 +44,16 @@ def render_embedding_parameters():
 
         st.info(
             """
-Embedding Model: all-MiniLM-L6-v2
+            Embedding Model: all-MiniLM-L6-v2
 
-Embedding Dimensions: 384
+            Embedding Dimensions: 384
 
-Runtime: CPU
+            Runtime: CPU
 
-Feature Extraction:
-Sentence Transformers
-            """
+            Feature Extraction:
+            Sentence Transformers
+            """,
+            icon=MATERIAL_ICONS["info"]
         )
 
     return {

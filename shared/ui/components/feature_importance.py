@@ -1,5 +1,9 @@
 import streamlit as st
 import pandas as pd
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import render_section_title
 
 def render_feature_importance(features):
@@ -18,7 +22,10 @@ def render_feature_importance(features):
             if data:
                 st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
             else:
-                st.info("No signals")
+                st.info(
+                    "No signals",
+                    icon=MATERIAL_ICONS["info"]
+                )
 
         with colB:
             st.markdown("###### Drives 'Tech Data'")
@@ -26,4 +33,7 @@ def render_feature_importance(features):
             if data:
                 st.dataframe(pd.DataFrame(data, columns=["Word", "Impact"]))
             else:
-                st.info("No signals")
+                st.info(
+                    "No signals",
+                    icon=MATERIAL_ICONS["info"]
+                )

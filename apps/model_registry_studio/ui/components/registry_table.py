@@ -31,7 +31,9 @@ from shared.config.constants import (
 
     DIALOG_MODEL_PROMOTE,
 
-    DIALOG_MODEL_TAGS
+    DIALOG_MODEL_TAGS,
+    
+    MATERIAL_ICONS
 )
 
 from shared.ui.components.section_title import (
@@ -103,7 +105,8 @@ def render_registry_table(
                 No registered models available.
                 Train and register a model to begin
                 deployment management.
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
             return

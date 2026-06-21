@@ -42,6 +42,10 @@ from shared.ui.components.sub_section_title import (
     render_subsection_title
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 
 # ============================================================
 # DATASET UPLOAD
@@ -137,7 +141,8 @@ def render_dataset_upload():
         except Exception as e:
 
             st.error(
-                f"Unable to read dataset: {e}"
+                f"Unable to read dataset: {e}",
+                icon=MATERIAL_ICONS["error"]
             )
 
             return None
@@ -153,13 +158,15 @@ def render_dataset_upload():
         if missing_columns:
 
             st.error(
-                f"Missing columns: {missing_columns}"
+                f"Missing columns: {missing_columns}",
+                icon=MATERIAL_ICONS["error"]
             )
 
             return None
 
         st.success(
-            "Dataset schema validation passed."
+            "Dataset schema validation passed.",
+            icon=MATERIAL_ICONS["success"]
         )
 
         # ====================================================
@@ -217,7 +224,8 @@ def render_dataset_upload():
             )
 
             st.success(
-                f"Registered {record['display_name']}"
+                f"Registered {record['display_name']}",
+                icon=MATERIAL_ICONS["success"]
             )
 
             st.rerun()

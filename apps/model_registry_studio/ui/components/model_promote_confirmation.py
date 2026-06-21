@@ -23,6 +23,10 @@ from apps.model_registry_studio.core.registry_service import (
     set_active_model
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.services.dialog_service import (
     get_dialog_payload,
     close_dialog
@@ -65,7 +69,8 @@ def render_model_promote_confirmation():
         This model will become the active
         deployment target for runtime
         predictions.
-        """
+        """,
+        icon=MATERIAL_ICONS["warning"]
     )
 
     c1, c2 = st.columns(2)

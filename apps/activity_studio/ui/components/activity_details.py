@@ -17,6 +17,9 @@ Responsibilities:
 
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 
 # ============================================================
 # ACTIVITY METADATA DETAILS
@@ -85,5 +88,6 @@ def render_activity_details(
     else:
 
         st.info(
-            "No metadata available"
+            "No metadata available",
+            icon=MATERIAL_ICONS["info"]
         )

@@ -1,5 +1,9 @@
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -35,7 +39,8 @@ def render_threshold_slider(
 
             • Lower Threshold → More automation, higher risk  
             • Higher Threshold → Safer automation, lower coverage
-            """
+            """,
+            icon=MATERIAL_ICONS["info"]
         )
 
         return threshold

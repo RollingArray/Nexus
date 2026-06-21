@@ -6,7 +6,8 @@ from apps.dataset_studio.core.dataset_manager import (
 )
 
 from shared.config.constants import (
-    LABELS
+    LABELS,
+    MATERIAL_ICONS
 )
 
 from shared.ui.components.section_title import (
@@ -45,7 +46,8 @@ def render_training_dataset_selector():
         if not datasets:
 
             st.warning(
-                "No datasets available."
+                "No datasets available.",
+                icon=MATERIAL_ICONS["warning"]
             )
 
             return None
@@ -69,7 +71,8 @@ def render_training_dataset_selector():
         if df_active.empty:
 
             st.warning(
-                "No active datasets available."
+                "No active datasets available.",
+                icon=MATERIAL_ICONS["warning"]
             )
 
             return None
@@ -89,7 +92,8 @@ def render_training_dataset_selector():
         if tech_datasets.empty:
 
             st.error(
-                "No Tech datasets available."
+                "No Tech datasets available.",
+                icon=MATERIAL_ICONS["error"]
             )
 
             return None
@@ -97,7 +101,8 @@ def render_training_dataset_selector():
         if nontech_datasets.empty:
 
             st.error(
-                "No Non-Tech datasets available."
+                "No Non-Tech datasets available.",
+                icon=MATERIAL_ICONS["error"]
             )
 
             return None

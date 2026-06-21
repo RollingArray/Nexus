@@ -4,6 +4,9 @@ from shared.ui.components.section_title import (
     render_section_title
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 
 # ============================================================
 # VALIDATION SUMMARY
@@ -56,13 +59,15 @@ def render_validation_summary(
         if risk_pct == 0:
 
             st.success(
-                "No Wrong Auto cases detected at current threshold."
+                "No Wrong Auto cases detected at current threshold.",
+                icon=MATERIAL_ICONS["success"]
             )
 
         elif risk_pct <= 1:
 
             st.success(
-                "Low operational risk detected."
+                "Low operational risk detected.",
+                icon=MATERIAL_ICONS["success"]
             )
 
         elif risk_pct <= 3:
@@ -74,5 +79,6 @@ def render_validation_summary(
         else:
 
             st.error(
-                "High operational risk detected."
+                "High operational risk detected.",
+                icon=MATERIAL_ICONS["error"]
             )

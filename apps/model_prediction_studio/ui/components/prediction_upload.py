@@ -1,6 +1,10 @@
 import streamlit as st
 import pandas as pd
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -59,7 +63,8 @@ def render_prediction_upload():
 
             - ✅ No Tech Fields
             - ⚠️ Tech Fields (Needs Review)
-            """
+            """,
+            icon=MATERIAL_ICONS["info"]
         )
 
 
@@ -91,7 +96,8 @@ def render_prediction_upload():
             except Exception as e:
 
                 st.error(
-                    f"Error reading {file.name}: {e}"
+                    f"Error reading {file.name}: {e}",
+                    icon=MATERIAL_ICONS["error"]
                 )
 
         if not datasets:
@@ -162,7 +168,8 @@ def render_prediction_upload():
         if not text_columns:
 
             st.warning(
-                "Select at least one text column"
+                "Select at least one text column",
+                icon=MATERIAL_ICONS["warning"]
             )
 
         # ====================================================

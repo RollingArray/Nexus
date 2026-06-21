@@ -8,6 +8,14 @@ from shared.ui.components.confusion_matrix import (
     extract_risk_metrics
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 
 # ============================================================
 # MODEL SAFETY COMPARISON
@@ -111,7 +119,8 @@ def render_safety_banner(
                 This model presents lower operational
                 automation risk and is currently the safer
                 deployment option.
-                """
+                """,
+                icon=MATERIAL_ICONS["success"]
             )
 
         elif risk_b["wrong_auto"] < risk_a["wrong_auto"]:
@@ -124,7 +133,8 @@ def render_safety_banner(
                 This model presents lower operational
                 automation risk and is currently the safer
                 deployment option.
-                """
+                """,
+                icon=MATERIAL_ICONS["success"]
             )
 
         else:
@@ -133,7 +143,8 @@ def render_safety_banner(
                 """
                 Both models currently exhibit equivalent
                 automation risk characteristics.
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
         # ====================================================
@@ -150,7 +161,8 @@ def render_safety_banner(
 
                 Missed Auto:
                 {risk_a['missed_auto']}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
         with c2:
@@ -161,7 +173,8 @@ def render_safety_banner(
 
                 Missed Auto:
                 {risk_b['missed_auto']}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
         st.info(
@@ -169,5 +182,6 @@ def render_safety_banner(
             Missed Auto represents records that could
             have been automated but were routed for
             manual review instead.
-            """
+            """,
+            icon=MATERIAL_ICONS["info"]
         )

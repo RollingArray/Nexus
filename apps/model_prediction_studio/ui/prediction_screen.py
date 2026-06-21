@@ -49,7 +49,8 @@ from shared.ui.components.page_footer import (
 )
 
 from shared.config.constants import (
-    ICONS
+    ICONS,
+    MATERIAL_ICONS
 )
 
 
@@ -88,7 +89,8 @@ def render_prediction_screen():
     except Exception as e:
 
         st.error(
-            f"Unable to load active model: {e}"
+            f"Unable to load active model: {e}",
+            icon=MATERIAL_ICONS["error"]
         )
 
         return

@@ -117,7 +117,8 @@ def render_training_diagnostics(
                     • Confusion Matrix
                     • Confidence Distribution
                     • Validation Performance
-                    """
+                    """,
+                    icon=MATERIAL_ICONS["info"]
                 )
     
     

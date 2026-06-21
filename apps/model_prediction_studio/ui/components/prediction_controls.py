@@ -18,6 +18,10 @@ from shared.services.activity_logger import (
     log_activity
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 # ============================================================
 # PREDICTION CONTROLS
 # ============================================================
@@ -55,7 +59,8 @@ def render_prediction_controls(
             clear_prediction_state()
 
             st.success(
-                "Prediction state cleared"
+                "Prediction state cleared",
+                icon=MATERIAL_ICONS["success"]
             )
 
             st.rerun()
@@ -69,7 +74,8 @@ def render_prediction_controls(
             if not text_columns:
 
                 st.error(
-                    "Select at least one text column"
+                    "Select at least one text column",
+                    icon=MATERIAL_ICONS["error"]
                 )
 
                 return
@@ -104,7 +110,8 @@ def render_prediction_controls(
                 f"""
                 Prediction completed
                 in {runtime_seconds} sec
-                """
+                """,
+                icon=MATERIAL_ICONS["success"]
             )
 
             # =================================================

@@ -4,6 +4,10 @@ from shared.ui.components.section_title import (
     render_section_title
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 
 # ============================================================
 # PREDICTION SUMMARY
@@ -30,7 +34,8 @@ def render_prediction_summary(
                 Select a dataset, configure text columns,
                 and run predictions to view operational
                 AI classification insights.
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
             return
@@ -106,7 +111,8 @@ def render_prediction_summary(
                 Review Load: {review_pct:.2f}%
 
                 Most records are eligible for automation.
-                """
+                """,
+                icon=MATERIAL_ICONS["success"]
             )
 
         elif review_pct <= 40:
@@ -116,7 +122,8 @@ def render_prediction_summary(
                 Review Load: {review_pct:.2f}%
 
                 Moderate number of records require review.
-                """
+                """,
+                icon=MATERIAL_ICONS["warning"]
             )
 
         else:
@@ -126,5 +133,6 @@ def render_prediction_summary(
                 Review Load: {review_pct:.2f}%
 
                 High manual review workload detected.
-                """
+                """,
+                icon=MATERIAL_ICONS["error"]
             )

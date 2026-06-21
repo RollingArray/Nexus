@@ -18,6 +18,10 @@ Responsibilities:
 import pandas as pd
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 
 # ============================================================
 # ACTIVITY TABLE
@@ -30,7 +34,8 @@ def render_activity_table(
     if not activities:
 
         st.info(
-            "No activity available."
+            "No activity available.",
+            icon=MATERIAL_ICONS["info"]
         )
 
         return

@@ -1,5 +1,9 @@
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -33,7 +37,8 @@ def render_training_empty_state():
             No training results available.
             Configure datasets and execute
             training to generate a model.
-            """
+            """,
+            icon=MATERIAL_ICONS["info"]
         )
 
         render_guideline(

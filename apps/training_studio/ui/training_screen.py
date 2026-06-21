@@ -34,7 +34,8 @@ from shared.ui.components.page_header import (
 )
 
 from shared.config.constants import (
-    ICONS
+    ICONS,
+    MATERIAL_ICONS
 )
 
 from apps.training_studio.ui.components.training_model_initializer import (
@@ -184,7 +185,8 @@ def render_training_screen():
         if df_combined["Tag"].nunique() < 2:
 
             st.error(
-                "Training requires both classes."
+                "Training requires both classes.",
+                icon=MATERIAL_ICONS["error"]
             )
 
             return

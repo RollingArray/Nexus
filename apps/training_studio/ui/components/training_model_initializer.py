@@ -26,6 +26,10 @@ from shared.ui.components.section_title import (
     render_section_title
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 
 # ============================================================
 # MODEL INITIALIZER
@@ -77,7 +81,8 @@ def render_training_model_initializer():
         if not registry:
 
             st.info(
-                "No trained models available."
+                "No trained models available.",
+                icon=MATERIAL_ICONS["info"]
             )
 
             return None
@@ -112,7 +117,8 @@ def render_training_model_initializer():
         if config:
 
             st.success(
-                f"Loaded {selected_model}"
+                f"Loaded {selected_model}",
+                icon=MATERIAL_ICONS["success"]
             )
 
         return config

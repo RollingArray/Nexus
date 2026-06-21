@@ -45,6 +45,10 @@ from shared.services.dialog_service import (
     close_dialog
 )
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
+
 # ============================================================
 # MODEL TAG MANAGER
 # ============================================================
@@ -131,7 +135,8 @@ def render_model_tag_manager():
         f"""
         Selected Model:
         {selected_model['model_id']}
-        """
+        """,
+        icon=MATERIAL_ICONS["info"]
     )
     
     # ========================================================
@@ -218,7 +223,8 @@ def render_model_tag_manager():
             )
 
             st.success(
-                "Model tags updated"
+                "Model tags updated",
+                icon=MATERIAL_ICONS["success"]
             )
 
             close_dialog()

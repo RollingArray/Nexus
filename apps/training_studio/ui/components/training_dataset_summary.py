@@ -1,5 +1,8 @@
 import streamlit as st
 
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 from shared.ui.components.section_title import (
     render_section_title
 )
@@ -91,7 +94,8 @@ def render_training_dataset_summary(
                 Selected Tech Dataset
 
                 {dataset_config['selected_tech']['display_name']}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
 
         with c2:
@@ -101,5 +105,6 @@ def render_training_dataset_summary(
                 Selected Non-Tech Dataset
 
                 {dataset_config['selected_nontech']['display_name']}
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )

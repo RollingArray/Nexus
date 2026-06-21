@@ -32,6 +32,9 @@ from apps.training_studio.ui.components.training_parameters.xgb_parameters impor
 from apps.training_studio.ui.components.training_parameters.embedding_parameters import (
     render_embedding_parameters
 )
+from shared.config.constants import (
+    MATERIAL_ICONS
+)
 
 # ============================================================
 # TRAINING HYPERPARAMETERS
@@ -120,7 +123,8 @@ def render_training_hyperparameters(
     else:
 
         st.info(
-            "Pipeline-specific parameters coming soon."
+            "Pipeline-specific parameters coming soon.",
+            icon=MATERIAL_ICONS["info"]
         )
 
         model_params = {}

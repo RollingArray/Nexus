@@ -111,6 +111,253 @@ ICONS = {
 }
 
 # ============================================================
+# MATERIAL ICON REGISTRY
+# ============================================================
+
+MATERIAL_ICONS = {
+
+    # ========================================================
+    # MESSAGE TYPES
+    # ========================================================
+
+    "success":
+        ":material/task_alt:",
+
+    "warning":
+        ":material/report_problem:",
+
+    "error":
+        ":material/error:",
+
+    "info":
+        ":material/tips_and_updates:",
+
+    # ========================================================
+    # COMMON ACTIONS
+    # ========================================================
+
+    "save":
+        ":material/save:",
+
+    "download":
+        ":material/download:",
+
+    "upload":
+        ":material/upload_file:",
+
+    "delete":
+        ":material/delete:",
+
+    "edit":
+        ":material/edit:",
+
+    "refresh":
+        ":material/refresh:",
+
+    "search":
+        ":material/search:",
+
+    "filter":
+        ":material/filter_alt:",
+
+    "settings":
+        ":material/settings:",
+
+    "history":
+        ":material/history:",
+
+    "compare":
+        ":material/balance:",
+
+    "preview":
+        ":material/visibility:",
+
+    "view":
+        ":material/pageview:",
+
+    "close":
+        ":material/close:",
+
+    "add":
+        ":material/add_circle:",
+
+    "remove":
+        ":material/remove_circle:",
+
+    # ========================================================
+    # TRAINING STUDIO
+    # ========================================================
+
+    "train":
+        ":material/model_training:",
+
+    "feature_engineering":
+        ":material/schema:",
+
+    "dataset":
+        ":material/dataset:",
+
+    "experiment":
+        ":material/science:",
+
+    # ========================================================
+    # MODEL REGISTRY
+    # ========================================================
+
+    "model":
+        ":material/model_training:",
+
+    "registry":
+        ":material/inventory_2:",
+
+    "lineage":
+        ":material/account_tree:",
+
+    "metadata":
+        ":material/badge:",
+
+    "artifact":
+        ":material/package_2:",
+
+    # ========================================================
+    # VALIDATION STUDIO
+    # ========================================================
+
+    "validation":
+        ":material/fact_check:",
+
+    "threshold":
+        ":material/tune:",
+
+    "risk":
+        ":material/security:",
+
+    "coverage":
+        ":material/donut_large:",
+
+    "confusion_matrix":
+        ":material/grid_view:",
+
+    "metrics":
+        ":material/analytics:",
+
+    "leaderboard":
+        ":material/leaderboard:",
+
+    # ========================================================
+    # PREDICTION STUDIO
+    # ========================================================
+
+    "prediction":
+        ":material/psychology:",
+
+    "inference":
+        ":material/bolt:",
+
+    "review_queue":
+        ":material/rate_review:",
+
+    "auto_process":
+        ":material/smart_toy:",
+
+    # ========================================================
+    # DEPLOYMENT
+    # ========================================================
+
+    "deploy":
+        ":material/rocket_launch:",
+
+    "production":
+        ":material/publish:",
+
+    "active":
+        ":material/check_circle:",
+
+    "inactive":
+        ":material/pause_circle:",
+
+    # ========================================================
+    # GOVERNANCE
+    # ========================================================
+
+    "activity_log":
+        ":material/history:",
+
+    "audit":
+        ":material/gavel:",
+
+    "compliance":
+        ":material/verified_user:",
+
+    "traceability":
+        ":material/timeline:",
+
+    # ========================================================
+    # FILES
+    # ========================================================
+
+    "csv":
+        ":material/table_view:",
+
+    "excel":
+        ":material/grid_on:",
+
+    "json":
+        ":material/data_object:",
+
+    "folder":
+        ":material/folder:",
+
+    # ========================================================
+    # DASHBOARD
+    # ========================================================
+
+    "dashboard":
+        ":material/dashboard:",
+
+    "monitor":
+        ":material/monitoring:",
+
+    "report":
+        ":material/assessment:",
+
+    "trend":
+        ":material/trending_up:",
+
+    # ========================================================
+    # FUTURE FEATURES
+    # ========================================================
+
+    "automl":
+        ":material/auto_awesome:",
+
+    "optimization":
+        ":material/tune:",
+
+    "agent":
+        ":material/smart_toy:",
+
+    "llm":
+        ":material/psychology_alt:",
+
+    "rag":
+        ":material/hub:",
+
+    # ========================================================
+    # SUPPORT
+    # ========================================================
+
+    "help":
+        ":material/help:",
+
+    "documentation":
+        ":material/menu_book:",
+
+    "support":
+        ":material/support_agent:"
+}
+
+# ============================================================
 # REQUIRED COLUMNS
 # ============================================================
 REQUIRED_COLUMNS = [

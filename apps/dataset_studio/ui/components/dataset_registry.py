@@ -65,7 +65,9 @@ from shared.config.constants import (
 
     DIALOG_DATASET_DELETE,
 
-    DIALOG_DATASET_TAGS
+    DIALOG_DATASET_TAGS,
+
+    MATERIAL_ICONS
 )
 
 # ============================================================
@@ -111,7 +113,8 @@ def render_dataset_registry():
         if not datasets:
 
             st.info(
-                "No datasets available."
+                "No datasets available.",
+                icon=MATERIAL_ICONS["info"]
             )
 
             return
@@ -134,7 +137,8 @@ def render_dataset_registry():
         if df_active.empty:
 
             st.info(
-                "No active datasets available."
+                "No active datasets available.",
+                icon=MATERIAL_ICONS["info"]
             )
 
             return

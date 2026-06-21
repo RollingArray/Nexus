@@ -101,7 +101,7 @@ from shared.ui.components.page_footer import (
 )
 
 from shared.config.constants import (
-    ICONS
+    ICONS, MATERIAL_ICONS
 )
 
 from shared.services.activity_logger import (
@@ -173,7 +173,10 @@ def render_validation_screen():
     registry = load_registry()
 
     if not registry:
-        st.info("No models available")
+        st.info(
+            "No models available",
+            icon=MATERIAL_ICONS["info"]
+        )
         return
 
     df_registry = pd.DataFrame(registry)
@@ -248,7 +251,8 @@ def render_validation_screen():
 
             if not metadata:
                 st.error(
-                    "Unable to load model metadata"
+                    "Unable to load model metadata",
+                    icon=MATERIAL_ICONS["error"]
                 )
                 return
 
@@ -387,7 +391,8 @@ def render_validation_screen():
                 if not text_cols:
 
                     st.error(
-                        "Select at least one text column"
+                        "Select at least one text column",
+                        icon=MATERIAL_ICONS["error"]
                     )
 
                     return
@@ -395,7 +400,8 @@ def render_validation_screen():
                 if target_col not in df_validation.columns:
 
                     st.error(
-                        "Invalid target column"
+                        "Invalid target column",
+                        icon=MATERIAL_ICONS["error"]
                     )
 
                     return
@@ -436,7 +442,8 @@ def render_validation_screen():
 
                         Expected values:
                         {POS_LABEL} / {NEG_LABEL}
-                        """
+                        """,
+                        icon=MATERIAL_ICONS["error"]
                     )
 
                     return
@@ -480,7 +487,8 @@ def render_validation_screen():
                 except Exception as e:
 
                     st.error(
-                        f"Error loading model: {e}"
+                        f"Error loading model: {e}",
+                        icon=MATERIAL_ICONS["error"]
                     )
 
                     return
@@ -524,7 +532,8 @@ def render_validation_screen():
                 })
 
                 st.success(
-                    "Validation completed"
+                    "Validation completed",
+                    icon=MATERIAL_ICONS["success"]
                 )
 
                 st.session_state[
@@ -596,7 +605,8 @@ def render_validation_screen():
                 Run a validation against an external ground-truth dataset
                 to assess model accuracy, automation coverage, review load,
                 and operational risk before deployment.
-                """
+                """,
+                icon=MATERIAL_ICONS["info"]
             )
             return
 
