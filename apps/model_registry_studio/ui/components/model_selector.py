@@ -41,7 +41,7 @@ def render_model_selector(
 
         render_section_title(
 
-            "⚙️ Model Comparison Setup",
+            "Model Comparison Setup",
 
             """
             Select two registered models to compare

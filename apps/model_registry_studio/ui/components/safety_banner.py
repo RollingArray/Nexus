@@ -64,7 +64,7 @@ def render_safety_banner(
 
         render_section_title(
 
-            "⚙️ Model Safety Comparison",
+            "Model Safety Comparison",
 
             """
             Compare deployment risk based on incorrect

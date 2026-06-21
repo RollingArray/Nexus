@@ -6,7 +6,7 @@ def render_confidence_bands(bands):
 
     with st.container(border=True):
         render_section_title(
-            "⚙️ Confidence Bands",
+            "Confidence Bands",
             "Breakdown of predictions by confidence level. Used to guide automation thresholds."
         )
         

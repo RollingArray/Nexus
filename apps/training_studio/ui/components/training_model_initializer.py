@@ -41,7 +41,7 @@ def render_training_model_initializer():
 
         render_section_title(
 
-            "🧬 Training Initialization",
+            "Training Initialization",
 
             """
             Start with a fresh configuration

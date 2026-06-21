@@ -107,7 +107,22 @@ ICONS = {
         "icon_preview.svg",
     
     "delete":
-        "icon_delete.svg"
+        "icon_delete.svg",
+    
+    # ========================================================
+    # SECTIONS
+    # ========================================================
+
+    "icon_subsection":
+        "icon_subsection.svg",
+    
+    "icon_section":
+        "icon_section.svg",
+    
+    "icon_guideline":
+        "icon_guideline.svg"
+    
+    
 }
 
 # ============================================================

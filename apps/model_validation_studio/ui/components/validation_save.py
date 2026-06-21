@@ -39,7 +39,7 @@ def render_validation_save(
     with st.container(border=True):
 
         render_section_title(
-            "⚙️ Save Decision Threshold",
+            "Save Decision Threshold",
             "Save validated threshold for future production usage."
         )
 

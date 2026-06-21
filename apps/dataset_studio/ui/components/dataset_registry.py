@@ -84,7 +84,7 @@ def render_dataset_registry():
 
         render_section_title(
 
-            "⚙️ Dataset Registry",
+            "Dataset Registry",
 
             "Manage active datasets available for model training and validation."
         )

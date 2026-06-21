@@ -35,7 +35,7 @@ def render_prediction_upload():
     with st.container(border=True):
 
         render_section_title(
-            "⚙️ Prediction Dataset",
+            "Prediction Dataset",
             "Upload one or more datasets for runtime AI classification."
         )
 

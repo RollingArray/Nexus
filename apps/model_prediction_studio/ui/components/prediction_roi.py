@@ -32,7 +32,7 @@ def render_prediction_roi(
         # ====================================================
 
         render_section_title(
-            "⚙️ Operational Efficiency Simulation",
+            "Operational Efficiency Simulation",
             "Estimate SME review workload reduction and operational savings."
         )
 
@@ -196,7 +196,7 @@ def render_prediction_roi(
         # ====================================================
 
         render_section_title(
-            "⚙️ 5-Year Operational Cost Comparison",
+            "5-Year Operational Cost Comparison",
             """
             Inflation-adjusted operational cost comparison
             between fully manual classification and
@@ -359,7 +359,7 @@ def render_prediction_roi(
         # ====================================================
 
         render_section_title(
-            "⚙️ Operational Breakdown",
+            "Operational Breakdown",
             "Operational review distribution and AI-assisted workload analysis."
         )
 

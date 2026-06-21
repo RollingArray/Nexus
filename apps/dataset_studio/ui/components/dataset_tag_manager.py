@@ -48,7 +48,7 @@ from shared.config.constants import (
 )
 
 @st.dialog(
-    "⚙️ Dataset Tags",
+    "Dataset Tags",
     width="large"
 )
 def render_dataset_tag_manager():

@@ -29,7 +29,7 @@ from shared.ui.components.section_title import (
 
 
 @st.dialog(
-    "⚙️ Validation Run History",
+    "Validation Run History",
     width="large"
 )
 def render_validation_history_dialog():

@@ -19,7 +19,7 @@ def render_prediction_summary(
     with st.container(border=True):
 
         render_section_title(
-            "⚙️ Prediction Summary",
+            "Prediction Summary",
             "Operational runtime AI classification summary."
         )
 

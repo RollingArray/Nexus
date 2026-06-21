@@ -54,7 +54,7 @@ from shared.config.constants import (
 # ============================================================
 
 @st.dialog(
-    "⚙️ Model Tags",
+    "Model Tags",
     width="large"
 )
 def render_model_tag_manager():

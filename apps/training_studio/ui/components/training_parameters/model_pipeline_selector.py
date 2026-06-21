@@ -66,7 +66,7 @@ def render_model_pipeline_selector(
 
         render_section_title(
 
-            "⚙️ Model Pipeline",
+            "Model Pipeline",
 
             """
             Select the machine learning

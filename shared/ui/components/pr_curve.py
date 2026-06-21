@@ -6,7 +6,7 @@ def render_pr_curve(pr_data):
 
     with st.container(border=True):
         render_section_title(
-            "⚙️ Precision-Recall Curve",
+            "Precision-Recall Curve",
             "Focuses on performance for the positive class. Critical when data is imbalanced."
         )
 

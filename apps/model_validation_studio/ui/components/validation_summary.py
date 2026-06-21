@@ -20,7 +20,7 @@ def render_validation_summary(
     with st.container(border=True):
 
         render_section_title(
-            "⚙️ Safety Summary",
+            "Safety Summary",
             "Wrong Auto = Actual Tech Data incorrectly auto-classified as No Tech Data."
         )
 

@@ -23,7 +23,7 @@ def render_validation_dataset_upload():
     with st.container(border=True):
 
         render_section_title(
-            "⚙️ External Validation Dataset",
+            "External Validation Dataset",
             "Upload already classified ground-truth datasets to validate real-world model safety."
         )
 

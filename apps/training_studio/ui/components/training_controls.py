@@ -22,7 +22,7 @@ def render_training_controls():
     with st.container(border=True):
         render_section_title(
 
-            "⚙️ Execute Training",
+            "Execute Training",
 
             """
             Train a machine learning model using the

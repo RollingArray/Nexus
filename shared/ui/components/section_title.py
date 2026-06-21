@@ -1,4 +1,8 @@
+import os
+
 import streamlit as st
+
+from shared.config.constants import ICONS, ICONS_DIR
 
 
 # ============================================================
@@ -16,6 +20,7 @@ def render_section_title(
     # STYLES
     # ========================================================
 
+    
     st.markdown(
         """
         <style>
@@ -44,7 +49,7 @@ def render_section_title(
 
             font-style: italic;
 
-            border-left: 4px solid #374151;
+            border-left: 5px solid #374151;
 
             padding-left: 0.65rem;
 
@@ -83,20 +88,40 @@ def render_section_title(
 
         unsafe_allow_html=True
     )
-    if title:
-        st.markdown(
 
-            f"<div class='dl-section-title'>"
-            f"{title}"
-            f"</div>",
+    icon_col, title_col = st.columns(
+        [1, 9]
+    )
 
-            unsafe_allow_html=True
+    section_title_icon_path = os.path.join(
+
+        ICONS_DIR,
+
+        ICONS["icon_section"]
+    )
+
+    with icon_col:
+
+        st.image(
+            section_title_icon_path,
+            width=30
         )
+
+    with title_col:
+        if title:
+            st.markdown(
+
+                f"<div class='dl-section-title'>"
+                f"{title}"
+                f"</div>",
+
+                unsafe_allow_html=True
+            )
     if tooltip:
         st.markdown(
 
             f"<div class='dl-section-tooltip'>"
-            f"ℹ️ {tooltip}"
+            f"{tooltip}"
             f"</div>",
             unsafe_allow_html=True
         )

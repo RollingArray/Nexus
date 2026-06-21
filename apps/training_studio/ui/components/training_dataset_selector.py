@@ -28,7 +28,7 @@ def render_training_dataset_selector():
 
         render_section_title(
 
-            "⚙️ Training Dataset Selection",
+            "Training Dataset Selection",
 
             """
             Select approved Tech and Non-Tech datasets

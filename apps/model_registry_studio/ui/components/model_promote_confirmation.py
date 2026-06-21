@@ -38,7 +38,7 @@ from shared.services.dialog_service import (
 # ============================================================
 
 @st.dialog(
-    "⚙️ Confirm Model Promotion"
+    "Confirm Model Promotion"
 )
 def render_model_promote_confirmation():
 

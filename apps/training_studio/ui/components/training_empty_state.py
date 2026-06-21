@@ -23,7 +23,7 @@ def render_training_empty_state():
 
         render_section_title(
 
-            "⚙️ Training Results",
+            "Training Results",
 
             """
             Training diagnostics, performance

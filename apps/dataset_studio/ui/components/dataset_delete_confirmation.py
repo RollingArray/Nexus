@@ -35,7 +35,7 @@ from shared.services.dialog_service import (
 # ============================================================
 
 @st.dialog(
-    "⚙️ Confirm Dataset Delete"
+    "Confirm Dataset Delete"
 )
 def render_dataset_delete_confirmation():
 

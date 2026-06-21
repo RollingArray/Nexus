@@ -55,7 +55,7 @@ def render_training_diagnostics(
     with st.container(border=True):
         render_section_title(
 
-            "⚙️ Classification Diagnostics",
+            "Classification Diagnostics",
 
             """
             Analyze prediction quality,
@@ -85,7 +85,7 @@ def render_training_diagnostics(
         with st.container(border=True):
 
             render_section_title(
-                "⚙️ Model Explainability",
+                "Model Explainability",
                 """
                 Understand the most influential
                 features contributing to model decisions.
@@ -130,7 +130,7 @@ def render_training_diagnostics(
     with st.container(border=True):
         render_section_title(
 
-            "⚙️ Confidence Analysis",
+            "Confidence Analysis",
 
             """
             Review prediction confidence

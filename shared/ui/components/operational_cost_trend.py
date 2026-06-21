@@ -20,7 +20,7 @@ def render_operational_cost_trend(
     with st.container(border=True):
         render_section_title(
 
-            "⚙️ 5-Year Operational Expense Trend",
+            "5-Year Operational Expense Trend",
 
             """
             Inflation-adjusted operational cost projection

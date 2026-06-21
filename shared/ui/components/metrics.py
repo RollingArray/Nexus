@@ -5,7 +5,7 @@ def render_metrics(results):
 
     with st.container(border=True):
         render_section_title(
-            "⚙️ Model Performance",
+            "Model Performance",
             "Overall evaluation metrics of the model."
         )
 

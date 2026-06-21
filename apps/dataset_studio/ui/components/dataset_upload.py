@@ -61,7 +61,7 @@ def render_dataset_upload():
 
         render_section_title(
 
-            "⚙️ Dataset Upload",
+            "Dataset Upload",
 
             "Upload governed training datasets for model development and validation."
         )

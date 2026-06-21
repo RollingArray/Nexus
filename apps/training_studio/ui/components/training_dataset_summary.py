@@ -28,7 +28,7 @@ def render_training_dataset_summary(
 
         render_section_title(
 
-            "⚙️ Training Dataset Summary",
+            "Training Dataset Summary",
 
             """
             Review the composition of the selected

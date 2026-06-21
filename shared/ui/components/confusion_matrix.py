@@ -10,7 +10,7 @@ from shared.ui.components.section_title import render_section_title
 def render_confusion_matrix(cm):
     with st.container(border=True):
         render_section_title(
-            "⚙️ Confusion Matrix",
+            "Confusion Matrix",
             "Shows how predictions compare with actual labels. Focus on minimizing **Wrong Auto (risk)** while maintaining automation."
         )
 

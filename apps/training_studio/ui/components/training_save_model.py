@@ -28,7 +28,7 @@ def render_training_save_model(
 
         render_section_title(
 
-            "⚙️ Model Registration",
+            "Model Registration",
 
             """
             Persist trained model artifacts

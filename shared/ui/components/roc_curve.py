@@ -6,7 +6,7 @@ def render_roc_curve(roc_data):
 
     with st.container(border=True):
         render_section_title(
-            "⚙️ ROC Curve",
+            "ROC Curve",
             "Measures how well the model separates classes. Higher AUC = better separation."
         )
 

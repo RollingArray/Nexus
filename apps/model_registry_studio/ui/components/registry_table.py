@@ -82,7 +82,7 @@ def render_registry_table(
 
         render_section_title(
 
-            "⚙️ Registered Models",
+            "Registered Models",
 
             """
             Review available model versions,

@@ -39,7 +39,7 @@ from shared.ui.components.section_title import (
 # ============================================================
 
 @st.dialog(
-    "⚙️ Dataset Preview",
+    "Dataset Preview",
     width="large"
 )
 def render_dataset_preview():

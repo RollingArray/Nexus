@@ -215,7 +215,7 @@ def render_validation_screen():
         with st.container(border=True):    
             render_section_title(
 
-                "⚙️ Model Selection",
+                "Model Selection",
 
                 """
                 Select a registered model
@@ -274,7 +274,7 @@ def render_validation_screen():
         with st.container(border=True):
             render_section_title(
 
-                "⚙️ History",
+                "History",
 
                 """
                 Review previous
@@ -347,7 +347,7 @@ def render_validation_screen():
         with st.container(border=True):
 
             render_section_title(
-                "⚙️ Execute Validation",
+                "Execute Validation",
                 "Runs inference once and stores results for interactive threshold tuning."
             )
 
