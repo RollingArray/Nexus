@@ -245,9 +245,12 @@ def render_registry_table(
 
             if is_active:
 
-                cols[5].success(
-                    "🟢 Active"
-                )
+                with cols[5]:
+
+                    st.success(
+                        "Deployed",
+                        icon=MATERIAL_ICONS["deploy"]
+                    )
 
             else:
 

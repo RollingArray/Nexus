@@ -62,7 +62,7 @@ def render_prediction_roi(
                 "Review Time per Field (sec)",
                 min_value=5,
                 max_value=300,
-                value=120,
+                value=180,
                 step=5
             )
 
@@ -72,7 +72,7 @@ def render_prediction_roi(
                 "SME Hourly Rate ($)",
                 min_value=10,
                 max_value=250,
-                value=50,
+                value=75,
                 step=5
             )
 
@@ -88,7 +88,7 @@ def render_prediction_roi(
                 "Estimated Monthly Fields",
                 min_value=10000,
                 max_value=1000000,
-                value=100000,
+                value=20000,
                 step=10000
             )
 

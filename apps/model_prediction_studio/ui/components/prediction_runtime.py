@@ -24,7 +24,7 @@ def render_prediction_runtime(
     with st.container(border=True):
 
         render_section_title(
-            "🟢 Active Deployment",
+            "Active Deployment",
             "Current production AI configuration."
         )
 

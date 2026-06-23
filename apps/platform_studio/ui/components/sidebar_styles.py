@@ -13,7 +13,7 @@ def inject_sidebar_styles():
 
         section[data-testid="stSidebar"] {
 
-            background-color: #111827;
+            background-color: #0d1116;
 
             border-right: 1px solid #262730;
         }

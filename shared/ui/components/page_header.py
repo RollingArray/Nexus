@@ -39,7 +39,7 @@ def render_page_header(
             border-radius: 5px;
         }
         .dl-page-header-icon-container {
-            background-color: #1F2937;
+            border-right: 2px solid #1F2937;
             border-radius: 10px;
             display: flex;
             justify-content: center;

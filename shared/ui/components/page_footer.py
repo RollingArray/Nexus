@@ -20,7 +20,7 @@ def render_page_footer():
             position: sticky;
             bottom: 0;
             z-index: 999;
-            background-color: #111827;
+            background-color: #0d1116;
             border: 1px solid #262730;
             border-radius: 10px;
             padding: 0.75rem;
