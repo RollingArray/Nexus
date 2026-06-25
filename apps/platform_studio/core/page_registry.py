@@ -51,6 +51,14 @@ from apps.activity_studio.ui.activity_screen import (
 )
 
 # ============================================================
+# DOCUMENTATION
+# ============================================================
+
+from apps.documentation_studio.ui.documentation_screen import (
+    render_documentation_screen
+)
+
+# ============================================================
 # PAGE REGISTRY
 # ============================================================
 
@@ -143,8 +151,8 @@ PAGES = {
         "section":
             "utility",
 
-        #"renderer":
-            #render_docs_screen
+        "renderer":
+            render_documentation_screen
     },
     
 }

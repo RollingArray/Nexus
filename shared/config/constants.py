@@ -29,6 +29,34 @@ ICONS_DIR = os.path.join(
     "icons"
 )
 
+# ============================================================
+# DOCUMENTATION
+# ============================================================
+
+DOCS_DIR = os.path.join(
+    PROJECT_ROOT,
+    "docs"
+)
+
+ROLES_DOCS_DIR = os.path.join(
+    DOCS_DIR,
+    "roles"
+)
+
+WORKFLOW_DOCS_DIR = os.path.join(
+    DOCS_DIR,
+    "workflow"
+)
+
+STUDIOS_DOCS_DIR = os.path.join(
+    DOCS_DIR,
+    "studios"
+)
+
+RELEASE_NOTES_DOCS_DIR = os.path.join(
+    DOCS_DIR,
+    "release_notes"
+)
 
 # ============================================================
 # APP METADATA
@@ -436,4 +464,43 @@ DIALOG_MODEL_PROMOTE = (
 
 DIALOG_MODEL_TAGS = (
     "model_tags"
+)
+
+# ============================================================
+# DOCUMENTATIONS
+# ============================================================
+
+# ============================================================
+# DOCUMENT FILES
+# ============================================================
+
+GETTING_STARTED_DOC = os.path.join(
+    DOCS_DIR,
+    "getting_started.md"
+)
+
+WORKFLOW_DOCS = os.path.join(
+    WORKFLOW_DOCS_DIR,
+    "end_to_end_workflow.md"
+)
+
+FAQ_DOC = os.path.join(
+    DOCS_DIR,
+    "faq.md"
+)
+
+DOCUMENTATION_VERSION = "1.0.0"
+
+# ============================================================
+# RELEASE NOTES
+# ============================================================
+
+RELEASE_NOTES_DIR = os.path.join(
+    DOCS_DIR,
+    "release_notes"
+)
+
+RELEASE_NOTES_VERSIONS_DIR = os.path.join(
+    RELEASE_NOTES_DIR,
+    "versions"
 )
