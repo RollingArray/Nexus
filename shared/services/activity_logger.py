@@ -24,6 +24,7 @@ from shared.config.storage import (
 from shared.config.constants import (
     ACTIVITY_LOG_PATH
 )
+from shared.services.user_context_service import UserContextService
 
 
 # ============================================================
@@ -53,6 +54,16 @@ def log_activity(
         metadata or {}
     )
 
+    user = (
+        UserContextService()
+        .get_current_user()
+    )
+
+    user_id = None
+    if user:
+        user_id = user.user_id 
+    else: "SYSTEM"
+
     activities.append({
 
         "event_id":
@@ -75,8 +86,7 @@ def log_activity(
         "message":
             message,
 
-        "user":
-            user,
+        "user": user_id,
 
         "metadata":
             metadata

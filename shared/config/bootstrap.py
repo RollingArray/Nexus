@@ -16,14 +16,16 @@ FOLDERS = [
     "storage/metadata",
     "storage/models",
     "storage/datasets",
-    "storage/validation_runs"
+    "storage/validation_runs",
+    "storage/users",
 ]
 
 FILES = {
     "storage/metadata/datasets.json": [],
     "storage/metadata/models.json": [],
     "storage/metadata/activity_log.json": [],
-    "storage/metadata/tags.json": []
+    "storage/metadata/tags.json": [],
+    "storage/users/users.json": []
 }
 
 

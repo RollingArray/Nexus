@@ -25,6 +25,14 @@ from apps.platform_studio.core.navigation import (
     render_selected_page
 )
 
+from shared.services.user_context_service import (
+    UserContextService
+)
+
+from apps.user_studio.ui.user_screen import (
+    render_user_screen
+)
+
 # ============================================================
 # PAGE CONFIG
 # ============================================================
@@ -35,13 +43,30 @@ st.set_page_config(
     layout="wide"
 )
 
+
 # ============================================================
 # MAIN
 # ============================================================
 
 def main():
 
-    selected_page = render_navigation()
+    user_service = (
+        UserContextService()
+    )
+
+    user = (
+        user_service.resolve_current_user()
+    )
+
+    if user is None:
+
+        render_user_screen()
+
+        return
+
+    selected_page = (
+        render_navigation()
+    )
 
     render_selected_page(
         selected_page

@@ -21,6 +21,10 @@ import streamlit as st
 from shared.config.constants import (
     MATERIAL_ICONS
 )
+from shared.services.user_repository import (
+    UserRepository
+)
+
 
 
 # ============================================================
@@ -40,9 +44,37 @@ def render_activity_table(
 
         return
 
+    # ========================================================
+    # USER LOOKUP
+    # ========================================================
+
+    user_repository = (
+        UserRepository()
+    )
+    
+    users = (
+        user_repository
+            .get_display_name_lookup()
+    )
+
+    # ========================================================
+    # TABLE DATA
+    # ========================================================
+
     rows = []
 
     for activity in activities:
+
+        user_id = activity.get(
+            "user"
+        )
+
+        display_name = users.get(
+
+            user_id,
+
+            "System"
+        )
 
         rows.append({
 
@@ -50,12 +82,9 @@ def render_activity_table(
                 activity[
                     "timestamp"
                 ],
-            
+
             "User":
-                activity.get(
-                    "user",
-                    "system"
-                ),
+                display_name,
 
             "Event":
                 activity[
@@ -78,9 +107,15 @@ def render_activity_table(
                 ]
         })
 
+    # ========================================================
+    # TABLE
+    # ========================================================
+
     st.dataframe(
 
-        pd.DataFrame(rows),
+        pd.DataFrame(
+            rows
+        ),
 
         use_container_width=True,
 

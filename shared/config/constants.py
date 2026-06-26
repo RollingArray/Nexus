@@ -29,6 +29,20 @@ ICONS_DIR = os.path.join(
     "icons"
 )
 
+BG_DIR = os.path.join(
+    ASSETS_DIR,
+    "bg"
+)
+
+# ============================================================
+# USER
+# ============================================================
+USERS_DIR = os.path.join(
+    PROJECT_ROOT,
+    "storage",
+    "users"
+)
+
 # ============================================================
 # DOCUMENTATION
 # ============================================================
@@ -435,6 +449,7 @@ DATASET_METADATA_PATH = "storage/metadata/datasets.json"
 MODEL_METADATA_PATH = "storage/metadata/models.json"
 ACTIVITY_LOG_PATH = "storage/metadata/activity_log.json"
 TAG_CATALOG_PATH = "storage/metadata/tags.json"
+USERS_PATH = "storage/users/users.json"
 DATASET_STORAGE_PATH = "storage/datasets/"
 MODEL_STORAGE_PATH = "storage/models/"
 VALIDATION_RUNS_PATH = "storage/validation_runs"
@@ -503,4 +518,28 @@ RELEASE_NOTES_DIR = os.path.join(
 RELEASE_NOTES_VERSIONS_DIR = os.path.join(
     RELEASE_NOTES_DIR,
     "versions"
+)
+
+# ============================================================
+# USER
+# ============================================================
+
+USER_ID_PREFIX = (
+    "USR"
+)
+
+USER_ID_PADDING = (
+    6
+)
+
+# ============================================================
+# SESSION
+# ============================================================
+
+SESSION_ID_PREFIX = (
+    "SES"
+)
+
+SESSION_ID_PADDING = (
+    6
 )
