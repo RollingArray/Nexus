@@ -15,6 +15,9 @@ import re
 
 from datetime import datetime
 
+from shared.utils.version_utils import (
+    format_filename_version
+)
 
 # ============================================================
 # SANITIZE NAME
@@ -40,25 +43,37 @@ def sanitize_dataset_name(
     )
 
 
+
+
 # ============================================================
-# VERSIONED FILENAME
+# GENERATE VERSIONED FILENAME
 # ============================================================
 
 def generate_versioned_filename(
-    dataset_name
+
+    dataset_type,
+
+    version
+
 ):
 
-    clean_name = (
-        sanitize_dataset_name(
-            dataset_name
-        )
+    filename_version = format_filename_version(
+
+        version
     )
 
-    timestamp = datetime.now().strftime(
-        "%Y-%m-%d_%H-%M-%S"
+    dataset_name = (
+
+        dataset_type
+
+        .lower()
+
+        .replace(" ", "_")
     )
 
     return (
-        f"{clean_name}"
-        f"__v{timestamp}.xlsx"
+
+        f"{dataset_name}"
+
+        f"__v{filename_version}.xlsx"
     )

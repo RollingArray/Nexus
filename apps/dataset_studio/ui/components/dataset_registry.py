@@ -69,6 +69,9 @@ from shared.config.constants import (
 
     MATERIAL_ICONS
 )
+from shared.utils.datetime_utils import (
+    format_local_datetime
+)
 
 # ============================================================
 # REGISTRY TABLE
@@ -188,7 +191,7 @@ def render_dataset_registry():
             )
 
             c4.write(
-                row["created_at"]
+                format_local_datetime(row["created_at"])
             )
 
             # ============================================

@@ -16,12 +16,17 @@ Responsibilities:
 """
 
 from datetime import datetime
+import uuid
+
+from shared.utils.version_utils import format_display_version
 
 # ============================================================
 # CREATE DATASET RECORD
 # ============================================================
 
 def create_dataset_record(
+
+    artifact,
 
     dataset_type,
 
@@ -32,20 +37,22 @@ def create_dataset_record(
     row_count
 ):
 
-    version = datetime.now().strftime(
-        "%Y-%m-%d %H:%M"
+    dataset_id = str(
+        uuid.uuid4()
+    )
+
+    version = (
+        artifact.version
     )
 
     display_name = (
-        f"{dataset_type}"
-        f" (v{version})"
+        f"{dataset_type} "
+
+        f"({format_display_version(artifact.version)})"
     )
 
-    dataset_id = (
-        "dataset_"
-        + datetime.now().strftime(
-            "%Y%m%d%H%M%S"
-        )
+    created_at = (
+        artifact.created_at
     )
 
     return {
@@ -78,7 +85,7 @@ def create_dataset_record(
             display_name,
 
         "created_at":
-            datetime.now().isoformat(),
+            created_at,
         
         "tags":
             [],

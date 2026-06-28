@@ -20,6 +20,7 @@ import streamlit as st
 from shared.config.constants import (
     MATERIAL_ICONS
 )
+from shared.utils.datetime_utils import format_local_datetime
 
 # ============================================================
 # ACTIVITY METADATA DETAILS
@@ -45,7 +46,7 @@ def render_activity_details(
 
         label = (
 
-            f"{activity['timestamp']} | "
+            f"{format_local_datetime(activity['timestamp'])} | "
 
             f"{activity['event_type']} | "
 

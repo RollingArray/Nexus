@@ -25,7 +25,9 @@ from shared.config.constants import (
     ACTIVITY_LOG_PATH
 )
 from shared.services.user_context_service import UserContextService
-
+from shared.utils.datetime_utils import (
+    utc_timestamp
+)
 
 # ============================================================
 # LOG ACTIVITY
@@ -72,7 +74,7 @@ def log_activity(
             ),
             
         "timestamp":
-            datetime.now().isoformat(),
+            utc_timestamp(),
 
         "event_type":
             event_type,

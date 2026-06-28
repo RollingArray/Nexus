@@ -21,6 +21,7 @@ import streamlit as st
 from shared.config.constants import (
     MATERIAL_ICONS
 )
+from shared.utils.datetime_utils import format_local_datetime
 
 # ============================================================
 # ACTIVITY TABLE
@@ -61,9 +62,11 @@ def render_activity_table(
         rows.append({
 
             "Timestamp":
-                activity[
-                    "timestamp"
-                ],
+                format_local_datetime(
+                    activity[
+                        "timestamp"
+                    ]
+                ),
 
             "User":
                 display_name,

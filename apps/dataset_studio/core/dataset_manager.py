@@ -42,6 +42,9 @@ from apps.dataset_studio.core.dataset_metadata import (
 from shared.services.activity_logger import (
     log_activity
 )
+from shared.utils.version_utils import (
+    create_artifact_version
+)
 
 # ============================================================
 # REGISTER DATASET
@@ -64,8 +67,13 @@ def register_dataset(
     # FILE NAMING
     # ========================================================
 
+    artifact = create_artifact_version()
+
     filename = generate_versioned_filename(
-        dataset_type
+
+        dataset_type,
+
+        artifact.version
     )
 
     path = os.path.join(
@@ -98,6 +106,8 @@ def register_dataset(
     # ========================================================
 
     record = create_dataset_record(
+
+        artifact=artifact,
 
         dataset_type=dataset_type,
 
