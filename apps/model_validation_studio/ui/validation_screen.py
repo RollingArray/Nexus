@@ -112,6 +112,14 @@ from apps.model_validation_studio.ui.components.validation_history import (
     render_validation_history_dialog
 )
 
+from shared.utils.confusion_matrix_utils import (
+
+    build_confusion_matrix_results,
+
+    show_confusion_matrix_results
+
+)
+
 # ============================================================
 # CONFIG
 # ============================================================
@@ -673,6 +681,30 @@ def render_validation_screen():
         )
 
         # ========================================================
+        # BUILD RESULTS
+        # ========================================================
+
+        results_df = (
+
+            build_confusion_matrix_results(
+
+                df=df_validation,
+
+                y_true=y_true,
+
+                preds=preds,
+
+                confidence=pos_probs,
+
+                positive_label=POS_LABEL,
+
+                negative_label=NEG_LABEL
+
+            )
+
+        )
+
+        # ========================================================
         # METRICS
         # ========================================================
 
@@ -812,7 +844,26 @@ def render_validation_screen():
         # CONFUSION MATRIX
         # ========================================================
 
-        render_confusion_matrix(cm)
+        selected_outcome = render_confusion_matrix(
+
+            cm,
+
+            interactive=True,
+
+            key="validation_cm"
+        )
+
+        # ========================================================
+        # CONFUSION MATRIX DETAILS
+        # ========================================================
+
+        show_confusion_matrix_results(
+
+            selected_outcome,
+
+            results_df
+        )
+                
         # ========================================================
         # SAVE THRESHOLD
         # ========================================================
