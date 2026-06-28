@@ -159,7 +159,7 @@ def render_dataset_tag_manager():
         selection_mode="multi"
     )
 
-    new_tag = st.text_input(
+    new_tags = st.text_input(
 
         "Add New Tag",
 
@@ -191,21 +191,21 @@ def render_dataset_tag_manager():
             # Add newly created tag to catalog
             # ------------------------------------
 
-            if new_tag:
+            if new_tags:
 
                 add_tag(
-                    new_tag
+                    new_tags
                 )
 
                 if (
 
-                    new_tag
+                    new_tags
                     not in selected_tags
 
                 ):
 
                     selected_tags.append(
-                        new_tag
+                        new_tags
                     )
 
             # ------------------------------------

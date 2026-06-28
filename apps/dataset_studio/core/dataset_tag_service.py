@@ -23,6 +23,8 @@ from shared.config.storage import (
     save_json
 )
 
+from shared.utils.tag_utils import log_tag_activity
+
 # ============================================================
 # UPDATE DATASET TAGS
 # ============================================================
@@ -40,22 +42,83 @@ def update_dataset_tags(
 
     for dataset in metadata:
 
-        if (
+        if dataset["dataset_id"] != dataset_id:
 
-            dataset["dataset_id"]
-            == dataset_id
+            continue
 
-        ):
+        # ====================================================
+        # EXISTING TAGS
+        # ====================================================
 
-            dataset["tags"] = (
-                sorted(
-                    list(
-                        set(tags)
-                    )
-                )
+        existing_tags = dataset.get(
+
+            "tags",
+
+            []
+        )
+
+        # ====================================================
+        # UPDATE TAGS
+        # ====================================================
+
+        dataset["tags"] = sorted(
+
+            tags
+        )
+
+        # ====================================================
+        # ACTIVITY
+        # ====================================================
+
+        added_tags = [
+
+            tag
+
+            for tag in tags
+
+            if tag not in existing_tags
+        ]
+
+        removed_tags = [
+
+            tag
+
+            for tag in existing_tags
+
+            if tag not in tags
+        ]
+
+        if added_tags:
+
+            log_tag_activity(
+
+                action="added",
+
+                entity_type="dataset",
+
+                entity_id=dataset_id,
+
+                entity_name=dataset["display_name"],
+
+                tags=added_tags
             )
 
-            break
+        if removed_tags:
+
+            log_tag_activity(
+
+                action="removed",
+
+                entity_type="dataset",
+
+                entity_id=dataset_id,
+
+                entity_name=dataset["display_name"],
+
+                tags=removed_tags
+            )
+
+        break
 
     save_json(
 
