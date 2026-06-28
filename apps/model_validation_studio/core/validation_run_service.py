@@ -30,6 +30,7 @@ from shared.domain.models.validation_run_model import (
 from shared.domain.enums.validation_run_type_enum import (
     ValidationRunTypeEnum
 )
+from shared.utils.datetime_utils import utc_timestamp
 
 # ============================================================
 # SAVE VALIDATION RUN
@@ -82,8 +83,7 @@ def create_validation_run(
             parent_run_id,
 
         timestamp=
-            datetime.utcnow()
-            .isoformat(),
+            utc_timestamp(), 
 
         model_id=
             metadata["model_id"],

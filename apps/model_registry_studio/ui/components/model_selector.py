@@ -57,8 +57,18 @@ def render_model_selector(
         # ====================================================
 
         model_options = (
-            df["model_id"]
+            df["pipeline"]
             .tolist()
+        )
+
+        model_lookup = dict(
+
+            zip(
+
+                df["pipeline"],
+
+                df["model_id"]
+            )
         )
 
         # ====================================================
@@ -66,8 +76,12 @@ def render_model_selector(
         # ====================================================
 
         def get_model_path(
-            model_id
+            pipeline
         ):
+
+            model_id = model_lookup[
+                pipeline
+            ]
 
             return (
                 df[

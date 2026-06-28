@@ -43,6 +43,9 @@ from shared.ui.components.section_title import (
 from shared.ui.components.tag_pills import (
     render_tag_pills
 )
+from shared.utils.datetime_utils import (
+    format_local_datetime
+)
 
 
 # ============================================================
@@ -116,34 +119,30 @@ def render_registry_table(
         # ====================================================
 
         header = st.columns(
-            [4, 3, 3, 2, 2, 2, 2]
+            [3, 3, 2, 2, 2, 2]
         )
 
         header[0].markdown(
-            "**Model ID**"
+            "**Model Pipeline**"
         )
 
         header[1].markdown(
-            "**Pipeline**"
-        )
-
-        header[2].markdown(
             "**Tags**"
         )
 
-        header[3].markdown(
+        header[2].markdown(
             "**Accuracy**"
         )
 
-        header[4].markdown(
+        header[3].markdown(
             "**Created**"
         )
 
-        header[5].markdown(
+        header[4].markdown(
             "**Deployment**"
         )
 
-        header[6].markdown(
+        header[5].markdown(
             "**Actions**"
         )
 
@@ -156,27 +155,14 @@ def render_registry_table(
         for idx, row in df.iterrows():
 
             cols = st.columns(
-                [4, 3, 3, 2, 2, 2, 2]
-            )
-
-            # ====================================================
-            # MODEL ID
-            # ====================================================
-
-            cols[0].markdown(
-                f"""
-                <span style='font-size:13px'>
-                {row['model_id']}
-                </span>
-                """,
-                unsafe_allow_html=True
+                [3, 3, 2, 2, 2, 2]
             )
 
             # ====================================================
             # PIPELINE
             # ====================================================
 
-            cols[1].markdown(
+            cols[0].markdown(
                 f"""
                 <span style='font-size:13px'>
                 {row['pipeline']}
@@ -196,7 +182,7 @@ def render_registry_table(
 
             if tags:
 
-                with cols[2]:
+                with cols[1]:
 
                     render_tag_pills(
                         tags
@@ -204,7 +190,7 @@ def render_registry_table(
 
             else:
 
-                cols[2].caption(
+                cols[1].caption(
                     "No Tags Found"
                 )
 
@@ -212,7 +198,7 @@ def render_registry_table(
             # ACCURACY
             # ====================================================
 
-            cols[3].markdown(
+            cols[2].markdown(
                 f"""
                 <span style='font-size:13px'>
                 {row['accuracy'] * 100:.2f}%
@@ -225,10 +211,14 @@ def render_registry_table(
             # CREATED DATE
             # ====================================================
 
-            cols[4].markdown(
+            cols[3].markdown(
                 f"""
                 <span style='font-size:13px'>
-                {row['created_at']}
+                {
+                    format_local_datetime(
+                        row['created_at']
+                    )
+                }
                 </span>
                 """,
                 unsafe_allow_html=True
@@ -245,7 +235,7 @@ def render_registry_table(
 
             if is_active:
 
-                with cols[5]:
+                with cols[4]:
 
                     st.success(
                         "Deployed",
@@ -254,7 +244,7 @@ def render_registry_table(
 
             else:
 
-                if cols[5].button(
+                if cols[4].button(
 
                     "Promote",
 
@@ -283,7 +273,7 @@ def render_registry_table(
             # ACTIONS
             # ====================================================
 
-            if cols[6].button(
+            if cols[5].button(
 
                 "Tags",
 

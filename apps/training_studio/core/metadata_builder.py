@@ -56,6 +56,8 @@ def build_model_metadata(
 
     algorithm,
 
+    version,
+
     timestamp,
 
     model,
@@ -395,6 +397,9 @@ def build_model_metadata(
             algorithm,
 
         "tags": [],
+
+        "version": 
+            version,
 
         "created_at": 
             timestamp,

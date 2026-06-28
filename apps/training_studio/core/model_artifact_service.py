@@ -21,6 +21,7 @@ Responsibilities:
 """
 
 import os
+import uuid
 import joblib
 
 from datetime import datetime
@@ -54,6 +55,7 @@ from apps.training_studio.config.model_catalog import (
 from shared.services.activity_logger import (
     log_activity
 )
+from shared.utils.version_utils import create_artifact_version, format_filename_version
 
 # ============================================================
 # SAVE TRAINED MODEL
@@ -74,20 +76,25 @@ def save_trained_model(
     dataset_info
 ):
 
+    artifact = create_artifact_version()
+    
     os.makedirs(
         MODEL_STORAGE_PATH,
         exist_ok=True
     )
 
-    timestamp = (
-        datetime.now()
-        .strftime("%Y-%m-%d_%H-%M-%S")
-    )
 
     catalog_entry = (
         MODEL_CATALOG[
             model_key
         ]
+    )
+
+    display_name = (
+
+        f"{catalog_entry['display_name']} "
+
+        f"(v{artifact.version})"
     )
 
     algo_short = (
@@ -96,13 +103,24 @@ def save_trained_model(
         ]
     )
 
-    model_id = (
-        f"model_{algo_short}_{timestamp}"
+    model_id = str(
+        uuid.uuid4()
+    )
+
+    folder_name = (
+
+        f"model_{algo_short}"
+
+        f"__v"
+
+        f"{format_filename_version(artifact.version)}"
     )
 
     model_dir = os.path.join(
+
         MODEL_STORAGE_PATH,
-        model_id
+
+        folder_name
     )
 
     os.makedirs(
@@ -175,15 +193,15 @@ def save_trained_model(
 
             model_key=model_key,
 
-            pipeline=catalog_entry[
-                "display_name"
-            ],
+            pipeline=display_name,
 
             algorithm=catalog_entry[
                 "algorithm"
             ],
 
-            timestamp=timestamp,
+            version=artifact.version,
+
+            timestamp=artifact.created_at,
 
             model=model,
 
@@ -219,9 +237,7 @@ def save_trained_model(
             model_key,
 
         "pipeline":
-            catalog_entry[
-                "display_name"
-            ],
+            display_name,
 
         "accuracy":
             metadata["metrics"][
@@ -239,7 +255,7 @@ def save_trained_model(
             ],
 
         "created_at":
-            timestamp,
+            artifact.created_at,
 
         "path":
             model_dir,
@@ -307,9 +323,7 @@ def save_trained_model(
                 model_key,
 
             "pipeline":
-                catalog_entry[
-                    "display_name"
-                ],
+                display_name,
 
             "accuracy":
                 metadata[

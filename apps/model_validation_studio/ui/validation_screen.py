@@ -203,7 +203,7 @@ def render_validation_screen():
     for _, row in df_registry.iterrows():
 
         model_display_map[
-            f"{row['model_id']} | {row['pipeline']}"
+            f"{row['pipeline']}"
         ] = row["model_id"]
 
     # ========================================================

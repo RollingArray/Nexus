@@ -81,7 +81,7 @@ APP_NAME = (
 )
 
 APP_DESCRIPTION = (
-    "Enterprise AI Data Classification Platform"
+    "Cognitive Data Classification Suit"
 )
 
 APP_VERSION = (

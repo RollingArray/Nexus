@@ -107,6 +107,8 @@ def render_prediction_screen():
 
         pipeline=artifacts["metadata"]["pipeline"],
 
+        version=artifacts["metadata"]["version"],
+
         accuracy=artifacts["metadata"]["metrics"]["accuracy"],
 
         threshold=artifacts["threshold"],

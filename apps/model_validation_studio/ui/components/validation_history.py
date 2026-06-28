@@ -27,6 +27,9 @@ from shared.ui.components.section_title import (
     render_section_title
 )
 
+from shared.utils.datetime_utils import (
+    format_local_datetime
+)
 
 @st.dialog(
     "Validation Run History",
@@ -64,6 +67,21 @@ def render_validation_history_dialog():
 
     df_display = df.copy()
 
+    # ========================================================
+    # FORMAT TIMESTAMP
+    # ========================================================
+
+    if "timestamp" in df_display.columns:
+
+        df_display["timestamp"] = (
+
+            df_display["timestamp"]
+
+            .apply(
+                format_local_datetime
+            )
+        )
+        
     # ========================================================
     # FRIENDLY COLUMN NAMES
     # ========================================================
