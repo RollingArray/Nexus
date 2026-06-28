@@ -21,11 +21,6 @@ import streamlit as st
 from shared.config.constants import (
     MATERIAL_ICONS
 )
-from shared.services.user_repository import (
-    UserRepository
-)
-
-
 
 # ============================================================
 # ACTIVITY TABLE
@@ -45,19 +40,6 @@ def render_activity_table(
         return
 
     # ========================================================
-    # USER LOOKUP
-    # ========================================================
-
-    user_repository = (
-        UserRepository()
-    )
-    
-    users = (
-        user_repository
-            .get_display_name_lookup()
-    )
-
-    # ========================================================
     # TABLE DATA
     # ========================================================
 
@@ -69,11 +51,11 @@ def render_activity_table(
             "user"
         )
 
-        display_name = users.get(
+        display_name = activity.get(
 
-            user_id,
+            "user",
 
-            "System"
+            "SYSTEM"
         )
 
         rows.append({

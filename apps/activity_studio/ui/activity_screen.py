@@ -153,7 +153,7 @@ def render_activity_screen():
 
             activity.get(
                 "user",
-                "system"
+                "SYSTEM"
             )
 
             for activity
