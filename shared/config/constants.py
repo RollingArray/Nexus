@@ -524,6 +524,10 @@ RELEASE_NOTES_VERSIONS_DIR = os.path.join(
 # USER
 # ============================================================
 
+SYSTEM_USER_ID = "USR_0001"
+
+SYSTEM_USER_NAME = "SYSTEM"
+
 USER_ID_PREFIX = (
     "USR"
 )

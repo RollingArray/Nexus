@@ -19,7 +19,11 @@ import os
 
 from dataclasses import asdict
 
+from datetime import datetime
+
 from shared.config.constants import (
+    SYSTEM_USER_ID,
+    SYSTEM_USER_NAME,
     USERS_DIR,
     USERS_PATH
 )
@@ -42,22 +46,77 @@ class UserRepository:
             exist_ok=True
         )
 
+        self._initialize_repository()
+
+    # ========================================================
+    # INITIALIZE REPOSITORY
+    # ========================================================
+
+    def _initialize_repository(
+        self
+    ):
+
         if not os.path.exists(
             USERS_PATH
         ):
 
             with open(
+
                 USERS_PATH,
+
                 "w",
+
                 encoding="utf-8"
+
             ) as file:
 
                 json.dump(
+
                     [],
+
                     file,
+
                     indent=4
                 )
 
+        users = self._read()
+
+        if any(
+
+            user.user_id == "USR_0001"
+
+            for user in users
+
+        ):
+
+            return
+
+        users.append(
+
+            UserModel(
+
+                user_id=
+                    SYSTEM_USER_ID,
+
+                email=
+                    None,
+
+                display_name=
+                    SYSTEM_USER_NAME,
+
+                created_on=
+                    datetime.now(),
+
+                last_login=
+                    datetime.now()
+            )
+
+        )
+
+        self._write(
+            users
+        )
+        
     # ========================================================
     # GET ALL USERS
     # ========================================================
