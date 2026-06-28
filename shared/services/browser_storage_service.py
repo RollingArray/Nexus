@@ -15,9 +15,13 @@ browser storage implementation
 from the application.
 """
 
+import streamlit as st
+
 from streamlit_local_storage import (
     LocalStorage
 )
+
+from shared.config.constants import USER_ID_KEY
 
 
 # ============================================================
@@ -35,15 +39,7 @@ class BrowserStorageService:
         self._storage = (
             LocalStorage()
         )
-
-    # ========================================================
-    # USER
-    # ========================================================
-
-    USER_ID_KEY = (
-        "datalense.user.id"
-    )
-
+        
     # ========================================================
     # GET USER ID
     # ========================================================
@@ -52,9 +48,11 @@ class BrowserStorageService:
         self
     ) -> str | None:
 
-        return self._storage.getItem(
-            self.USER_ID_KEY
+        user_id = self._storage.getItem(
+            USER_ID_KEY
         )
+
+        return user_id
 
     # ========================================================
     # SET USER ID
@@ -65,9 +63,9 @@ class BrowserStorageService:
         user_id: str
     ):
 
-        self._storage.setItem(
+        result = self._storage.setItem(
 
-            self.USER_ID_KEY,
+            USER_ID_KEY,
 
             user_id
         )
@@ -81,5 +79,5 @@ class BrowserStorageService:
     ):
 
         self._storage.deleteItem(
-            self.USER_ID_KEY
+            USER_ID_KEY
         )

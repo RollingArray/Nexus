@@ -1,5 +1,6 @@
 import streamlit as st
 
+from shared.services.browser_storage_service import BrowserStorageService
 from shared.services.user_context_service import (
     UserContextService
 )
@@ -18,6 +19,17 @@ def render_sidebar_user_profile(
         .get_current_user()
     )
 
+    # Save user_id to localstorage if not already available 
+    if user:
+
+        browser = BrowserStorageService()
+
+        if browser.get_user_id() != user.user_id:
+
+            browser.set_user_id(
+                user.user_id
+            )
+
     if not user:
 
         return
@@ -33,33 +45,22 @@ def render_sidebar_user_profile(
     )[:2]
 
     avatar_column, details_column = container.columns(
-        [1, 4]
+        [1, 3]
     )
 
     with avatar_column:
 
-        st.markdown(
-            f"""
-            <div style="
-                width:40px;
-                height:40px;
-                border-radius:50%;
-                background:#;
-                color:white;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                font-weight:bold;
-                font-size:16px;
-            ">
-                {initials}
-            </div>
-            """,
-            unsafe_allow_html=True
+        st.button(
+            initials, 
+            disabled=True
         )
 
     with details_column:
 
-        st.markdown( f"**{user.display_name}**" )
+        st.button( 
+            f"**{user.display_name}**" , 
+            disabled=True, 
+            use_container_width=True
+        )
 
     container.divider()

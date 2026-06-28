@@ -532,6 +532,10 @@ USER_ID_PREFIX = (
     "USR"
 )
 
+USER_ID_KEY = (
+    "datalense.user.id"
+)
+
 USER_ID_PADDING = (
     6
 )

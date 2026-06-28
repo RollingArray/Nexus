@@ -134,10 +134,6 @@ class UserContextService:
                 user
             )
 
-        self._browser_storage.set_user_id(
-            user.user_id
-        )
-
         self._session_service.start_session(
             user.user_id
         )
