@@ -262,6 +262,38 @@ pip install -r requirements.txt
 
 ---
 
+### Validate the Environment
+
+Before launching DataLense, verify that the development environment is correctly configured.
+
+```bash
+python scripts/validate_datalense_environment.py
+```
+The validation performs the following checks:
+
+- Python version
+- Installed package versions
+- Runtime dependencies
+- Required storage directories
+- Project bootstrap
+- DataLense startup readiness
+
+Expected result:
+
+```text
+ENVIRONMENT STATUS: PASSED
+
+DataLense deployment environment is ready.
+```
+
+### Start DataLense
+
+```bash
+streamlit run apps/platform_studio/app.py
+```
+
+---
+
 # 6. Platform Specific Dependencies
 
 ## macOS

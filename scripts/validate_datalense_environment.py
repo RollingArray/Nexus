@@ -12,35 +12,111 @@ python validate_datalense_environment.py
 """
 
 import sys
+import os
 import platform
 import importlib
+from importlib.metadata import (
+    version,
+    PackageNotFoundError
+)
+
+# ============================================================
+# PROJECT PATH
+# ============================================================
+
+CURRENT_DIR = os.path.dirname(
+    os.path.abspath(__file__)
+)
+
+PROJECT_ROOT = os.path.abspath(
+    os.path.join(
+        CURRENT_DIR,
+        ".."
+    )
+)
+
+if PROJECT_ROOT not in sys.path:
+
+    sys.path.insert(
+        0,
+        PROJECT_ROOT
+    )
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-REQUIRED_PACKAGES = {
+# ============================================================
+# LOAD REQUIREMENTS
+# ============================================================
 
-    # UI
-    "streamlit": "1.46.1",
-    "plotly": "6.1.2",
+PACKAGE_IMPORTS = {
 
-    # Data
-    "pandas": "2.3.0",
-    "numpy": "1.26.4",
-    "openpyxl": "3.1.5",
-    "xlsxwriter": "3.2.5",
+    "scikit-learn":
+        "sklearn",
 
-    # ML
-    "sklearn": "1.7.0",
-    "joblib": "1.5.1",
-    "xgboost": "2.1.4",
+    "sentence-transformers":
+        "sentence_transformers",
 
-    # Embeddings
-    "torch": "2.2.2",
-    "transformers": "4.39.3",
-    "sentence_transformers": "2.6.1"
+    "streamlit-local-storage":
+        "streamlit_local_storage"
 }
+
+
+def load_requirements():
+
+    requirements = {}
+
+    requirements_path = os.path.join(
+        PROJECT_ROOT,
+        "requirements.txt"
+    )
+
+    with open(
+
+        requirements_path,
+
+        "r",
+
+        encoding="utf-8"
+
+    ) as file:
+
+        for line in file:
+
+            line = line.strip()
+
+            if (
+
+                not line
+
+                or line.startswith("#")
+
+            ):
+
+                continue
+
+            package, version = (
+                line.split("==")
+            )
+
+            import_name = (
+                PACKAGE_IMPORTS.get(
+                    package,
+                    package.replace("-", "_")
+                )
+            )
+
+            requirements[
+                import_name
+            ] = version
+
+    return requirements
+
+
+REQUIRED_PACKAGES = (
+    load_requirements()
+)
 
 failed = False
 
@@ -116,26 +192,132 @@ for package, expected_version in (
             package
         )
 
-        installed_version = getattr(
-            module,
-            "__version__",
-            "Unknown"
-        )
+        try:
 
-        print(
-            f"[PASS] "
-            f"{package:<25} "
-            f"{installed_version}"
-        )
+            installed_version = version(
+
+                package.replace(
+                    "_",
+                    "-"
+                )
+
+            )
+
+        except PackageNotFoundError:
+
+            installed_version = getattr(
+
+                module,
+
+                "__version__",
+
+                None
+            )
+
+        if installed_version is None:
+
+            print(
+
+                f"[WARN] "
+
+                f"{package:<30}"
+
+                "Version unavailable"
+
+            )
+
+            continue
+
+        if installed_version == expected_version:
+
+            print(
+
+                f"[PASS] "
+
+                f"{package:<30}"
+
+                f"{installed_version}"
+
+            )
+
+        else:
+
+            failed = True
+
+            print(
+
+                f"[FAIL] "
+
+                f"{package:<30}"
+
+                f"{installed_version}"
+
+                f" (Expected {expected_version})"
+
+            )
 
     except Exception as ex:
 
         failed = True
 
         print(
+
             f"[FAIL] "
-            f"{package:<25} "
+
+            f"{package:<30}"
+
             f"{str(ex)}"
+
+        )
+
+# ============================================================
+# DIRECTORY VALIDATION
+# ============================================================
+
+print("\n[Directory Validation]")
+
+directories = [
+
+    "assets",
+
+    "storage",
+
+    "storage/users",
+
+    "storage/datasets",
+
+    "storage/metadata",
+
+    "storage/models",
+
+    "storage/validation_runs",
+
+]
+
+for directory in directories:
+
+    if os.path.isdir(
+        directory
+    ):
+
+        print(
+
+            f"[PASS] "
+
+            f"{directory}"
+
+        )
+
+    else:
+
+        failed = True
+
+        print(
+
+            f"[FAIL] "
+
+            f"{directory}"
+
         )
 
 # ============================================================
@@ -240,19 +422,27 @@ except Exception as ex:
     )
 
 # ============================================================
-# DATALENSE IMPORT VALIDATION
+# PROJECT BOOTSTRAP VALIDATION
 # ============================================================
 
-print("\n[DataLense Validation]")
+print("\n[Project Bootstrap Validation]")
 
 try:
 
-    from apps.platform_studio.app import (
-        main
+    from shared.config.path_setup import (
+        setup_project_path
     )
 
+    from shared.config.bootstrap import (
+        bootstrap
+    )
+
+    setup_project_path()
+
+    bootstrap()
+
     print(
-        "[PASS] DataLense application imports successfully"
+        "[PASS] Project bootstrap completed successfully"
     )
 
 except Exception as ex:
@@ -260,8 +450,7 @@ except Exception as ex:
     failed = True
 
     print(
-        f"[FAIL] DataLense import: "
-        f"{ex}"
+        f"[FAIL] Project bootstrap: {ex}"
     )
 
 # ============================================================
