@@ -415,17 +415,24 @@ def render_validation_screen():
                 # VALIDATE LABEL COLUMN
                 # ====================================================
 
-                target_values = set(
+                target_values = sorted(
 
-                    df_validation[
-                        target_col
-                    ]
+                    set(
 
-                    .dropna()
+                        df_validation[
+                            target_col
+                        ]
 
-                    .astype(str)
+                        .dropna()
 
-                    .unique()
+                        .astype(str)
+
+                        .str.strip()
+
+                        .unique()
+
+                    )
+
                 )
 
                 expected_labels = {
@@ -435,19 +442,33 @@ def render_validation_screen():
                     NEG_LABEL
                 }
 
-                if not target_values.intersection(
-                    expected_labels
-                ):
+                invalid_labels = [
+
+                    label
+
+                    for label in target_values
+
+                    if label not in expected_labels
+
+                ]
+
+                if invalid_labels:
 
                     st.error(
 
                         f"""
-                        Selected label column '{target_col}'
-                        does not contain valid classification labels.
+                        The selected label column **'{target_col}'**
+                        contains unsupported classification labels.
 
-                        Expected values:
-                        {POS_LABEL} / {NEG_LABEL}
+                        **Detected labels:**
+                        {", ".join(target_values)}
+
+                        **Expected labels:**
+                        {POS_LABEL}, {NEG_LABEL}
+
+                        Please update the dataset and try again.
                         """,
+
                         icon=MATERIAL_ICONS["error"]
                     )
 
