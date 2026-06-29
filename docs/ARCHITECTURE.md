@@ -31,6 +31,12 @@ ADR-009 Activity Logging Architecture
 ADR-010 Dialog Framework
 ADR-011 Model Explainability Strategy
 ADR-012 Python Runtime Standardization
+ADR-013: Semantic Embedding Classification Architecture
+ADR-014: Feature Type Abstraction Strategy
+ADR-015: Artifact Identity & Versioning
+ADR-016: User Session & Identity Management
+ADR-017: Artifact Lifecycle Architecture
+ADR-018: UTC Time Management Strategy
 ```
 
 New architectural decisions should be documented as ADRs before implementation whenever practical.
