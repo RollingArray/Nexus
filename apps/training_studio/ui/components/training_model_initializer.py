@@ -12,6 +12,8 @@ new training workflow or initialize
 configuration from an existing model.
 """
 
+import os
+
 import streamlit as st
 
 from apps.model_registry_studio.core.registry_service import (
@@ -87,38 +89,80 @@ def render_training_model_initializer():
 
             return None
 
-        model_options = {
+        # ====================================================
+        # MODEL LOOKUP
+        # ====================================================
 
-            model["model_id"]: model
+        model_lookup = {
+
+            model["pipeline"]: model
 
             for model in registry
         }
 
-        selected_model = st.selectbox(
+        selected_pipeline = st.selectbox(
 
             "Base Model",
 
             options=list(
-                model_options.keys()
+                model_lookup.keys()
             )
         )
 
-        config = (
+        selected_model = model_lookup[
+            selected_pipeline
+        ]
 
-            load_model_configuration(
-                selected_model
-            )
+        st.caption("selected_model")
+        st.caption(selected_model)
+
+        st.caption("selected_model path")
+        st.caption(selected_model['path'])
+
+        metadata_path = os.path.join(
+
+            selected_model["path"],
+
+            "metadata.json"
         )
+
+        st.caption("Metadata")
+        st.caption(metadata_path)
+
+        st.caption("Exists")
+        st.caption(os.path.exists(metadata_path))
+
+        st.caption("Absolute")
+        st.caption(os.path.abspath(metadata_path))
+
+        config = load_model_configuration(
+
+            selected_model["path"]
+        )
+
+        st.caption("Config")
+        st.caption(config)
+
+        if not config:
+
+            st.error(
+
+                "Unable to load the selected model configuration.",
+
+                icon=MATERIAL_ICONS["error"]
+            )
+
+            return None
 
         config["source_model_id"] = (
-            selected_model
+            selected_model["model_id"]
         )
 
-        if config:
+        st.success(
 
-            st.success(
-                f"Loaded {selected_model}",
-                icon=MATERIAL_ICONS["success"]
-            )
+            f"Loaded {selected_pipeline}",
+
+            icon=MATERIAL_ICONS["success"]
+        )
 
         return config

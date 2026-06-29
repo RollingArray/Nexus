@@ -14,10 +14,7 @@ during model retraining.
 
 import json
 import os
-
-from shared.config.constants import (
-    MODEL_STORAGE_PATH
-)
+import streamlit as st
 
 
 # ============================================================
@@ -25,14 +22,12 @@ from shared.config.constants import (
 # ============================================================
 
 def load_model_configuration(
-    model_id
+    model_path
 ):
 
     metadata_path = os.path.join(
 
-        MODEL_STORAGE_PATH,
-
-        model_id,
+        model_path,
 
         "metadata.json"
     )
@@ -43,50 +38,47 @@ def load_model_configuration(
 
         return None
 
+    st.caption("Opening metadata...")
+
     with open(
         metadata_path,
         "r"
     ) as f:
 
-        metadata = json.load(
-            f
-        )
+        metadata = json.load(f)
 
-    return {
+    st.caption("Metadata loaded")
+
+    st.json(metadata)
+
+    st.caption("Building configuration...")
+
+    config = {
 
         "model_id":
             metadata["model_id"],
 
         "parent_model_id":
-            metadata.get(
-                "parent_model_id"
-            ),
-            
+            metadata.get("parent_model_id"),
+
         "model_key":
-            metadata.get(
-                "model_key"
-            ),
+            metadata.get("model_key"),
 
         "pipeline":
-            metadata.get(
-                "pipeline"
-            ),
+            metadata.get("pipeline"),
 
         "metrics":
-            metadata.get(
-                "metrics",
-                {}
-            ),
+            metadata.get("metrics", {}),
 
         "model_params":
-            metadata.get(
-                "model_params",
-                {}
-            ),
+            metadata.get("model_params", {}),
 
         "vectorizer_params":
-            metadata.get(
-                "vectorizer_params",
-                {}
-            )
+            metadata.get("vectorizer_params", {})
     }
+
+    st.caption("Returning configuration")
+
+    st.json(config)
+
+    return config

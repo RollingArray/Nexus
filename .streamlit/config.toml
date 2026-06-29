@@ -1,11 +1,12 @@
 [theme]
+base = "dark"
 
 primaryColor="#CE1126"
-
 backgroundColor="#111111"
-
 secondaryBackgroundColor="#1E1E1E"
-
 textColor="#FFFFFF"
-
 font="sans serif"
+
+[server]
+runOnSave = true
+fileWatcherType = "watchdog"
