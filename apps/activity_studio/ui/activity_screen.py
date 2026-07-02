@@ -46,6 +46,9 @@ from apps.activity_studio.ui.components.activity_details import (
 
 def render_activity_screen():
 
+    # ========================================================
+    # PAGE HEADER
+    # ========================================================
     render_page_header(
 
         title="Activity Log",
@@ -254,4 +257,9 @@ def render_activity_screen():
         activities
     )
 
-    render_page_footer()
+    # ========================================================
+    # PAGE FOOTER
+    # ========================================================
+
+    if activities:
+        render_page_footer()

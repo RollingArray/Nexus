@@ -1,51 +1,67 @@
 import streamlit as st
 
-from shared.config.constants import (
-    APP_VERSION,
-    COPYRIGHT_TEXT,
-    APP_DESCRIPTION
-)
-
-
-# ============================================================
-# PAGE FOOTER
-# ============================================================
-
 def render_page_footer():
 
     st.markdown(
         """
         <style>
         .page-footer {
-            position: sticky;
+            position: fixed;
             bottom: 0;
             z-index: 999;
-            background-color: #0d1116;
-            border: 1px solid #262730;
-            border-radius: 10px;
-            padding: 0.75rem;
+            background-color: #b7a99a;
+            border-top: 2px solid #000;
+            padding: 12px 16px;
             margin-top: 1rem;
+            width: calc(100% - 256px);
+            left: 256px;
         }
 
-        .footer-text {
-            color: #9CA3AF;
-            text-align: center;
+        .footer-row {
+            display: flex;
+            width: 100%;
+            align-items: center;
+        }
+
+        .footer-left,
+        .footer-center,
+        .footer-right {
+            flex: 1;
+            color: #000;
             font-size: 0.85rem;
-            line-height: 1.5;
         }
 
+        .footer-left {
+            text-align: left;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
         </style>
         """,
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
     st.markdown(
-        f"<div class='page-footer'>"
-        f"<div class='footer-text'>"
-        f"{COPYRIGHT_TEXT}"
-        f"<br>"
-        f"{APP_DESCRIPTION} • Version {APP_VERSION}"
-        f"</div>"
-        f"</div>",
-        unsafe_allow_html=True
+        """
+        <div class="page-footer">
+            <div class="footer-row">
+                <div class="footer-left">
+                    US and Non-US Persons
+                </div>
+                <div class="footer-center">
+                    Technical Data/Information <b>Strictly Prohibited</b>
+                </div>
+                <div class="footer-right">
+                    US and Non-US Persons
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )

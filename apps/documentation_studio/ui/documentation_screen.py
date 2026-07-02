@@ -41,6 +41,10 @@ from shared.config.constants import (
 # UI COMPONENTS
 # ============================================================
 
+from shared.ui.components.page_footer import (
+    render_page_footer
+)
+
 from shared.ui.components.page_header import (
     render_page_header
 )
@@ -105,6 +109,9 @@ DOCUMENTATION_SECTION_RENDERERS = {
 
 def render_documentation_screen() -> None:
 
+    # ========================================================
+    # PAGE HEADER
+    # ========================================================
     render_page_header(
 
         title=
@@ -149,3 +156,9 @@ def render_documentation_screen() -> None:
         return
 
     renderer()
+
+    # ========================================================
+    # PAGE FOOTER
+    # ========================================================
+
+    render_page_footer()
