@@ -19,6 +19,7 @@ Responsibilities:
 """
 
 from shared.services.dialog_service import (
+    close_dialog,
     get_active_dialog
 )
 
@@ -66,30 +67,39 @@ def render_dialog_router():
         get_active_dialog()
     )
 
-    # ========================================================
-    # DATASET STUDIO
-    # ========================================================
+    if active_dialog is None:
 
-    if active_dialog == DIALOG_DATASET_PREVIEW:
+        return
 
-        render_dataset_preview()
+    try:
+        # ========================================================
+        # DATASET STUDIO
+        # ========================================================
 
-    elif active_dialog == DIALOG_DATASET_DELETE:
+        if active_dialog == DIALOG_DATASET_PREVIEW:
 
-        render_dataset_delete_confirmation()
+            render_dataset_preview()
 
-    elif active_dialog == DIALOG_DATASET_TAGS:
+        elif active_dialog == DIALOG_DATASET_DELETE:
 
-        render_dataset_tag_manager()
+            render_dataset_delete_confirmation()
 
-    # ========================================================
-    # MODEL REGISTRY STUDIO
-    # ========================================================
+        elif active_dialog == DIALOG_DATASET_TAGS:
 
-    elif active_dialog == DIALOG_MODEL_PROMOTE:
+            render_dataset_tag_manager()
 
-        render_model_promote_confirmation()
+        # ========================================================
+        # MODEL REGISTRY STUDIO
+        # ========================================================
 
-    elif active_dialog == DIALOG_MODEL_TAGS:
+        elif active_dialog == DIALOG_MODEL_PROMOTE:
 
-        render_model_tag_manager()
+            render_model_promote_confirmation()
+
+        elif active_dialog == DIALOG_MODEL_TAGS:
+
+            render_model_tag_manager()
+    
+    finally:
+
+        close_dialog()

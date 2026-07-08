@@ -113,35 +113,10 @@ def render_training_model_initializer():
             selected_pipeline
         ]
 
-        st.caption("selected_model")
-        st.caption(selected_model)
-
-        st.caption("selected_model path")
-        st.caption(selected_model['path'])
-
-        metadata_path = os.path.join(
-
-            selected_model["path"],
-
-            "metadata.json"
-        )
-
-        st.caption("Metadata")
-        st.caption(metadata_path)
-
-        st.caption("Exists")
-        st.caption(os.path.exists(metadata_path))
-
-        st.caption("Absolute")
-        st.caption(os.path.abspath(metadata_path))
-
         config = load_model_configuration(
 
             selected_model["path"]
         )
-
-        st.caption("Config")
-        st.caption(config)
 
         if not config:
 

@@ -31,10 +31,6 @@ from shared.ui.components.page_header import (
     render_page_header
 )
 
-from shared.ui.components.page_footer import (
-    render_page_footer
-)
-
 from apps.activity_studio.ui.components.activity_details import (
     render_activity_details
 )
@@ -256,10 +252,3 @@ def render_activity_screen():
     render_activity_details(
         activities
     )
-
-    # ========================================================
-    # PAGE FOOTER
-    # ========================================================
-
-    if activities:
-        render_page_footer()

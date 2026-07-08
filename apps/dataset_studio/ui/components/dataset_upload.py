@@ -117,7 +117,7 @@ def render_dataset_upload():
 
         uploaded_file = st.file_uploader(
 
-            "Upload Excel File",
+            "Please upload an Excel (.xlsx) file. All other file types will be rejected.",
 
             type=["xlsx"],
 

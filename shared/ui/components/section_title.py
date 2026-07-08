@@ -102,10 +102,11 @@ def render_section_title(
 
     with icon_col:
 
-        st.image(
-            section_title_icon_path,
-            width=30
-        )
+        if title:
+            st.image(
+                section_title_icon_path,
+                width=30
+            )
 
     with title_col:
         if title:

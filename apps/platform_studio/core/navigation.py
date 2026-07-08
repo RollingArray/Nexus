@@ -22,6 +22,9 @@ from apps.platform_studio.ui.components.sidebar_footer import (
 from shared.config.constants import (
     MATERIAL_ICONS
 )
+from shared.ui.components.page_footer import (
+    render_page_footer
+)
 
 # ============================================================
 # MAIN NAVIGATION
@@ -40,6 +43,12 @@ def render_navigation():
     )
 
     render_sidebar_footer()
+
+    # ========================================================
+    # PAGE FOOTER
+    # ========================================================
+
+    render_page_footer()
 
     return selected_page
 

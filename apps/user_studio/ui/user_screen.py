@@ -26,7 +26,6 @@ from shared.config.constants import (
 from shared.services.user_context_service import (
     UserContextService
 )
-from shared.ui.components.page_footer import render_page_footer
 
 
 # ============================================================
@@ -126,11 +125,5 @@ def render_user_screen():
     service.start_session(
         request
     )
-
-    # ========================================================
-    # PAGE FOOTER
-    # ========================================================
-
-    render_page_footer()
 
     st.rerun()

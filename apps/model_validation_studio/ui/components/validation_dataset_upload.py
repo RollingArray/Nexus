@@ -32,7 +32,7 @@ def render_validation_dataset_upload():
         # ====================================================
 
         uploaded_files = st.file_uploader(
-            "Upload CSV / Excel files",
+            "Please upload an Excel (.xlsx) / CSV file. All other file types will be rejected.",
             type=["csv", "xlsx"],
             accept_multiple_files=True,
             key="validation_upload"

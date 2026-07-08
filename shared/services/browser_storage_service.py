@@ -22,6 +22,7 @@ from streamlit_local_storage import (
 )
 
 from shared.config.constants import USER_ID_KEY
+from shared.services.safe_local_storage import SafeLocalStorage
 
 
 # ============================================================
@@ -37,7 +38,7 @@ class BrowserStorageService:
     def __init__(self):
 
         self._storage = (
-            LocalStorage()
+            SafeLocalStorage()
         )
         
     # ========================================================

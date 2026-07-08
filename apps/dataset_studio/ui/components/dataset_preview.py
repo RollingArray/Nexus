@@ -44,8 +44,6 @@ from shared.ui.components.section_title import (
 )
 def render_dataset_preview():
 
-    print("Opening Dataset Preview Dialog")
-
     payload = (
         get_dialog_payload()
     )

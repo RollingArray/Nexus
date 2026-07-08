@@ -32,10 +32,6 @@ from shared.ui.components.page_header import (
     render_page_header
 )
 
-from shared.ui.components.page_footer import (
-    render_page_footer
-)
-
 from shared.config.constants import (
     ICONS
 )
@@ -100,9 +96,3 @@ def render_dataset_screen():
     # ========================================================
 
     render_dialog_router()
-
-    # ========================================================
-    # PAGE FOOTER
-    # ========================================================
-
-    render_page_footer()

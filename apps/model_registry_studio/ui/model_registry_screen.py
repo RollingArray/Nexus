@@ -77,10 +77,6 @@ from shared.ui.components.page_header import (
     render_page_header
 )
 
-from shared.ui.components.page_footer import (
-    render_page_footer
-)
-
 from shared.config.constants import (
     ICONS,
     MATERIAL_ICONS
@@ -297,9 +293,3 @@ def render_model_registry_screen():
 
                 meta_b
             )
-    
-    # ========================================================
-    # PAGE FOOTER
-    # ========================================================
-
-    render_page_footer()

@@ -28,7 +28,6 @@ from apps.training_studio.ui.components.training_results import (
     render_training_results
 )
 
-from shared.ui.components.page_footer import render_page_footer
 from shared.ui.components.page_header import (
     render_page_header
 )
@@ -76,12 +75,6 @@ def render_training_screen():
     left_panel, right_panel = st.columns(
         [1, 2]
     )
-
-    # ========================================================
-    # PAGE FOOTER
-    # ========================================================
-
-    render_page_footer()
 
     # ========================================================
     # LEFT PANEL

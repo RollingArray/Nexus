@@ -38,20 +38,12 @@ def load_model_configuration(
 
         return None
 
-    st.caption("Opening metadata...")
-
     with open(
         metadata_path,
         "r"
     ) as f:
 
         metadata = json.load(f)
-
-    st.caption("Metadata loaded")
-
-    st.json(metadata)
-
-    st.caption("Building configuration...")
 
     config = {
 
@@ -76,9 +68,5 @@ def load_model_configuration(
         "vectorizer_params":
             metadata.get("vectorizer_params", {})
     }
-
-    st.caption("Returning configuration")
-
-    st.json(config)
 
     return config
