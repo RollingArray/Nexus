@@ -1,21 +1,16 @@
 import streamlit as st
 import pandas as pd
 
-from shared.config.constants import (
-    MATERIAL_ICONS
-)
+from shared.config.constants import MATERIAL_ICONS
 
-from shared.ui.components.section_title import (
-    render_section_title
-)
-from shared.ui.components.sub_section_title import (
-    render_subsection_title
-)
-
+from shared.ui.components.section_title import render_section_title
+from shared.ui.components.sub_section_title import render_subsection_title
+from shared.ui.components.validated_file_upload import render_validated_file_upload
 
 # ============================================================
 # LOAD FILE
 # ============================================================
+
 
 def load_uploaded_file(file):
 
@@ -30,13 +25,14 @@ def load_uploaded_file(file):
 # PREDICTION DATASET UPLOAD
 # ============================================================
 
+
 def render_prediction_upload():
 
     with st.container(border=True):
 
         render_section_title(
             "Prediction Dataset",
-            "Upload one or more datasets for runtime AI classification."
+            "Upload one or more datasets for runtime AI classification.",
         )
 
         # ====================================================
@@ -67,15 +63,11 @@ def render_prediction_upload():
             - ✅ No Tech Fields
             - ⚠️ Tech Fields (Needs Review)
             """,
-            icon=MATERIAL_ICONS["info"]
+            icon=MATERIAL_ICONS["info"],
         )
 
-
-        uploaded_files = st.file_uploader(
-            "Please upload an Excel (.xlsx) / CSV file. All other file types will be rejected.",
-            type=["csv", "xlsx"],
-            accept_multiple_files=True,
-            key="prediction_upload"
+        uploaded_files = render_validated_file_upload(
+            key="prediction_upload", accept_multiple_files=True
         )
 
         if not uploaded_files:
@@ -99,8 +91,7 @@ def render_prediction_upload():
             except Exception as e:
 
                 st.error(
-                    f"Error reading {file.name}: {e}",
-                    icon=MATERIAL_ICONS["error"]
+                    f"Error reading {file.name}: {e}", icon=MATERIAL_ICONS["error"]
                 )
 
         if not datasets:
@@ -114,28 +105,20 @@ def render_prediction_upload():
         selected_dataset_name = st.selectbox(
             "Select Dataset",
             options=list(datasets.keys()),
-            key="selected_prediction_dataset"
+            key="selected_prediction_dataset",
         )
 
-        df_prediction = datasets[
-            selected_dataset_name
-        ]
+        df_prediction = datasets[selected_dataset_name]
 
         # ====================================================
         # PREVIEW
         # ====================================================
 
         render_subsection_title(
-
-            "Dataset Preview",
-
-            "Preview uploaded records before registration."
+            "Dataset Preview", "Preview uploaded records before registration."
         )
 
-        st.dataframe(
-            df_prediction.head(),
-            use_container_width=True
-        )
+        st.dataframe(df_prediction.head(), use_container_width=True)
 
         # ====================================================
         # SUMMARY
@@ -143,24 +126,16 @@ def render_prediction_upload():
 
         c1, c2 = st.columns(2)
 
-        c1.metric(
-            "Total Records",
-            len(df_prediction)
-        )
+        c1.metric("Total Records", len(df_prediction))
 
-        c2.metric(
-            "Total Columns",
-            len(df_prediction.columns)
-        )
+        c2.metric("Total Columns", len(df_prediction.columns))
 
         # ====================================================
         # TEXT CONFIGURATION
         # ====================================================
 
         render_subsection_title(
-
             title="Configure Dataset",
-
             description="""
             Select the text columns.
             """,
@@ -169,7 +144,7 @@ def render_prediction_upload():
         text_columns = st.multiselect(
             "Select Text Columns",
             options=df_prediction.columns.tolist(),
-            key="prediction_text_columns"
+            key="prediction_text_columns",
         )
 
         # ====================================================
@@ -179,30 +154,18 @@ def render_prediction_upload():
         if not text_columns:
 
             st.warning(
-                "Select at least one text column",
-                icon=MATERIAL_ICONS["warning"]
+                "Select at least one text column", icon=MATERIAL_ICONS["warning"]
             )
 
         # ====================================================
         # RETURN
         # ====================================================
 
-        base_filename = (
-            selected_dataset_name
-            .split(".")[0]
-        )
+        base_filename = selected_dataset_name.split(".")[0]
 
         return {
-
-            "selected_dataset_name":
-                selected_dataset_name,
-
-            "base_filename":
-                base_filename,
-
-            "df":
-                df_prediction,
-
-            "text_columns":
-                text_columns
+            "selected_dataset_name": selected_dataset_name,
+            "base_filename": base_filename,
+            "df": df_prediction,
+            "text_columns": text_columns,
         }

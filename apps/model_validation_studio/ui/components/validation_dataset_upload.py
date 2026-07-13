@@ -1,22 +1,19 @@
 import streamlit as st
+
 import pandas as pd
 
-from shared.config.constants import (
-    MATERIAL_ICONS
-)
+from shared.config.constants import MATERIAL_ICONS
 
-from shared.ui.components.section_title import (
-    render_section_title
-)
+from shared.ui.components.section_title import render_section_title
 
-from shared.ui.components.sub_section_title import (
-    render_subsection_title
-)
+from shared.ui.components.sub_section_title import render_subsection_title
 
+from shared.ui.components.validated_file_upload import render_validated_file_upload
 
 # ============================================================
 # VALIDATION DATASET UPLOAD
 # ============================================================
+
 
 def render_validation_dataset_upload():
 
@@ -24,18 +21,15 @@ def render_validation_dataset_upload():
 
         render_section_title(
             "External Validation Dataset",
-            "Upload already classified ground-truth datasets to validate real-world model safety."
+            "Upload already classified ground-truth datasets to validate real-world model safety.",
         )
 
         # ====================================================
         # FILE UPLOAD
         # ====================================================
 
-        uploaded_files = st.file_uploader(
-            "Please upload an Excel (.xlsx) / CSV file. All other file types will be rejected.",
-            type=["csv", "xlsx"],
-            accept_multiple_files=True,
-            key="validation_upload"
+        uploaded_files = render_validated_file_upload(
+            key="validation_upload", accept_multiple_files=True
         )
 
         if not uploaded_files:
@@ -62,8 +56,7 @@ def render_validation_dataset_upload():
             except Exception as e:
 
                 st.error(
-                    f"Error reading {file.name}: {e}",
-                    icon=MATERIAL_ICONS["error"]
+                    f"Error reading {file.name}: {e}", icon=MATERIAL_ICONS["error"]
                 )
 
         if not dfs:
@@ -73,37 +66,27 @@ def render_validation_dataset_upload():
         # COMBINE DATASETS
         # ====================================================
 
-        df_validation = pd.concat(
-            dfs,
-            ignore_index=True
-        )
+        df_validation = pd.concat(dfs, ignore_index=True)
 
         # ====================================================
         # PREVIEW
         # ====================================================
 
         render_subsection_title(
-
             title="Dataset Preview",
-
             description="""
             Review uploaded records before running validation.
             """,
         )
 
-        st.dataframe(
-            df_validation.head(),
-            use_container_width=True
-        )
+        st.dataframe(df_validation.head(), use_container_width=True)
 
         # ====================================================
         # DATASET CONFIG
         # ====================================================
 
         render_subsection_title(
-
             title="Configure Dataset",
-
             description="""
             Select the target column and validation settings.
             """,
@@ -112,13 +95,13 @@ def render_validation_dataset_upload():
         text_cols = st.multiselect(
             "Select Text Columns",
             df_validation.columns.tolist(),
-            key="validation_text_cols"
+            key="validation_text_cols",
         )
 
         target_col = st.selectbox(
             "Select Label Column",
             df_validation.columns.tolist(),
-            key="validation_target_col"
+            key="validation_target_col",
         )
 
         # ====================================================
@@ -126,17 +109,8 @@ def render_validation_dataset_upload():
         # ====================================================
 
         return {
-
             "df": df_validation,
-
             "text_cols": text_cols,
-
             "target_col": target_col,
-
-            "dataset_files": [
-
-                file.name
-
-                for file in uploaded_files
-            ]
+            "dataset_files": [file.name for file in uploaded_files],
         }
