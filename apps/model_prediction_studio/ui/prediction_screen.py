@@ -1,58 +1,60 @@
+"""
+Prediction Screen
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Main user interface for
+Prediction Studio.
+"""
+
 import streamlit as st
 
 from apps.model_prediction_studio.core.prediction_service import (
-    load_active_model_artifacts
+    load_active_model_artifacts,
 )
 
-from apps.model_prediction_studio.core.prediction_state import (
-    get_prediction_results
-)
+from apps.model_prediction_studio.core.prediction_state import get_prediction_results
 
 from apps.model_prediction_studio.ui.components.prediction_runtime import (
-    render_prediction_runtime
+    render_prediction_runtime,
 )
 
 from apps.model_prediction_studio.ui.components.prediction_upload import (
-    render_prediction_upload
+    render_prediction_upload,
 )
 
 from apps.model_prediction_studio.ui.components.prediction_controls import (
-    render_prediction_controls
+    render_prediction_controls,
 )
 
 from apps.model_prediction_studio.ui.components.prediction_summary import (
-    render_prediction_summary
+    render_prediction_summary,
 )
 
 from apps.model_prediction_studio.ui.components.prediction_results_table import (
-    render_prediction_results_table
+    render_prediction_results_table,
 )
 
-from shared.ui.components.confidence_distribution import (
-    render_confidence_distribution
-)
+from shared.ui.components.confidence_distribution import render_confidence_distribution
 
-from shared.ui.components.threshold_impact import (
-    render_threshold_impact
-)
+from shared.ui.components.threshold_impact import render_threshold_impact
 
 from apps.model_prediction_studio.ui.components.prediction_roi import (
-    render_prediction_roi
+    render_prediction_roi,
 )
 
-from shared.ui.components.page_header import (
-    render_page_header
-)
+from shared.ui.components.page_header import render_page_header
 
-from shared.config.constants import (
-    ICONS,
-    MATERIAL_ICONS
-)
-
+from shared.config.constants import ICONS, MATERIAL_ICONS
 
 # ============================================================
 # MAIN SCREEN
 # ============================================================
+
 
 def render_prediction_screen():
 
@@ -61,15 +63,12 @@ def render_prediction_screen():
     # ========================================================
 
     render_page_header(
-
         title="Model Prediction Studio",
-
         description="""
         Run AI-powered runtime predictions using deployed
         enterprise classification models.
         """,
-
-        icon_name=ICONS["model_prediction_studio"]
+        icon_name=ICONS["model_prediction_studio"],
     )
 
     # ========================================================
@@ -78,16 +77,11 @@ def render_prediction_screen():
 
     try:
 
-        artifacts = (
-            load_active_model_artifacts()
-        )
+        artifacts = load_active_model_artifacts()
 
     except Exception as e:
 
-        st.error(
-            f"Unable to load active model: {e}",
-            icon=MATERIAL_ICONS["error"]
-        )
+        st.error(f"Unable to load active model: {e}", icon=MATERIAL_ICONS["error"])
 
         return
 
@@ -96,30 +90,20 @@ def render_prediction_screen():
     # ========================================================
 
     render_prediction_runtime(
-
         model_key=artifacts["metadata"]["model_key"],
-
         model_id=artifacts["metadata"]["model_id"],
-
         pipeline=artifacts["metadata"]["pipeline"],
-
         version=artifacts["metadata"]["version"],
-
         accuracy=artifacts["metadata"]["metrics"]["accuracy"],
-
         threshold=artifacts["threshold"],
-
-        created_at=artifacts["metadata"]["created_at"]
-        
+        created_at=artifacts["metadata"]["created_at"],
     )
 
     # ========================================================
     # TWO COLUMN WORKSPACE
     # ========================================================
 
-    left_panel, right_panel = st.columns(
-        [1, 2]
-    )
+    left_panel, right_panel = st.columns([1, 2])
 
     # ========================================================
     # LEFT PANEL
@@ -131,9 +115,7 @@ def render_prediction_screen():
         # DATASET UPLOAD
         # ----------------------------------------------------
 
-        upload_config = (
-            render_prediction_upload()
-        )
+        upload_config = render_prediction_upload()
 
         # ----------------------------------------------------
         # DEFAULT VALUES
@@ -153,32 +135,21 @@ def render_prediction_screen():
 
             df = upload_config["df"]
 
-            base_filename = (
-                upload_config["base_filename"]
-            )
+            base_filename = upload_config["base_filename"]
 
-            text_columns = (
-                upload_config["text_columns"]
-            )
+            text_columns = upload_config["text_columns"]
 
             # ------------------------------------------------
             # EXECUTE PREDICTION
             # ------------------------------------------------
 
-            render_prediction_controls(
-
-                df=df,
-
-                text_columns=text_columns
-            )
+            render_prediction_controls(df=df, text_columns=text_columns)
 
     # ========================================================
     # LOAD RESULTS
     # ========================================================
 
-    prediction_state = (
-        get_prediction_results()
-    )
+    prediction_state = get_prediction_results()
 
     results_df = None
 
@@ -202,9 +173,7 @@ def render_prediction_screen():
 
         if not summary:
 
-            render_prediction_summary(
-                None
-            )
+            render_prediction_summary(None)
 
         # ----------------------------------------------------
         # RESULTS AVAILABLE
@@ -216,27 +185,18 @@ def render_prediction_screen():
             # SUMMARY
             # ------------------------------------------------
 
-            render_prediction_summary(
-                summary
-            )
+            render_prediction_summary(summary)
 
             # ------------------------------------------------
             # VISUALS
             # ------------------------------------------------
 
-            confidences = (
-                results_df["Confidence"]
-            )
+            confidences = results_df["Confidence"]
 
-            render_confidence_distribution(
-                confidences
-            )
+            render_confidence_distribution(confidences)
 
             render_threshold_impact(
-
-                confidences=confidences,
-
-                current_threshold=summary["threshold"]
+                confidences=confidences, current_threshold=summary["threshold"]
             )
 
             # ------------------------------------------------
@@ -244,18 +204,13 @@ def render_prediction_screen():
             # ------------------------------------------------
 
             render_prediction_results_table(
-
                 df=results_df,
-
                 selected_columns=text_columns,
-
-                base_filename=base_filename
+                base_filename=base_filename,
             )
 
             # ------------------------------------------------
             # ROI
             # ------------------------------------------------
 
-            render_prediction_roi(
-                summary
-            )
+            render_prediction_roi(summary)

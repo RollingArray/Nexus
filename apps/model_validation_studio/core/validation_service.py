@@ -1,6 +1,26 @@
+"""
+Validation Service
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Coordinates model validation
+workflows.
+
+Responsibilities:
+-----------------
+- Execute validation
+- Persist validation runs
+- Manage deployment thresholds
+- Return validation summary
+"""
+
 from apps.model_validation_studio.core.validation_engine import (
     compute_risk_metrics,
-    compute_threshold_metrics
+    compute_threshold_metrics,
 )
 
 from shared.config.constants import LABELS
@@ -9,12 +29,8 @@ from shared.config.constants import LABELS
 # THRESHOLD RECOMMENDATION
 # ============================================================
 
-def recommend_threshold(
-    thresholds,
-    risk,
-    coverage,
-    max_risk=0.01
-):
+
+def recommend_threshold(thresholds, risk, coverage, max_risk=0.01):
     """
     Finds safest threshold within acceptable risk.
 
@@ -30,20 +46,21 @@ def recommend_threshold(
             return {
                 "threshold": round(t, 2),
                 "risk_pct": round(r * 100, 2),
-                "coverage_pct": round(c * 100, 2)
+                "coverage_pct": round(c * 100, 2),
             }
 
     return {
         "threshold": None,
         "risk_pct": None,
         "coverage_pct": None,
-        "message": "No threshold satisfies risk criteria"
+        "message": "No threshold satisfies risk criteria",
     }
 
 
 # ============================================================
 # VALIDATE MODEL
 # ============================================================
+
 
 def validate_model(metadata, max_risk=0.01):
     """
@@ -85,17 +102,14 @@ def validate_model(metadata, max_risk=0.01):
     if probs is not None and y_test is not None:
 
         threshold_analysis = compute_threshold_metrics(
-            probs=probs,
-            y_test=y_test,
-            pos_label=LABELS["POS"],
-            neg_label=LABELS["NEG"]
+            probs=probs, y_test=y_test, pos_label=LABELS["POS"], neg_label=LABELS["NEG"]
         )
 
         recommendation = recommend_threshold(
             thresholds=threshold_analysis["thresholds"],
             risk=threshold_analysis["risk"],
             coverage=threshold_analysis["coverage"],
-            max_risk=max_risk
+            max_risk=max_risk,
         )
 
     # ========================================================
@@ -103,7 +117,6 @@ def validate_model(metadata, max_risk=0.01):
     # ========================================================
 
     return {
-
         # -------------------------
         # Validation Summary
         # -------------------------
@@ -112,16 +125,14 @@ def validate_model(metadata, max_risk=0.01):
             "wrong_auto": risk_metrics["wrong_auto"],
             "missed_auto": risk_metrics["missed_auto"],
             "correct_review": risk_metrics["correct_review"],
-            "risk_pct": risk_metrics["risk_pct"]
+            "risk_pct": risk_metrics["risk_pct"],
         },
-
         # -------------------------
         # Threshold Analysis
         # -------------------------
         "threshold_analysis": threshold_analysis,
-
         # -------------------------
         # Recommendation
         # -------------------------
-        "recommendation": recommendation
+        "recommendation": recommendation,
     }

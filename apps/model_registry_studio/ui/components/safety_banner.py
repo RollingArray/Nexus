@@ -1,36 +1,33 @@
+"""
+Safety Banner
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Displays deployment safety
+status and operational
+recommendations.
+"""
+
 import streamlit as st
 
-from shared.ui.components.section_title import (
-    render_section_title
-)
+from shared.ui.components.section_title import render_section_title
 
-from shared.ui.components.confusion_matrix import (
-    extract_risk_metrics
-)
+from shared.ui.components.confusion_matrix import extract_risk_metrics
 
-from shared.config.constants import (
-    MATERIAL_ICONS
-)
+from shared.config.constants import MATERIAL_ICONS
 
-from shared.config.constants import (
-    MATERIAL_ICONS
-)
-
+from shared.config.constants import MATERIAL_ICONS
 
 # ============================================================
 # MODEL SAFETY COMPARISON
 # ============================================================
 
-def render_safety_banner(
 
-    model_a,
-
-    model_b,
-
-    meta_a,
-
-    meta_b
-):
+def render_safety_banner(model_a, model_b, meta_a, meta_b):
 
     if not meta_a or not meta_b:
 
@@ -40,21 +37,13 @@ def render_safety_banner(
     # EXTRACT SAFETY METRICS
     # ========================================================
 
-    cm_a = (
-        meta_a["diagnostics"]["confusion_matrix"]
-    )
+    cm_a = meta_a["diagnostics"]["confusion_matrix"]
 
-    cm_b = (
-        meta_b["diagnostics"]["confusion_matrix"]
-    )
+    cm_b = meta_b["diagnostics"]["confusion_matrix"]
 
-    risk_a = extract_risk_metrics(
-        cm_a
-    )
+    risk_a = extract_risk_metrics(cm_a)
 
-    risk_b = extract_risk_metrics(
-        cm_b
-    )
+    risk_b = extract_risk_metrics(cm_b)
 
     # ========================================================
     # SECTION
@@ -63,16 +52,14 @@ def render_safety_banner(
     with st.container(border=True):
 
         render_section_title(
-
             "Model Safety Comparison",
-
             """
             Compare deployment risk based on incorrect
             automated classifications. Lower Wrong Auto
             values indicate safer operational behavior.
             Use this analysis to inform promotion decisions
             and production assignments across the DataLense platform.
-            """
+            """,
         )
 
         # ====================================================
@@ -84,23 +71,17 @@ def render_safety_banner(
         with c1:
 
             st.metric(
-
                 label=model_a,
-
                 value=risk_a["wrong_auto"],
-
-                delta=f"{risk_a['risk_pct']:.2f}% Risk"
+                delta=f"{risk_a['risk_pct']:.2f}% Risk",
             )
 
         with c2:
 
             st.metric(
-
                 label=model_b,
-
                 value=risk_b["wrong_auto"],
-
-                delta=f"{risk_b['risk_pct']:.2f}% Risk"
+                delta=f"{risk_b['risk_pct']:.2f}% Risk",
             )
 
         st.divider()
@@ -120,7 +101,7 @@ def render_safety_banner(
                 automation risk and is currently the safer
                 deployment option.
                 """,
-                icon=MATERIAL_ICONS["success"]
+                icon=MATERIAL_ICONS["success"],
             )
 
         elif risk_b["wrong_auto"] < risk_a["wrong_auto"]:
@@ -134,7 +115,7 @@ def render_safety_banner(
                 automation risk and is currently the safer
                 deployment option.
                 """,
-                icon=MATERIAL_ICONS["success"]
+                icon=MATERIAL_ICONS["success"],
             )
 
         else:
@@ -144,7 +125,7 @@ def render_safety_banner(
                 Both models currently exhibit equivalent
                 automation risk characteristics.
                 """,
-                icon=MATERIAL_ICONS["info"]
+                icon=MATERIAL_ICONS["info"],
             )
 
         # ====================================================
@@ -162,7 +143,7 @@ def render_safety_banner(
                 Missed Auto:
                 {risk_a['missed_auto']}
                 """,
-                icon=MATERIAL_ICONS["info"]
+                icon=MATERIAL_ICONS["info"],
             )
 
         with c2:
@@ -174,7 +155,7 @@ def render_safety_banner(
                 Missed Auto:
                 {risk_b['missed_auto']}
                 """,
-                icon=MATERIAL_ICONS["info"]
+                icon=MATERIAL_ICONS["info"],
             )
 
         st.info(
@@ -183,5 +164,5 @@ def render_safety_banner(
             have been automated but were routed for
             manual review instead.
             """,
-            icon=MATERIAL_ICONS["info"]
+            icon=MATERIAL_ICONS["info"],
         )

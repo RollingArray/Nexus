@@ -1,9 +1,28 @@
-import streamlit as st
+"""
+Validation State
 
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Maintains Validation Studio
+session state.
+
+Responsibilities:
+-----------------
+- Store uploaded datasets
+- Store validation results
+- Maintain workflow state
+"""
+
+import streamlit as st
 
 # ============================================================
 # SAVE VALIDATION STATE
 # ============================================================
+
 
 def save_validation_state(data):
     """
@@ -17,19 +36,19 @@ def save_validation_state(data):
 # GET VALIDATION STATE
 # ============================================================
 
+
 def get_validation_state():
     """
     Retrieves validation state.
     """
 
-    return st.session_state.get(
-        "validation_results"
-    )
+    return st.session_state.get("validation_results")
 
 
 # ============================================================
 # CLEAR VALIDATION STATE
 # ============================================================
+
 
 def clear_validation_state():
     """
@@ -43,6 +62,7 @@ def clear_validation_state():
 # ============================================================
 # CHECK STATE EXISTS
 # ============================================================
+
 
 def has_validation_state():
 

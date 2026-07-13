@@ -1,3 +1,17 @@
+"""
+Validation Dataset Upload
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Captures validation datasets
+using the validated enterprise
+file upload component.
+"""
+
 import streamlit as st
 
 import pandas as pd

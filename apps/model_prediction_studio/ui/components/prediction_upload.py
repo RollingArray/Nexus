@@ -1,3 +1,17 @@
+"""
+Prediction Upload
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Captures prediction datasets
+using the validated enterprise
+file upload component.
+"""
+
 import streamlit as st
 import pandas as pd
 

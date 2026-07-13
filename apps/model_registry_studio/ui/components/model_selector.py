@@ -1,20 +1,28 @@
+"""
+Model Selector
+
+Author:
+-------
+Ranjoy Sen
+
+Purpose:
+--------
+Allows users to select
+registered models for
+comparison and analysis.
+"""
+
 import streamlit as st
 
-from shared.config.constants import (
-    MATERIAL_ICONS
-)
-from shared.ui.components.section_title import (
-    render_section_title
-)
-
+from shared.config.constants import MATERIAL_ICONS
+from shared.ui.components.section_title import render_section_title
 
 # ============================================================
 # MODEL COMPARISON SELECTOR
 # ============================================================
 
-def render_model_selector(
-    df
-):
+
+def render_model_selector(df):
 
     # ========================================================
     # EMPTY STATE
@@ -28,7 +36,7 @@ def render_model_selector(
             Train and register models to begin performance
             and safety analysis. 
             """,
-            icon=MATERIAL_ICONS["info"]
+            icon=MATERIAL_ICONS["info"],
         )
 
         return None, None, None
@@ -40,56 +48,33 @@ def render_model_selector(
     with st.container(border=True):
 
         render_section_title(
-
             "Model Comparison Setup",
-
             """
             Select two registered models to compare
             performance metrics, operational risk,
             and deployment readiness. Use the insights
             from this analysis to inform promotion decisions
             and production assignments across the DataLense platform.
-            """
+            """,
         )
 
         # ====================================================
         # AVAILABLE MODELS
         # ====================================================
 
-        model_options = (
-            df["pipeline"]
-            .tolist()
-        )
+        model_options = df["pipeline"].tolist()
 
-        model_lookup = dict(
-
-            zip(
-
-                df["pipeline"],
-
-                df["model_id"]
-            )
-        )
+        model_lookup = dict(zip(df["pipeline"], df["model_id"]))
 
         # ====================================================
         # PATH LOOKUP
         # ====================================================
 
-        def get_model_path(
-            pipeline
-        ):
+        def get_model_path(pipeline):
 
-            model_id = model_lookup[
-                pipeline
-            ]
+            model_id = model_lookup[pipeline]
 
-            return (
-                df[
-                    df["model_id"]
-                    == model_id
-                ]
-                .iloc[0]["path"]
-            )
+            return df[df["model_id"] == model_id].iloc[0]["path"]
 
         # ====================================================
         # MODEL SELECTION
@@ -101,37 +86,18 @@ def render_model_selector(
 
             if "model_a" not in st.session_state:
 
-                st.session_state.model_a = (
-                    model_options[0]
-                )
+                st.session_state.model_a = model_options[0]
 
             model_a = st.selectbox(
-
-                label="Primary Model",
-
-                options=model_options,
-
-                key="model_a"
+                label="Primary Model", options=model_options, key="model_a"
             )
 
         with c2:
 
             model_b = st.selectbox(
-
                 label="Comparison Model",
-
-                options=[
-                    "-- Select Model --"
-                ] + model_options,
-
-                key="model_b"
+                options=["-- Select Model --"] + model_options,
+                key="model_b",
             )
 
-        return (
-
-            model_a,
-
-            model_b,
-
-            get_model_path
-        )
+        return (model_a, model_b, get_model_path)
