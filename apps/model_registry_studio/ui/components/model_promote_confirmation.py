@@ -19,42 +19,27 @@ Responsibilities:
 
 import streamlit as st
 
-from apps.model_registry_studio.core.registry_service import (
-    set_active_model
-)
+from apps.model_registry_studio.core.registry_service import set_active_model
 
-from shared.config.constants import (
-    MATERIAL_ICONS
-)
+from shared.config.constants import MATERIAL_ICONS
 
-from shared.services.dialog_service import (
-    get_dialog_payload,
-    close_dialog
-)
-
+from shared.services.dialog_service import get_dialog_payload, close_dialog
 
 # ============================================================
 # PROMOTE CONFIRMATION
 # ============================================================
 
-@st.dialog(
-    "Confirm Model Promotion"
-)
+
+@st.dialog("Confirm Model Promotion")
 def render_model_promote_confirmation():
 
-    payload = (
-        get_dialog_payload()
-    )
+    payload = get_dialog_payload()
 
     if not payload:
 
         return
 
-    model_id = (
-        payload.get(
-            "model_id"
-        )
-    )
+    model_id = payload.get("model_id")
 
     if not model_id:
 
@@ -70,7 +55,7 @@ def render_model_promote_confirmation():
         deployment target for runtime
         predictions.
         """,
-        icon=MATERIAL_ICONS["warning"]
+        icon=MATERIAL_ICONS["warning"],
     )
 
     c1, c2 = st.columns(2)
@@ -82,19 +67,13 @@ def render_model_promote_confirmation():
     with c1:
 
         if st.button(
-
             "Confirm",
-
             type="primary",
-
-            use_container_width=True,  
-
-            icon=MATERIAL_ICONS["confirm"]
+            use_container_width=True,
+            icon=MATERIAL_ICONS["confirm"],
         ):
 
-            set_active_model(
-                model_id
-            )
+            set_active_model(model_id)
 
             close_dialog()
 
@@ -107,14 +86,10 @@ def render_model_promote_confirmation():
     with c2:
 
         if st.button(
-
             "Cancel",
-
             type="secondary",
-
             use_container_width=True,
-
-            icon=MATERIAL_ICONS["close"]
+            icon=MATERIAL_ICONS["close"],
         ):
 
             close_dialog()
