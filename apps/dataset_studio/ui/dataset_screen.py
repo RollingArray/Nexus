@@ -20,34 +20,20 @@ Features:
 
 import streamlit as st
 
-from apps.dataset_studio.ui.components.dataset_upload import (
-    render_dataset_upload
-)
+from apps.dataset_studio.ui.components.dataset_upload import render_dataset_upload
 
-from apps.dataset_studio.ui.components.dataset_registry import (
-    render_dataset_registry
-)
+from apps.dataset_studio.ui.components.dataset_registry import render_dataset_registry
 
-from shared.ui.components.page_header import (
-    render_page_header
-)
+from shared.ui.components.page_header import render_page_header
 
-from shared.config.constants import (
-    ICONS
-)
+from shared.config.constants import ICONS
 
-from shared.ui.components.dialog_router import (
-    render_dialog_router
-)
-
-from shared.ui.components.dialog_router import (
-    render_dialog_router
-)
-
+from shared.ui.components.dialog_router import render_dialog_router
 
 # ============================================================
 # MAIN SCREEN
 # ============================================================
+
 
 def render_dataset_screen():
 
@@ -56,24 +42,19 @@ def render_dataset_screen():
     # ========================================================
 
     render_page_header(
-
         title="Dataset Studio",
-
         description="""
         Upload, manage, govern, and prepare enterprise
         datasets for AI model training and validation.
         """,
-
-        icon_name=ICONS["logs"]
+        icon_name=ICONS["logs"],
     )
 
     # ========================================================
     # WORKSPACE
     # ========================================================
 
-    left_panel, right_panel = st.columns(
-        [3, 7]
-    )
+    left_panel, right_panel = st.columns([3, 7])
 
     # ========================================================
     # LEFT PANEL

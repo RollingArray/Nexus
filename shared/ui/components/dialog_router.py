@@ -18,17 +18,14 @@ Responsibilities:
   logic from individual screens
 """
 
-from shared.services.dialog_service import close_dialog, get_active_dialog
+from shared.services.dialog_service import get_active_dialog
 
 from shared.config.constants import (
-    DIALOG_DATASET_PREVIEW,
     DIALOG_DATASET_DELETE,
     DIALOG_DATASET_TAGS,
     DIALOG_MODEL_PROMOTE,
     DIALOG_MODEL_TAGS,
 )
-
-from apps.dataset_studio.ui.components.dataset_preview import render_dataset_preview
 
 from apps.dataset_studio.ui.components.dataset_delete_confirmation import (
     render_dataset_delete_confirmation,
@@ -63,11 +60,7 @@ def render_dialog_router():
     # DATASET STUDIO
     # ========================================================
 
-    if active_dialog == DIALOG_DATASET_PREVIEW:
-
-        render_dataset_preview()
-
-    elif active_dialog == DIALOG_DATASET_DELETE:
+    if active_dialog == DIALOG_DATASET_DELETE:
 
         render_dataset_delete_confirmation()
 

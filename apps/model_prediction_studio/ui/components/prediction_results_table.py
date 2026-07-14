@@ -14,11 +14,11 @@ in a tabular format.
 import streamlit as st
 import pandas as pd
 
+from shared.config.constants import MATERIAL_ICONS
+from shared.ui.components.dataframe_preview_dialog import (
+    render_dataframe_preview_dialog,
+)
 from shared.ui.components.section_title import render_section_title
-
-from shared.config.storage import dataframe_to_csv
-
-from shared.utils.datetime_utils import get_current_timestamp
 
 # ============================================================
 # FILTER RESULTS
@@ -125,7 +125,7 @@ def render_prediction_results_table(df, selected_columns, base_filename):
         df_display["Confidence"] = (df_display["Confidence"] * 100).round(1)
 
         # ====================================================
-        # FILTER
+        # APPLY FILTERS
         # ====================================================
 
         filtered_df = apply_prediction_filters(
@@ -144,72 +144,33 @@ def render_prediction_results_table(df, selected_columns, base_filename):
 
         filtered_df = filtered_df[display_columns]
 
-        # ====================================================
-        # SUMMARY
-        # ====================================================
-
-        st.caption(f"""
-            Showing {len(filtered_df)}
-            of {len(df)} records
-            """)
-
-        # ====================================================
-        # DOWNLOAD FULL RESULTS
-        # ====================================================
-
-        csv_full = dataframe_to_csv(filtered_df)
-
-        st.download_button(
-            label="⬇️ Download Prediction Results",
-            data=csv_full,
-            file_name=(
-                f"{base_filename}" f"_prediction_results_{get_current_timestamp()}.csv"
-            ),
-            mime="text/csv",
-            key="download_prediction_results",
-        )
-
-        # ====================================================
-        # SORT
-        # ====================================================
-
         filtered_df = filtered_df.sort_values(by="Confidence", ascending=False)
 
         # ====================================================
-        # FORMAT CONFIDENCE
+        # RESULTS
         # ====================================================
 
-        filtered_df["Confidence"] = filtered_df["Confidence"].astype(str) + "%"
+        if len(filtered_df) == len(df):
 
-        # ====================================================
-        # DISPLAY TABLE
-        # ====================================================
+            label = f"View Prediction Results " f"({len(df):,} Records)"
 
-        st.dataframe(filtered_df, use_container_width=True, height=550)
+        else:
 
-        # ====================================================
-        # REVIEW QUEUE
-        # ====================================================
+            label = (
+                f"View Filtered Results "
+                f"({len(filtered_df):,} of {len(df):,} Records)"
+            )
 
-        review_df = filtered_df[filtered_df["Action"] == "Needs Review"]
+        if st.button(
+            label,
+            type="primary",
+            use_container_width=True,
+            icon=MATERIAL_ICONS["preview"],
+        ):
 
-        if len(review_df) > 0:
-
-            with st.expander("⚠️ Review Queue"):
-
-                st.caption(
-                    "Records predicted as technical fields requiring manual review."
-                )
-
-                st.dataframe(review_df, use_container_width=True, height=300)
-            csv_review = dataframe_to_csv(review_df)
-
-            st.download_button(
-                label="⬇️ Download Review Queue",
-                data=csv_review,
-                file_name=(
-                    f"{base_filename}" f"_review_queue_{get_current_timestamp()}.csv"
-                ),
-                mime="text/csv",
-                key="download_review_queue",
+            render_dataframe_preview_dialog(
+                title="Prediction Results",
+                description=("Runtime AI classification results."),
+                dataframe=filtered_df,
+                download_name=(f"{base_filename}_prediction_results"),
             )
