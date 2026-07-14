@@ -9,7 +9,7 @@ Purpose:
 --------
 Manages the lifecycle of
 training datasets within
-DataLense.
+the platform.
 
 Responsibilities:
 -----------------

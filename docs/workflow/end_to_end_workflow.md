@@ -3,7 +3,7 @@
 
 ### Overview
 
-DataLense provides an end-to-end workflow for training, validating, governing, and deploying metadata classification models.
+The platform provides an end-to-end workflow for training, validating, governing, and deploying metadata classification models.
 
 The workflow is designed to balance automation with governance, ensuring that model decisions remain explainable, auditable, and aligned with business requirements.
 
@@ -122,7 +122,7 @@ Predictions are delivered with acceptable confidence and auditability.
 
 ### Governance Controls
 
-DataLense introduces governance checkpoints throughout the workflow:
+The platform introduces governance checkpoints throughout the workflow:
 
 - Dataset governance
 - Model versioning
@@ -133,7 +133,7 @@ DataLense introduces governance checkpoints throughout the workflow:
 
 ### Expected Outcomes
 
-Organizations adopting DataLense can:
+Organizations adopting the platform can:
 
 - Reduce manual classification effort
 - Improve metadata consistency

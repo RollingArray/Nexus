@@ -7,11 +7,11 @@ Ranjoy Sen
 
 Purpose:
 --------
-Represents an active DataLense
+Represents an active platform
 user session.
 
 A new session is created every
-time a user starts DataLense.
+time a user starts platform.
 
 The session is independent of
 the authentication mechanism
@@ -23,10 +23,10 @@ from dataclasses import dataclass
 
 from datetime import datetime
 
-
 # ============================================================
 # SESSION
 # ============================================================
+
 
 @dataclass(slots=True)
 class SessionModel:

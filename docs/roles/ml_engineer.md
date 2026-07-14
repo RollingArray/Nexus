@@ -3,7 +3,7 @@
 
 > **Role Overview**
 >
-> ML Engineers are responsible for designing, training, evaluating, deploying, and continuously improving machine learning models within DataLense. They transform governed metadata into production-ready AI models while ensuring performance, reproducibility, scalability, and operational excellence.
+> ML Engineers are responsible for designing, training, evaluating, deploying, and continuously improving machine learning models within the platform. They transform governed metadata into production-ready AI models while ensuring performance, reproducibility, scalability, and operational excellence.
 
 ---
 
@@ -249,7 +249,7 @@ Continue with the following guides:
 
 **Who is this guide for?**
 
-Machine Learning Engineers responsible for developing, validating, deploying, and maintaining AI models within DataLense.
+Machine Learning Engineers responsible for developing, validating, deploying, and maintaining AI models within the platform.
 
 **Estimated Reading Time**
 

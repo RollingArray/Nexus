@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-Each DataLense studio shall follow a layered architecture that separates business logic, user interface, configuration, and machine learning concerns.
+Each studio shall follow a layered architecture that separates business logic, user interface, configuration, and machine learning concerns.
 
 Studios may implement only the layers required for their responsibilities, but the overall structure shall remain consistent across the platform.
 

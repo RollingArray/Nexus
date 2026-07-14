@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-DataLense is a multi-user platform where activities, artifacts,
+The platform is a multi-user platform where activities, artifacts,
 and governance operations must be associated with the user
 performing them.
 
@@ -24,7 +24,7 @@ application simplicity.
 
 ## Decision
 
-DataLense shall implement a lightweight user identity and session
+The platform shall implement a lightweight user identity and session
 management architecture based on platform-managed user profiles,
 browser persistence, and application sessions.
 
@@ -67,7 +67,7 @@ local storage.
 Key
 
 ```
-datalense.user.id
+<app_name>.user.id
 ```
 
 Browser persistence enables automatic restoration of user context

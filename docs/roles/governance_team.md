@@ -3,13 +3,13 @@
 
 > **Role Overview**
 >
-> The Governance Team establishes and enforces the policies, standards, and approval processes that ensure DataLense operates in a secure, compliant, transparent, and trustworthy manner. They provide oversight across the entire AI lifecycle, ensuring that datasets, models, and predictions meet organizational governance requirements before being adopted for business use.
+> The Governance Team establishes and enforces the policies, standards, and approval processes that ensure the platform operates in a secure, compliant, transparent, and trustworthy manner. They provide oversight across the entire AI lifecycle, ensuring that datasets, models, and predictions meet organizational governance requirements before being adopted for business use.
 
 ---
 
 ### Primary Objective
 
-The primary objective of the Governance Team is to ensure that every AI model, dataset, and prediction deployed through DataLense complies with organizational policies, regulatory requirements, and enterprise governance standards.
+The primary objective of the Governance Team is to ensure that every AI model, dataset, and prediction deployed through the platform complies with organizational policies, regulatory requirements, and enterprise governance standards.
 
 Rather than building AI models, Governance Teams establish the controls that allow AI to be used responsibly.
 
@@ -211,7 +211,7 @@ Typical measures of success include:
 
 ### Governance Principles
 
-The Governance Team promotes the following principles throughout the DataLense platform:
+The Governance Team promotes the following principles throughout the platform platform:
 
 * Transparency
 * Explainability

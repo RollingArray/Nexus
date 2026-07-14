@@ -3,7 +3,7 @@
 
 > **Studio Overview**
 >
-> Prediction Studio is the operational execution environment of DataLense where approved machine learning models classify enterprise metadata at scale. It enables organizations to automate metadata understanding while maintaining governance, explainability, confidence-based decision making, and business validation.
+> Prediction Studio is the operational execution environment of the platform where approved machine learning models classify enterprise metadata at scale. It enables organizations to automate metadata understanding while maintaining governance, explainability, confidence-based decision making, and business validation.
 
 ---
 
@@ -329,7 +329,7 @@ Prediction Studio relies on:
 * Validation Studio
 * Governance Framework
 
-Prediction quality is directly influenced by dataset quality, model performance, and governance policies established throughout the DataLense lifecycle.
+Prediction quality is directly influenced by dataset quality, model performance, and governance policies established throughout the platform lifecycle.
 
 ---
 

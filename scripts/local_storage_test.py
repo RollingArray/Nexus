@@ -4,51 +4,36 @@ Local Storage Spike
 Purpose
 -------
 Validate browser local storage
-for future DataLense integration.
+for future platform integration.
 """
 
 import streamlit as st
 
-from streamlit_local_storage import (
-    LocalStorage
-)
+from streamlit_local_storage import LocalStorage
+
+from shared.config.constants import APP_NAME
 
 storage = LocalStorage()
 
-st.title(
-    "Browser Storage Test"
-)
+st.title("Browser Storage Test")
 
 # ============================================================
 # SAVE
 # ============================================================
 
-if st.button(
-    "Save"
-):
+if st.button("Save"):
 
-    storage.setItem(
+    storage.setItem(f"{APP_NAME}.test", f"Hello {APP_NAME}")
 
-        "datalense.test",
-
-        "Hello DataLense"
-    )
-
-    st.success(
-        "Saved."
-    )
+    st.success("Saved.")
 
 # ============================================================
 # LOAD
 # ============================================================
 
-if st.button(
-    "Load"
-):
+if st.button("Load"):
 
-    value = storage.getItem(
-        "datalense.test"
-    )
+    value = storage.getItem(f"{APP_NAME}.test")
 
     st.write(value)
 
@@ -56,14 +41,8 @@ if st.button(
 # DELETE
 # ============================================================
 
-if st.button(
-    "Delete"
-):
+if st.button("Delete"):
 
-    storage.deleteItem(
-        "datalense.test"
-    )
+    storage.deleteItem(f"{APP_NAME}.test")
 
-    st.success(
-        "Deleted."
-    )
+    st.success("Deleted.")

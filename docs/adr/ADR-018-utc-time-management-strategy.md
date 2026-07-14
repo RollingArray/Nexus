@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-DataLense is designed to support multiple users operating from
+The platform is designed to support multiple users operating from
 different geographic locations and time zones.
 
 Artifacts, activities, validation runs, prediction runs, and
@@ -23,7 +23,7 @@ inconsistencies during reporting and analysis.
 
 ## Decision
 
-DataLense shall standardize all persisted timestamps using
+The platform shall standardize all persisted timestamps using
 Coordinated Universal Time (UTC).
 
 UTC shall become the canonical time representation throughout

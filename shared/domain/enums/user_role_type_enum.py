@@ -7,43 +7,28 @@ Ranjoy Sen
 
 Purpose:
 --------
-Defines supported DataLense
+Defines supported platform
 user personas used by the
 Documentation Studio.
 """
 
 from enum import Enum
 
-
 # ============================================================
 # USER ROLE TYPE ENUM
 # ============================================================
 
-class UserRoleTypeEnum(
-    str,
-    Enum
-):
 
-    DATA_STEWARD = (
-        "Data Steward"
-    )
+class UserRoleTypeEnum(str, Enum):
 
-    BUSINESS_ANALYST = (
-        "Business Analyst"
-    )
+    DATA_STEWARD = "Data Steward"
 
-    METADATA_TEAM = (
-        "Metadata Team"
-    )
+    BUSINESS_ANALYST = "Business Analyst"
 
-    SME = (
-        "Subject Matter Expert"
-    )
+    METADATA_TEAM = "Metadata Team"
 
-    GOVERNANCE_TEAM = (
-        "Governance Team"
-    )
+    SME = "Subject Matter Expert"
 
-    ML_ENGINEER = (
-        "ML Engineer"
-    )
+    GOVERNANCE_TEAM = "Governance Team"
+
+    ML_ENGINEER = "ML Engineer"

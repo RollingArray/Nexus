@@ -9,51 +9,32 @@ Purpose:
 --------
 Collects user information
 required to start a
-DataLense session.
+platform session.
 """
 
 import streamlit as st
 
-from shared.domain.models.user_context_model import (
-    UserContextModel
-)
+from shared.config.constants import APP_NAME
+from shared.domain.models.user_context_model import UserContextModel
 
 # ============================================================
 # USER SESSION CARD
 # ============================================================
 
+
 def render_user_session_card():
 
     with st.container(border=True):
 
-        st.subheader(
-            "Welcome"
-        )
+        st.subheader("Welcome")
 
-        st.caption(
-            (
-                "Enter your details to "
-                "start a DataLense session."
-            )
-        )
+        st.caption(("Enter your details to " f"start a {APP_NAME} session."))
 
         email = st.text_input(
-
-            label=
-                "Email address",
-
-            placeholder=
-                "firstname.lastname@domain.com"
+            label="Email address", placeholder="firstname.lastname@domain.com"
         )
 
-        submitted = st.button(
-
-            "Start Session",
-
-            use_container_width=True,
-
-            type="primary"
-        )
+        submitted = st.button("Start Session", use_container_width=True, type="primary")
 
     if not submitted:
 
@@ -61,14 +42,8 @@ def render_user_session_card():
 
     if not email.strip():
 
-        st.warning(
-            "Display Name is required."
-        )
+        st.warning("Display Name is required.")
 
         return None
 
-    return UserContextModel(
-
-        email=
-            email.strip()
-    )
+    return UserContextModel(email=email.strip())

@@ -8,13 +8,13 @@ Accepted
 
 ## Context
 
-DataLense manages multiple platform artifacts, including datasets,
+The platform manages multiple platform artifacts, including datasets,
 trained models, validation runs, prediction runs, and future assets.
 Historically, each artifact generated identifiers, versions, timestamps,
 and filenames independently, resulting in inconsistent conventions across
 the platform.
 
-As DataLense evolved into a unified AI governance platform, a consistent
+As the platform evolved into a unified AI governance platform, a consistent
 artifact identity strategy became necessary to improve traceability,
 auditability, interoperability, and long-term maintainability.
 
@@ -22,7 +22,7 @@ auditability, interoperability, and long-term maintainability.
 
 ## Decision
 
-DataLense shall standardize artifact identity and version management
+The platform shall standardize artifact identity and version management
 using the following principles.
 
 ### Artifact Identity

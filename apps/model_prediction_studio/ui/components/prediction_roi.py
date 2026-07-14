@@ -21,7 +21,7 @@ from shared.ui.components.section_title import render_section_title
 
 from shared.ui.components.operational_cost_trend import render_operational_cost_trend
 
-from shared.config.constants import MATERIAL_ICONS
+from shared.config.constants import APP_NAME, MATERIAL_ICONS
 
 # ============================================================
 # OPERATIONAL EFFICIENCY SIMULATION
@@ -167,10 +167,10 @@ def render_prediction_roi(summary):
 
         render_section_title(
             "5-Year Operational Cost Comparison",
-            """
+            f"""
             Inflation-adjusted operational cost comparison
             between fully manual classification and
-            AI-assisted processing using DataLense.
+            AI-assisted processing using {APP_NAME}.
             """,
         )
 
@@ -198,12 +198,12 @@ def render_prediction_roi(summary):
         )
 
         # ====================================================
-        # DATALENSE COST
+        # PLATFORM COST
         # ====================================================
 
         fig.add_trace(
             go.Bar(
-                y=["Using DataLense"],
+                y=[f"Using {APP_NAME}"],
                 x=[datalense_cost],
                 orientation="h",
                 text=[f"${datalense_cost:,.0f}"],
@@ -219,7 +219,7 @@ def render_prediction_roi(summary):
 
         fig.add_trace(
             go.Bar(
-                y=["Using DataLense"],
+                y=[f"Using {APP_NAME}"],
                 x=[savings],
                 orientation="h",
                 text=[f"Savings ${savings:,.0f}"],
@@ -263,7 +263,7 @@ def render_prediction_roi(summary):
         st.success(
             f"""
             Estimated inflation-adjusted 5-year
-            operational savings using DataLense:
+            operational savings using {APP_NAME}:
 
             ${roi['five_year_savings']:,.0f}
             """,

@@ -9,7 +9,7 @@ Purpose:
 --------
 Provides a reusable enterprise
 file upload component for
-DataLense.
+the platform.
 
 Responsibilities:
 -----------------
@@ -22,6 +22,7 @@ Responsibilities:
 
 import streamlit as st
 
+from shared.config.constants import APP_NAME
 from shared.services.sensitivity_label_service import SensitivityLabelService
 
 from shared.domain.enums.sensitivity_action_enum import SensitivityAction
@@ -102,7 +103,7 @@ def render_validated_file_upload(
                 classified as
                 'NO TECH DATA'
                 can be processed
-                by DataLense.
+                by {APP_NAME}.
                 """)
 
             return None

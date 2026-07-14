@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall support semantic embedding-based feature generation in addition to traditional TF-IDF vectorization.
+The platform shall support semantic embedding-based feature generation in addition to traditional TF-IDF vectorization.
 
 Feature generation shall be treated as an independent architectural layer, allowing semantic representations to be combined with multiple machine learning classifiers.
 

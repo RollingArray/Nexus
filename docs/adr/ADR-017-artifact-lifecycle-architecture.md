@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-DataLense manages multiple artifact types, including datasets,
+The platform manages multiple artifact types, including datasets,
 trained models, validation runs, prediction runs, and future
 platform assets.
 
@@ -24,7 +24,7 @@ increased maintenance effort.
 
 ## Decision
 
-DataLense shall adopt a unified artifact lifecycle architecture
+The platform shall adopt a unified artifact lifecycle architecture
 for all managed platform assets.
 
 Every artifact shall progress through a standardized lifecycle
@@ -142,7 +142,7 @@ directory structures.
 
 ### Future Artifact Types
 
-All future DataLense artifact types shall adopt the same lifecycle.
+All future platform artifact types shall adopt the same lifecycle.
 
 Examples include:
 

@@ -1,8 +1,8 @@
-# DataLense Platform Architecture
+# Platform Architecture
 
 ## Overview
 
-DataLense is a modular AI Operations Platform for dataset management, model training, model governance, validation, deployment, and runtime prediction.
+The platform is a modular AI Operations Platform for dataset management, model training, model governance, validation, deployment, and runtime prediction.
 
 The platform follows a studio-based architecture where each business capability is implemented as an independent studio while leveraging a shared platform layer for common services, user interface components, configuration, and utilities.
 
@@ -46,7 +46,7 @@ New architectural decisions should be documented as ADRs before implementation w
 # High-Level Architecture
 
 ```text
-                         DataLense Platform
+                         Platform
 
 ┌─────────────────────────────────────────────────────┐
 │                   Platform Studio                   │

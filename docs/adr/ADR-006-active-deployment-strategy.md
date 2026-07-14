@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall support exactly one active deployment model at a time.
+The platform shall support exactly one active deployment model at a time.
 
 All runtime prediction workflows shall execute against the currently active model.
 

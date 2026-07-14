@@ -23,34 +23,24 @@ Responsibilities:
 
 import streamlit as st
 
-from shared.services.dialog_service import (
-    open_dialog
-)
+from shared.services.dialog_service import open_dialog
 
 from shared.config.constants import (
-
+    APP_NAME,
     DIALOG_MODEL_PROMOTE,
-
     DIALOG_MODEL_TAGS,
-
-    MATERIAL_ICONS
+    MATERIAL_ICONS,
 )
 
-from shared.ui.components.section_title import (
-    render_section_title
-)
+from shared.ui.components.section_title import render_section_title
 
-from shared.ui.components.tag_pills import (
-    render_tag_pills
-)
-from shared.utils.datetime_utils import (
-    format_local_datetime
-)
-
+from shared.ui.components.tag_pills import render_tag_pills
+from shared.utils.datetime_utils import format_local_datetime
 
 # ============================================================
 # ROW SEPARATOR
 # ============================================================
+
 
 def row_separator():
 
@@ -64,7 +54,7 @@ def row_separator():
             "
         ></div>
         """,
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
 
@@ -72,10 +62,8 @@ def row_separator():
 # MODEL REGISTRY TABLE
 # ============================================================
 
-def render_registry_table(
-    df,
-    registry
-):
+
+def render_registry_table(df, registry):
 
     with st.container(border=True):
 
@@ -84,17 +72,15 @@ def render_registry_table(
         # ====================================================
 
         render_section_title(
-
             "Registered Models",
-
-            """
+            f"""
             Review available model versions,
             deployment readiness, and active
             production assignments across the
-            DataLense platform. Use the Promote button to designate
+            {APP_NAME} platform. Use the Promote button to designate
             a model as the active deployment target for runtime
             inference and predictions. Only one model can be active at a time.
-            """
+            """,
         )
 
         # ====================================================
@@ -109,7 +95,7 @@ def render_registry_table(
                 Train and register a model to begin
                 deployment management.
                 """,
-                icon=MATERIAL_ICONS["info"]
+                icon=MATERIAL_ICONS["info"],
             )
 
             return
@@ -118,33 +104,19 @@ def render_registry_table(
         # TABLE HEADER
         # ====================================================
 
-        header = st.columns(
-            [3, 3, 2, 2, 2, 2]
-        )
+        header = st.columns([3, 3, 2, 2, 2, 2])
 
-        header[0].markdown(
-            "**Model Pipeline**"
-        )
+        header[0].markdown("**Model Pipeline**")
 
-        header[1].markdown(
-            "**Tags**"
-        )
+        header[1].markdown("**Tags**")
 
-        header[2].markdown(
-            "**Accuracy**"
-        )
+        header[2].markdown("**Accuracy**")
 
-        header[3].markdown(
-            "**Created**"
-        )
+        header[3].markdown("**Created**")
 
-        header[4].markdown(
-            "**Deployment**"
-        )
+        header[4].markdown("**Deployment**")
 
-        header[5].markdown(
-            "**Actions**"
-        )
+        header[5].markdown("**Actions**")
 
         row_separator()
 
@@ -154,9 +126,7 @@ def render_registry_table(
 
         for idx, row in df.iterrows():
 
-            cols = st.columns(
-                [3, 3, 2, 2, 2, 2]
-            )
+            cols = st.columns([3, 3, 2, 2, 2, 2])
 
             # ====================================================
             # PIPELINE
@@ -168,31 +138,24 @@ def render_registry_table(
                 {row['pipeline']}
                 </span>
                 """,
-                unsafe_allow_html=True
+                unsafe_allow_html=True,
             )
 
             # ====================================================
             # TAGS
             # ====================================================
 
-            tags = row.get(
-                "tags",
-                []
-            )
+            tags = row.get("tags", [])
 
             if tags:
 
                 with cols[1]:
 
-                    render_tag_pills(
-                        tags
-                    )
+                    render_tag_pills(tags)
 
             else:
 
-                cols[1].caption(
-                    "No Tags Found"
-                )
+                cols[1].caption("No Tags Found")
 
             # ====================================================
             # ACCURACY
@@ -204,7 +167,7 @@ def render_registry_table(
                 {row['accuracy'] * 100:.2f}%
                 </span>
                 """,
-                unsafe_allow_html=True
+                unsafe_allow_html=True,
             )
 
             # ====================================================
@@ -221,51 +184,33 @@ def render_registry_table(
                 }
                 </span>
                 """,
-                unsafe_allow_html=True
+                unsafe_allow_html=True,
             )
 
             # ====================================================
             # DEPLOYMENT STATUS
             # ====================================================
 
-            is_active = row.get(
-                "is_active",
-                False
-            )
+            is_active = row.get("is_active", False)
 
             if is_active:
 
                 with cols[4]:
 
-                    st.success(
-                        "Deployed",
-                        icon=MATERIAL_ICONS["deploy"]
-                    )
+                    st.success("Deployed", icon=MATERIAL_ICONS["deploy"])
 
             else:
 
                 if cols[4].button(
-
                     "Promote",
-
                     key=f"active_{idx}",
-
                     icon=MATERIAL_ICONS["production"],
-
                     type="primary",
-
                     use_container_width=True,
                 ):
 
                     open_dialog(
-
-                        DIALOG_MODEL_PROMOTE,
-
-                        payload={
-
-                            "model_id":
-                                row["model_id"]
-                        }
+                        DIALOG_MODEL_PROMOTE, payload={"model_id": row["model_id"]}
                     )
 
                     st.rerun()
@@ -274,31 +219,16 @@ def render_registry_table(
             # ====================================================
 
             if cols[5].button(
-
                 "Tags",
-
                 key=f"tags_{idx}",
-
                 icon=MATERIAL_ICONS["add"],
-
                 type="primary",
-
                 use_container_width=True,
             ):
 
                 open_dialog(
-
                     DIALOG_MODEL_TAGS,
-
-                    payload={
-
-                        "model_id":
-                            row["model_id"],
-
-                        "registry":
-                            registry
-                    }
+                    payload={"model_id": row["model_id"], "registry": registry},
                 )
 
                 st.rerun()
-        

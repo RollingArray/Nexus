@@ -1,10 +1,10 @@
-# DataLense User Guide
+# The Platform User Guide
 
 ## Introduction
 
 Welcome to DataLense.
 
-DataLense is an AI-powered enterprise platform that helps organizations classify metadata, automate review workflows, and measure operational efficiency using machine learning.
+An AI-powered enterprise platform that helps organizations classify metadata, automate review workflows, and measure operational efficiency using machine learning.
 
 ---
 
@@ -289,10 +289,10 @@ Threshold tuning can be performed in Model Validation Studio before deployment.
 
 Predictions are probabilistic and should be reviewed before being used in production or business-critical workflows.
 
-DataLense is intended to assist operational decision-making, not replace human judgment.
+The platform is intended to assist operational decision-making, not replace human judgment.
 
 ---
 
 # Support
 
-For support, contact the DataLense platform administrators or development team.
+For support, contact the platform administrators or development team.

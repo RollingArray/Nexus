@@ -12,11 +12,11 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall prioritize explainable machine learning models and prediction workflows to support governance, auditability, and stakeholder trust.
+The platform shall prioritize explainable machine learning models and prediction workflows to support governance, auditability, and stakeholder trust.
 
 Model selection shall consider explainability as a primary evaluation criterion alongside predictive performance.
 
-Explainability requirements may vary depending on the feature generation strategy employed by the model. DataLense recognizes both interpretable feature representations (e.g., TF-IDF) and semantic embedding representations (e.g., MiniLM) as valid approaches, provided appropriate explainability mechanisms are available.
+Explainability requirements may vary depending on the feature generation strategy employed by the model. The platform recognizes both interpretable feature representations (e.g., TF-IDF) and semantic embedding representations (e.g., MiniLM) as valid approaches, provided appropriate explainability mechanisms are available.
 
 ---
 
@@ -142,7 +142,7 @@ Prediction Evidence Views
 
 ## Explainability by Feature Type
 
-DataLense supports multiple feature generation strategies. Explainability capabilities vary depending on the underlying feature representation.
+The platform supports multiple feature generation strategies. Explainability capabilities vary depending on the underlying feature representation.
 
 ### TF-IDF Models
 

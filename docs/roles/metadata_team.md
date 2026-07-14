@@ -3,13 +3,13 @@
 
 > **Role Overview**
 >
-> The Metadata Team is responsible for preparing, standardizing, enriching, and maintaining enterprise metadata before it is used within DataLense. They ensure that metadata is consistent, complete, and structured to support high-quality AI model training and prediction.
+> The Metadata Team is responsible for preparing, standardizing, enriching, and maintaining enterprise metadata before it is used within the platform. They ensure that metadata is consistent, complete, and structured to support high-quality AI model training and prediction.
 
 ---
 
 ### Primary Objective
 
-The primary objective of the Metadata Team is to transform raw enterprise metadata into standardized, high-quality information that can be trusted across the entire DataLense lifecycle.
+The primary objective of the Metadata Team is to transform raw enterprise metadata into standardized, high-quality information that can be trusted across the entire  platform lifecycle.
 
 By improving metadata quality and consistency, the Metadata Team directly contributes to better model performance and more accurate AI-assisted classifications.
 
@@ -76,7 +76,7 @@ A typical working day may include:
 
 ###### Dataset Preparation
 
-Prepare metadata for ingestion into DataLense.
+Prepare metadata for ingestion into the platform.
 
 ###### Metadata Validation
 
@@ -239,7 +239,7 @@ Continue with the following guides:
 
 **Who is this guide for?**
 
-Individuals responsible for preparing, maintaining, and standardizing enterprise metadata before it enters the DataLense AI lifecycle.
+Individuals responsible for preparing, maintaining, and standardizing enterprise metadata before it enters the platform AI lifecycle.
 
 **Estimated Reading Time**
 

@@ -14,18 +14,14 @@ Studio.
 
 import streamlit as st
 
-from shared.utils.markdown_utils import (
-    load_markdown_file
-)
+from shared.utils.markdown_utils import load_markdown_file
 
-from shared.config.constants import (
-    DOCUMENTATION_VERSION
-)
-
+from shared.config.constants import APP_NAME, DOCUMENTATION_VERSION
 
 # ============================================================
 # DOCUMENTATION STYLE
 # ============================================================
+
 
 def _apply_documentation_style():
 
@@ -83,7 +79,7 @@ def _apply_documentation_style():
 
         </style>
         """,
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
 
@@ -91,44 +87,33 @@ def _apply_documentation_style():
 # DOCUMENT HEADER
 # ============================================================
 
+
 def _render_document_header():
 
-    c1, c2 = st.columns(
-        [8, 2]
-    )
+    c1, c2 = st.columns([8, 2])
 
     with c1:
 
-        st.caption(
-            "DataLense Documentation"
-        )
+        st.caption(f"{APP_NAME} Documentation")
 
     with c2:
 
-        st.caption(
-            f"Version {DOCUMENTATION_VERSION}"
-        )
+        st.caption(f"Version {DOCUMENTATION_VERSION}")
 
     st.divider()
+
 
 # ============================================================
 # MARKDOWN DOCUMENT
 # ============================================================
 
-def render_markdown_document(
-    file_path: str
-):
+
+def render_markdown_document(file_path: str):
 
     _apply_documentation_style()
 
     _render_document_header()
 
-    markdown_content = (
-        load_markdown_file(
-            file_path
-        )
-    )
+    markdown_content = load_markdown_file(file_path)
 
-    st.markdown(
-        markdown_content
-    )
+    st.markdown(markdown_content)

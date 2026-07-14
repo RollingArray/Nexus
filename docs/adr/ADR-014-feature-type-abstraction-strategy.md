@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall treat feature generation as a first-class architectural concern.
+The platform shall treat feature generation as a first-class architectural concern.
 
 All classification pipelines shall declare an explicit feature type that determines how features are generated, persisted, validated, and consumed during inference.
 

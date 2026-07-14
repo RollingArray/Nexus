@@ -8,7 +8,7 @@ Ranjoy Sen
 Purpose:
 --------
 Represents the version and creation
-timestamp for a DataLense artifact.
+timestamp for a platform artifact.
 
 Responsibilities:
 -----------------
@@ -27,6 +27,7 @@ from dataclasses import dataclass
 # ============================================================
 # ARTIFACT VERSION
 # ============================================================
+
 
 @dataclass(frozen=True)
 class ArtifactVersionModel:

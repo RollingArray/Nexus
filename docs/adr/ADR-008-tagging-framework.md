@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall provide a centralized tagging framework to support asset organization, discovery, governance, and future search capabilities.
+The platform shall provide a centralized tagging framework to support asset organization, discovery, governance, and future search capabilities.
 
 Tags shall be managed as reusable platform metadata and may be applied across multiple asset types.
 

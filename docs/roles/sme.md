@@ -3,7 +3,7 @@
 
 > **Role Overview**
 >
-> Subject Matter Experts (SMEs) provide the business knowledge required to ensure metadata classifications accurately represent their intended business meaning. They validate AI recommendations, resolve ambiguous classifications, and continuously improve the quality of enterprise metadata by contributing domain expertise throughout the DataLense lifecycle.
+> Subject Matter Experts (SMEs) provide the business knowledge required to ensure metadata classifications accurately represent their intended business meaning. They validate AI recommendations, resolve ambiguous classifications, and continuously improve the quality of enterprise metadata by contributing domain expertise throughout the platform lifecycle.
 
 ---
 
@@ -11,7 +11,7 @@
 
 The primary objective of a Subject Matter Expert is to ensure that AI-generated metadata classifications accurately reflect real-world business meaning.
 
-SMEs serve as the authoritative source for business interpretation, helping DataLense continuously learn and improve through expert validation and feedback.
+SMEs serve as the authoritative source for business interpretation, helping the platform continuously learn and improve through expert validation and feedback.
 
 ---
 

@@ -1,10 +1,10 @@
 """
-DataLense Environment Validation
+Platform Environment Validation
 
 Purpose:
 --------
 Validates deployment readiness
-for DataLense.
+for the platform.
 
 Usage:
 ------
@@ -15,32 +15,21 @@ import sys
 import os
 import platform
 import importlib
-from importlib.metadata import (
-    version,
-    PackageNotFoundError
-)
+from importlib.metadata import version, PackageNotFoundError
+
+from shared.config.constants import APP_NAME
 
 # ============================================================
 # PROJECT PATH
 # ============================================================
 
-CURRENT_DIR = os.path.dirname(
-    os.path.abspath(__file__)
-)
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-PROJECT_ROOT = os.path.abspath(
-    os.path.join(
-        CURRENT_DIR,
-        ".."
-    )
-)
+PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
 
 if PROJECT_ROOT not in sys.path:
 
-    sys.path.insert(
-        0,
-        PROJECT_ROOT
-    )
+    sys.path.insert(0, PROJECT_ROOT)
 
 # ============================================================
 # CONFIGURATION
@@ -51,15 +40,9 @@ if PROJECT_ROOT not in sys.path:
 # ============================================================
 
 PACKAGE_IMPORTS = {
-
-    "scikit-learn":
-        "sklearn",
-
-    "sentence-transformers":
-        "sentence_transformers",
-
-    "streamlit-local-storage":
-        "streamlit_local_storage"
+    "scikit-learn": "sklearn",
+    "sentence-transformers": "sentence_transformers",
+    "streamlit-local-storage": "streamlit_local_storage",
 }
 
 
@@ -67,56 +50,28 @@ def load_requirements():
 
     requirements = {}
 
-    requirements_path = os.path.join(
-        PROJECT_ROOT,
-        "requirements.txt"
-    )
+    requirements_path = os.path.join(PROJECT_ROOT, "requirements.txt")
 
-    with open(
-
-        requirements_path,
-
-        "r",
-
-        encoding="utf-8"
-
-    ) as file:
+    with open(requirements_path, "r", encoding="utf-8") as file:
 
         for line in file:
 
             line = line.strip()
 
-            if (
-
-                not line
-
-                or line.startswith("#")
-
-            ):
+            if not line or line.startswith("#"):
 
                 continue
 
-            package, version = (
-                line.split("==")
-            )
+            package, version = line.split("==")
 
-            import_name = (
-                PACKAGE_IMPORTS.get(
-                    package,
-                    package.replace("-", "_")
-                )
-            )
+            import_name = PACKAGE_IMPORTS.get(package, package.replace("-", "_"))
 
-            requirements[
-                import_name
-            ] = version
+            requirements[import_name] = version
 
     return requirements
 
 
-REQUIRED_PACKAGES = (
-    load_requirements()
-)
+REQUIRED_PACKAGES = load_requirements()
 
 failed = False
 
@@ -126,7 +81,7 @@ failed = False
 
 print("\n")
 print("=" * 80)
-print("DataLense Environment Validation")
+print(f"{APP_NAME} Environment Validation")
 print("=" * 80)
 
 # ============================================================
@@ -135,21 +90,11 @@ print("=" * 80)
 
 print("\n[System Information]")
 
-print(
-    f"OS                : "
-    f"{platform.system()} "
-    f"{platform.release()}"
-)
+print(f"OS                : " f"{platform.system()} " f"{platform.release()}")
 
-print(
-    f"Architecture      : "
-    f"{platform.machine()}"
-)
+print(f"Architecture      : " f"{platform.machine()}")
 
-print(
-    f"Python Version    : "
-    f"{platform.python_version()}"
-)
+print(f"Python Version    : " f"{platform.python_version()}")
 
 # ============================================================
 # PYTHON VERSION
@@ -162,19 +107,13 @@ minor = sys.version_info.minor
 
 if major == 3 and minor == 11:
 
-    print(
-        "[PASS] Python 3.11 detected"
-    )
+    print("[PASS] Python 3.11 detected")
 
 else:
 
     failed = True
 
-    print(
-        f"[FAIL] Python "
-        f"{major}.{minor} detected. "
-        f"Python 3.11.x required."
-    )
+    print(f"[FAIL] Python " f"{major}.{minor} detected. " f"Python 3.11.x required.")
 
 # ============================================================
 # PACKAGE VALIDATION
@@ -182,93 +121,46 @@ else:
 
 print("\n[Package Validation]")
 
-for package, expected_version in (
-    REQUIRED_PACKAGES.items()
-):
+for package, expected_version in REQUIRED_PACKAGES.items():
 
     try:
 
-        module = importlib.import_module(
-            package
-        )
+        module = importlib.import_module(package)
 
         try:
 
-            installed_version = version(
-
-                package.replace(
-                    "_",
-                    "-"
-                )
-
-            )
+            installed_version = version(package.replace("_", "-"))
 
         except PackageNotFoundError:
 
-            installed_version = getattr(
-
-                module,
-
-                "__version__",
-
-                None
-            )
+            installed_version = getattr(module, "__version__", None)
 
         if installed_version is None:
 
-            print(
-
-                f"[WARN] "
-
-                f"{package:<30}"
-
-                "Version unavailable"
-
-            )
+            print(f"[WARN] " f"{package:<30}" "Version unavailable")
 
             continue
 
         if installed_version == expected_version:
 
-            print(
-
-                f"[PASS] "
-
-                f"{package:<30}"
-
-                f"{installed_version}"
-
-            )
+            print(f"[PASS] " f"{package:<30}" f"{installed_version}")
 
         else:
 
             failed = True
 
             print(
-
                 f"[FAIL] "
-
                 f"{package:<30}"
-
                 f"{installed_version}"
-
                 f" (Expected {expected_version})"
-
             )
 
     except Exception as ex:
 
         failed = True
 
-        print(
-
-            f"[FAIL] "
-
-            f"{package:<30}"
-
-            f"{str(ex)}"
-
-        )
+        print(f"[FAIL] " f"{package:<30}" f"{str(ex)}")
 
 # ============================================================
 # DIRECTORY VALIDATION
@@ -277,48 +169,26 @@ for package, expected_version in (
 print("\n[Directory Validation]")
 
 directories = [
-
     "assets",
-
     "storage",
-
     "storage/users",
-
     "storage/datasets",
-
     "storage/metadata",
-
     "storage/models",
-
     "storage/validation_runs",
-
 ]
 
 for directory in directories:
 
-    if os.path.isdir(
-        directory
-    ):
+    if os.path.isdir(directory):
 
-        print(
-
-            f"[PASS] "
-
-            f"{directory}"
-
-        )
+        print(f"[PASS] " f"{directory}")
 
     else:
 
         failed = True
 
-        print(
-
-            f"[FAIL] "
-
-            f"{directory}"
-
-        )
+        print(f"[FAIL] " f"{directory}")
 
 # ============================================================
 # XGBOOST VALIDATION
@@ -328,24 +198,17 @@ print("\n[XGBoost Runtime Validation]")
 
 try:
 
-    from xgboost import (
-        XGBClassifier
-    )
+    from xgboost import XGBClassifier
 
     model = XGBClassifier()
 
-    print(
-        "[PASS] XGBoost runtime loaded"
-    )
+    print("[PASS] XGBoost runtime loaded")
 
 except Exception as ex:
 
     failed = True
 
-    print(
-        f"[FAIL] XGBoost runtime: "
-        f"{ex}"
-    )
+    print(f"[FAIL] XGBoost runtime: " f"{ex}")
 
 # ============================================================
 # TORCH VALIDATION
@@ -357,20 +220,13 @@ try:
 
     import torch
 
-    print(
-        f"[PASS] Torch loaded "
-        f"(CUDA Available: "
-        f"{torch.cuda.is_available()})"
-    )
+    print(f"[PASS] Torch loaded " f"(CUDA Available: " f"{torch.cuda.is_available()})")
 
 except Exception as ex:
 
     failed = True
 
-    print(
-        f"[FAIL] Torch runtime: "
-        f"{ex}"
-    )
+    print(f"[FAIL] Torch runtime: " f"{ex}")
 
 # ============================================================
 # SENTENCE TRANSFORMERS
@@ -380,22 +236,15 @@ print("\n[Sentence Transformer Validation]")
 
 try:
 
-    from sentence_transformers import (
-        SentenceTransformer
-    )
+    from sentence_transformers import SentenceTransformer
 
-    print(
-        "[PASS] Sentence Transformers loaded"
-    )
+    print("[PASS] Sentence Transformers loaded")
 
 except Exception as ex:
 
     failed = True
 
-    print(
-        f"[FAIL] Sentence Transformers: "
-        f"{ex}"
-    )
+    print(f"[FAIL] Sentence Transformers: " f"{ex}")
 
 # ============================================================
 # STREAMLIT VALIDATION
@@ -407,19 +256,13 @@ try:
 
     import streamlit
 
-    print(
-        f"[PASS] Streamlit "
-        f"{streamlit.__version__}"
-    )
+    print(f"[PASS] Streamlit " f"{streamlit.__version__}")
 
 except Exception as ex:
 
     failed = True
 
-    print(
-        f"[FAIL] Streamlit: "
-        f"{ex}"
-    )
+    print(f"[FAIL] Streamlit: " f"{ex}")
 
 # ============================================================
 # PROJECT BOOTSTRAP VALIDATION
@@ -429,29 +272,21 @@ print("\n[Project Bootstrap Validation]")
 
 try:
 
-    from shared.config.path_setup import (
-        setup_project_path
-    )
+    from shared.config.path_setup import setup_project_path
 
-    from shared.config.bootstrap import (
-        bootstrap
-    )
+    from shared.config.bootstrap import bootstrap
 
     setup_project_path()
 
     bootstrap()
 
-    print(
-        "[PASS] Project bootstrap completed successfully"
-    )
+    print("[PASS] Project bootstrap completed successfully")
 
 except Exception as ex:
 
     failed = True
 
-    print(
-        f"[FAIL] Project bootstrap: {ex}"
-    )
+    print(f"[FAIL] Project bootstrap: {ex}")
 
 # ============================================================
 # SUMMARY
@@ -462,23 +297,15 @@ print("=" * 80)
 
 if failed:
 
-    print(
-        "ENVIRONMENT STATUS: FAILED"
-    )
+    print("ENVIRONMENT STATUS: FAILED")
 
-    print(
-        "One or more validations failed."
-    )
+    print("One or more validations failed.")
 
 else:
 
-    print(
-        "ENVIRONMENT STATUS: PASSED"
-    )
+    print("ENVIRONMENT STATUS: PASSED")
 
-    print(
-        "DataLense deployment environment is ready."
-    )
+    print(f"{APP_NAME} deployment environment is ready.")
 
 print("=" * 80)
 print("\n")

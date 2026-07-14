@@ -3,7 +3,7 @@
 
 > **Role Overview**
 >
-> Data Stewards are responsible for ensuring that datasets used throughout DataLense are accurate, complete, governed, and ready for machine learning. They serve as custodians of enterprise metadata, maintaining data quality and ensuring that every dataset entering the platform meets organizational standards.
+> Data Stewards are responsible for ensuring that datasets used throughout the platform are accurate, complete, governed, and ready for machine learning. They serve as custodians of enterprise metadata, maintaining data quality and ensuring that every dataset entering the platform meets organizational standards.
 
 ---
 
@@ -73,7 +73,7 @@ A typical working day may include:
 
 ###### Dataset Upload
 
-Register new enterprise metadata within DataLense.
+Register new enterprise metadata within the platform.
 
 ###### Dataset Registry
 
@@ -122,7 +122,7 @@ Typical deliverables include:
 
 ### Collaboration
 
-Data Stewards work closely with multiple teams throughout the DataLense lifecycle.
+Data Stewards work closely with multiple teams throughout the platform lifecycle.
 
 | Role             | Collaboration                               |
 | ---------------- | ------------------------------------------- |

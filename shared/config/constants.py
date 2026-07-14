@@ -41,20 +41,21 @@ RELEASE_NOTES_DOCS_DIR = os.path.join(DOCS_DIR, "release_notes")
 # APP METADATA
 # ============================================================
 
-APP_NAME = "DataLense AI Platform"
+APP_NAME = "DataLense"
+
+APP_KEY = APP_NAME.lower().replace(" ", "_")
 
 APP_DESCRIPTION = "Cognitive Data Classification Suit"
 
 APP_VERSION = "v1.0.0"
 
-COPYRIGHT_TEXT = "DataLense AI Platform © 2026 Collins Aerospace"
-
+COPYRIGHT_TEXT = f"{APP_NAME} AI Platform © 2026 Collins Aerospace"
 
 # ============================================================
 # LOGOS
 # ============================================================
 
-APP_LOGO_PATH = os.path.join(LOGOS_DIR, "datalense_logo.svg")
+APP_LOGO_PATH = os.path.join(LOGOS_DIR, "app_logo.svg")
 
 ORG_LOGO_PATH = os.path.join(LOGOS_DIR, "org_logo.svg")
 
@@ -274,7 +275,7 @@ SYSTEM_USER_NAME = "SYSTEM"
 
 USER_ID_PREFIX = "USR"
 
-USER_ID_KEY = "datalense.user.id"
+USER_ID_KEY = f"{APP_KEY}.user.id"
 
 USER_ID_PADDING = 6
 

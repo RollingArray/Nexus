@@ -3,7 +3,7 @@
 
 > **Studio Overview**
 >
-> Training Studio is the machine learning development environment within DataLense where governed enterprise metadata is transformed into intelligent AI models. It provides a controlled, repeatable, and transparent process for training, evaluating, comparing, and preparing metadata classification models for enterprise deployment.
+> Training Studio is the machine learning development environment within the platform where governed enterprise metadata is transformed into intelligent AI models. It provides a controlled, repeatable, and transparent process for training, evaluating, comparing, and preparing metadata classification models for enterprise deployment.
 
 ---
 
@@ -17,7 +17,7 @@ Training Studio enables organizations to continuously improve metadata classific
 
 ### Why Training Studio Matters
 
-The quality of every prediction produced by DataLense begins here.
+The quality of every prediction produced by the platform begins here.
 
 Training Studio ensures that machine learning models are:
 
@@ -383,7 +383,7 @@ Its outputs are consumed by:
 * Validation Studio
 * Prediction Studio
 
-Training Studio serves as the foundation for all AI models within DataLense.
+Training Studio serves as the foundation for all AI models within the platform.
 
 ---
 

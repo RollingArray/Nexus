@@ -1,10 +1,10 @@
-# DataLense Developer Guide
+# Developer Guide
 
 ## Document Information
 
 | Field        | Value                                |
 | ------------ | ------------------------------------ |
-| Product      | DataLense                            |
+| Product      | <product_name>                       |
 | Version      | v1.0.0                               |
 | Audience     | Developers, Architects, Contributors |
 | Created      | 2025-09-15                           |
@@ -16,7 +16,7 @@
 
 ## Purpose
 
-DataLense is an AI-powered data classification platform designed to support the complete machine learning lifecycle for classification use cases.
+This AI-powered data classification platform is designed to support the complete machine learning lifecycle for classification use cases.
 
 The platform provides capabilities for:
 
@@ -113,7 +113,7 @@ Platform Studio
 
 ## Architectural Principles
 
-DataLense follows the following principles:
+The platform follows the following principles:
 
 ### Separation of Concerns
 
@@ -264,7 +264,7 @@ pip install -r requirements.txt
 
 ### Validate the Environment
 
-Before launching DataLense, verify that the development environment is correctly configured.
+Before launching this platform, verify that the development environment is correctly configured.
 
 ```bash
 python scripts/validate_datalense_environment.py
@@ -276,17 +276,17 @@ The validation performs the following checks:
 - Runtime dependencies
 - Required storage directories
 - Project bootstrap
-- DataLense startup readiness
+- The platform startup readiness
 
 Expected result:
 
 ```text
 ENVIRONMENT STATUS: PASSED
 
-DataLense deployment environment is ready.
+The platform deployment environment is ready.
 ```
 
-### Start DataLense
+### Start The platform
 
 ```bash
 streamlit run apps/platform_studio/app.py
@@ -362,7 +362,7 @@ python -c "from sentence_transformers import SentenceTransformer; print('sentenc
 
 # 8. Storage Architecture
 
-DataLense uses filesystem-based storage.
+The platform uses filesystem-based storage.
 
 ## Storage Structure
 
@@ -514,7 +514,7 @@ Capabilities:
 
 ---
 
-# 9. Running DataLense
+# 9. Running The platform
 
 Launch:
 
@@ -563,7 +563,7 @@ Potential integrations:
 
 # 12. Enterprise Deployment Considerations
 
-DataLense supports:
+The platform supports:
 
 * Local Deployment
 * Enterprise Network Deployment
@@ -651,4 +651,4 @@ Whenever a new capability is added:
 4. Update Section 12 (Enterprise Deployment Considerations) if deployment behavior changes
 5. Update Section 13 (Troubleshooting) for new platform dependencies
 
-This structure is intentionally designed to remain stable as DataLense evolves.
+This structure is intentionally designed to remain stable as the platform evolves.

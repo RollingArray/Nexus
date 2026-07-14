@@ -18,7 +18,7 @@ from shared.ui.components.section_title import render_section_title
 
 from shared.ui.components.confusion_matrix import extract_risk_metrics
 
-from shared.config.constants import MATERIAL_ICONS
+from shared.config.constants import APP_NAME, MATERIAL_ICONS
 
 from shared.config.constants import MATERIAL_ICONS
 
@@ -53,12 +53,12 @@ def render_safety_banner(model_a, model_b, meta_a, meta_b):
 
         render_section_title(
             "Model Safety Comparison",
-            """
+            f"""
             Compare deployment risk based on incorrect
             automated classifications. Lower Wrong Auto
             values indicate safer operational behavior.
             Use this analysis to inform promotion decisions
-            and production assignments across the DataLense platform.
+            and production assignments across the {APP_NAME} platform.
             """,
         )
 

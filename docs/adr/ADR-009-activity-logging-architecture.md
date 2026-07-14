@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall capture platform activities as structured events to support auditability, governance, traceability, and future operational analytics.
+The platform shall capture platform activities as structured events to support auditability, governance, traceability, and future operational analytics.
 
 Activity records shall be stored independently from application logs.
 

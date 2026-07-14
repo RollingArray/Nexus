@@ -6,7 +6,7 @@ Enterprise AI-Powered Data Classification and Model Operations Platform
 
 ## Overview
 
-DataLense is an enterprise AI platform for metadata classification, model operations, and AI-assisted review workflows.
+An enterprise AI platform for metadata classification, model operations, and AI-assisted review workflows.
 
 The platform enables organizations to:
 
@@ -17,7 +17,7 @@ The platform enables organizations to:
 * Measure automation coverage and operational impact
 * Support human-in-the-loop review processes
 
-DataLense is designed as a modular AI Operations platform with dedicated studios for dataset management, training, validation, model governance, and prediction execution.
+The platform is designed as a modular AI Operations platform with dedicated studios for dataset management, training, validation, model governance, and prediction execution.
 
 ---
 
@@ -182,7 +182,7 @@ Data-Lense-Platform/
 
 ## Supported Python Version
 
-DataLense officially supports:
+The platform officially supports:
 
 ```text
 Python 3.11.x
@@ -202,7 +202,7 @@ v1.0.0
 
 ## Disclaimer
 
-DataLense is intended for enterprise evaluation, review, and AI-assisted decision support workflows.
+The platform is intended for enterprise evaluation, review, and AI-assisted decision support workflows.
 
 Predictions should be validated through appropriate governance and review processes before use in business-critical operations.
 

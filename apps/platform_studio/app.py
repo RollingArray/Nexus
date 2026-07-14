@@ -1,13 +1,9 @@
 import sys
 import os
 
-CURRENT_DIR = os.path.dirname(
-    os.path.abspath(__file__)
-)
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-PROJECT_ROOT = os.path.abspath(
-    os.path.join(CURRENT_DIR, "../../")
-)
+PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, "../../"))
 
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
@@ -20,51 +16,37 @@ bootstrap()
 
 import streamlit as st
 
-from apps.platform_studio.core.navigation import (
-    render_navigation,
-    render_selected_page
-)
+from apps.platform_studio.core.navigation import render_navigation, render_selected_page
 
-from shared.services.user_context_service import (
-    UserContextService
-)
+from shared.services.user_context_service import UserContextService
 
-from apps.user_studio.ui.user_screen import (
-    render_user_screen
-)
+from apps.user_studio.ui.user_screen import render_user_screen
 
-from shared.ui.theme import (
-    apply_platform_theme
-)
+from shared.ui.theme import apply_platform_theme
+
+from shared.config.constants import APP_NAME
 
 # ============================================================
 # PAGE CONFIG
 # ============================================================
 
-st.set_page_config(
-    page_title="DataLense Platform",
-    page_icon="🧠",
-    layout="wide"
-)
+st.set_page_config(page_title=f"{APP_NAME} Platform", page_icon="🧠", layout="wide")
 
 # ============================================================
 # PAGE THEME
 # ============================================================
 apply_platform_theme()
-     
+
 # ============================================================
 # MAIN
 # ============================================================
 
+
 def main():
 
-    user_service = (
-        UserContextService()
-    )
+    user_service = UserContextService()
 
-    user = (
-        user_service.resolve_current_user()
-    )
+    user = user_service.resolve_current_user()
 
     if user is None:
 
@@ -72,13 +54,9 @@ def main():
 
         return
 
-    selected_page = (
-        render_navigation()
-    )
+    selected_page = render_navigation()
 
-    render_selected_page(
-        selected_page
-    )
+    render_selected_page(selected_page)
 
 
 if __name__ == "__main__":

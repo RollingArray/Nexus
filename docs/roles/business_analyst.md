@@ -3,7 +3,7 @@
 
 > **Role Overview**
 >
-> Business Analysts are the primary consumers of DataLense prediction results. Their responsibility is to review AI-generated classifications, validate business relevance, resolve uncertain predictions, and ensure that metadata remains accurate and aligned with business objectives.
+> Business Analysts are the primary consumers of the platform prediction results. Their responsibility is to review AI-generated classifications, validate business relevance, resolve uncertain predictions, and ensure that metadata remains accurate and aligned with business objectives.
 
 ---
 

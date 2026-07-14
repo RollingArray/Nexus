@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall manage datasets, models, deployments, tags, and platform activities through metadata registries.
+The platform shall manage datasets, models, deployments, tags, and platform activities through metadata registries.
 
 Platform workflows shall operate against metadata rather than directly against physical files whenever possible.
 

@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall organize platform capabilities into independent business-focused studios.
+The platform shall organize platform capabilities into independent business-focused studios.
 
 Each studio represents a distinct functional area of the platform and owns its user experience, business logic, and workflows.
 

@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall use a centralized dialog framework for managing modal interactions across the platform.
+The platform shall use a centralized dialog framework for managing modal interactions across the platform.
 
 Dialog lifecycle, routing, and state management shall be handled through shared platform services rather than individual studios.
 

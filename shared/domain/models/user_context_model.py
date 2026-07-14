@@ -7,7 +7,7 @@ Ranjoy Sen
 
 Purpose:
 --------
-Represents a DataLense user context.
+Represents a platform user context.
 
 This model is independent of the
 authentication mechanism and will

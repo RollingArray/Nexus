@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall standardize on Python 3.11 as the supported runtime version for development, testing, and deployment.
+The platform shall standardize on Python 3.11 as the supported runtime version for development, testing, and deployment.
 
 All platform documentation, installation procedures, and deployment artifacts shall target Python 3.11.
 

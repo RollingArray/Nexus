@@ -3,7 +3,7 @@
 
 > Studio Overview
 >
-> Dataset Studio is the entry point into the DataLense platform. It provides a centralized environment for onboarding, validating, governing, and managing metadata datasets that will be used throughout the AI lifecycle. Every machine learning model within DataLense begins with a trusted dataset, making Dataset Studio the foundation of the platform.
+> Dataset Studio is the entry point into the platform platform. It provides a centralized environment for onboarding, validating, governing, and managing metadata datasets that will be used throughout the AI lifecycle. Every machine learning model within the platform begins with a trusted dataset, making Dataset Studio the foundation of the platform.
 
 ---
 
@@ -48,7 +48,7 @@ Dataset Studio helps organizations:
 The Dataset Studio typically supports the following lifecycle:
 
 1. Collect metadata from enterprise systems.
-2. Upload datasets into DataLense.
+2. Upload datasets into the platform.
 3. Validate dataset structure.
 4. Review metadata quality.
 5. Register the dataset.
@@ -62,7 +62,7 @@ The Dataset Studio typically supports the following lifecycle:
 
 ###### Dataset Upload
 
-Import enterprise metadata into DataLense for further processing.
+Import enterprise metadata into the platform for further processing.
 
 Supported sources may include:
 

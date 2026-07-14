@@ -14,7 +14,7 @@ comparison and analysis.
 
 import streamlit as st
 
-from shared.config.constants import MATERIAL_ICONS
+from shared.config.constants import APP_NAME, MATERIAL_ICONS
 from shared.ui.components.section_title import render_section_title
 
 # ============================================================
@@ -49,12 +49,12 @@ def render_model_selector(df):
 
         render_section_title(
             "Model Comparison Setup",
-            """
+            f"""
             Select two registered models to compare
             performance metrics, operational risk,
             and deployment readiness. Use the insights
             from this analysis to inform promotion decisions
-            and production assignments across the DataLense platform.
+            and production assignments across the {APP_NAME} platform.
             """,
         )
 

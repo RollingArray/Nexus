@@ -12,7 +12,7 @@ Ranjoy Sen
 
 ## Decision
 
-DataLense shall use filesystem-based persistence for datasets, model artifacts, metadata registries, and deployment assets.
+The platform shall use filesystem-based persistence for datasets, model artifacts, metadata registries, and deployment assets.
 
 The platform shall not require a database for core functionality.
 

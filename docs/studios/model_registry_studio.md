@@ -3,13 +3,13 @@
 
 > **Studio Overview**
 >
-> Model Registry Studio is the central repository for managing the complete lifecycle of machine learning models within DataLense. It provides a governed environment for registering, versioning, approving, deploying, monitoring, and retiring AI models while maintaining full traceability and auditability.
+> Model Registry Studio is the central repository for managing the complete lifecycle of machine learning models within the platform. It provides a governed environment for registering, versioning, approving, deploying, monitoring, and retiring AI models while maintaining full traceability and auditability.
 
 ---
 
 ### Purpose
 
-The purpose of Model Registry Studio is to establish a single source of truth for every machine learning model created within DataLense.
+The purpose of Model Registry Studio is to establish a single source of truth for every machine learning model created within the platform.
 
 It ensures that every model is:
 
@@ -347,7 +347,7 @@ Model Registry Studio integrates with:
 * Prediction Studio
 * Governance Framework
 
-It acts as the authoritative source for production-ready machine learning models across the DataLense platform.
+It acts as the authoritative source for production-ready machine learning models across the platform.
 
 ---
 

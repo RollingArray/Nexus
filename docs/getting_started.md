@@ -9,7 +9,7 @@
 
 #### What is DataLense?
 
-DataLense is an AI-powered metadata classification platform designed to automate metadata discovery, classification, validation, and governance.
+An AI-powered metadata classification platform designed to automate metadata discovery, classification, validation, and governance.
 
 ###### Key Benefits
 
@@ -21,7 +21,7 @@ DataLense is an AI-powered metadata classification platform designed to automate
 
 ---
 
-#### Who Uses DataLense?
+#### Who Uses This platform?
 
 | Role | Primary Responsibility |
 |--------|--------|

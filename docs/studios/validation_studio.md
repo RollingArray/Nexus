@@ -3,7 +3,7 @@
 
 > **Studio Overview**
 >
-> Validation Studio is the quality assurance and governance gateway for machine learning models within DataLense. It provides a structured environment for evaluating model performance, validating prediction quality, assessing business readiness, and ensuring that only trusted models are promoted to production.
+> Validation Studio is the quality assurance and governance gateway for machine learning models within the platform. It provides a structured environment for evaluating model performance, validating prediction quality, assessing business readiness, and ensuring that only trusted models are promoted to production.
 
 ---
 

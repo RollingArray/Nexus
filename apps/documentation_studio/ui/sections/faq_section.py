@@ -8,23 +8,20 @@ Ranjoy Sen
 Purpose:
 --------
 Renders frequently asked
-questions about DataLense.
+questions about the platform.
 """
 
-from shared.config.constants import (
-    FAQ_DOC
-)
+from shared.config.constants import FAQ_DOC
 
 from apps.documentation_studio.ui.components.markdown_document import (
-    render_markdown_document
+    render_markdown_document,
 )
 
 # ============================================================
 # FAQ SECTION
 # ============================================================
 
+
 def render_faq_section():
 
-    render_markdown_document(
-        FAQ_DOC
-    )
+    render_markdown_document(FAQ_DOC)

@@ -5,15 +5,15 @@
 
 #### General
 
-###### What is DataLense?
+###### What is this platform?
 
-DataLense is an AI-powered metadata classification platform that automates the classification of enterprise metadata while maintaining governance and explainability.
+The platform is an AI-powered metadata classification platform that automates the classification of enterprise metadata while maintaining governance and explainability.
 
 ---
 
-###### Who should use DataLense?
+###### Who should use this platform?
 
-DataLense is designed for:
+The platform is designed for:
 
 - Data Stewards
 - Metadata Teams
@@ -28,7 +28,7 @@ DataLense is designed for:
 
 ###### What file formats are supported?
 
-Currently DataLense supports Microsoft Excel (.xlsx) datasets for metadata onboarding.
+Currently this platform supports Microsoft Excel (.xlsx) datasets for metadata onboarding.
 
 ###### Can I modify a dataset after registration?
 
@@ -40,7 +40,7 @@ Yes. Updated datasets can be uploaded and governed through Dataset Studio.
 
 ###### Which algorithms are currently supported?
 
-DataLense currently supports machine learning classification pipelines based on Scikit-learn and XGBoost.
+The platform currently supports machine learning classification pipelines based on Scikit-learn and XGBoost.
 
 ###### Can multiple models exist simultaneously?
 
@@ -72,7 +72,7 @@ Yes. Prediction results can be exported for downstream analysis and business rev
 
 ###### Are predictions auditable?
 
-Yes. DataLense maintains prediction metadata, model versions, and validation history to support auditability.
+Yes. The platform maintains prediction metadata, model versions, and validation history to support auditability.
 
 ---
 
@@ -86,4 +86,4 @@ Start with the **Getting Started** guide, then review the **End-to-End Workflow*
 
 #### Support
 
-If your question is not covered here, contact the DataLense platform owner or consult the latest release notes.
+If your question is not covered here, contact the platform owner or consult the latest release notes.

@@ -7,7 +7,7 @@ Ranjoy Sen
 
 Purpose:
 --------
-Represents a DataLense user.
+Represents a platform user.
 
 This model is independent of the
 authentication mechanism and will
@@ -18,10 +18,10 @@ from dataclasses import dataclass
 
 from datetime import datetime
 
-
 # ============================================================
 # USER
 # ============================================================
+
 
 @dataclass(slots=True)
 class UserModel:
