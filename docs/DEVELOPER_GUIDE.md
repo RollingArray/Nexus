@@ -267,7 +267,7 @@ pip install -r requirements.txt
 Before launching this platform, verify that the development environment is correctly configured.
 
 ```bash
-python scripts/validate_environment.py
+python -m scripts.validate_environment
 ```
 The validation performs the following checks:
 

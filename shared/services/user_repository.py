@@ -57,8 +57,9 @@ class UserRepository:
 
         users = self._read()
 
-        if any(user.user_id == "USR_0001" for user in users):
+        system_user_exists = any(user.user_id == SYSTEM_USER_ID for user in users)
 
+        if system_user_exists:
             return
 
         users.append(
@@ -122,6 +123,9 @@ class UserRepository:
     def add(self, user: UserModel):
 
         users = self._read()
+
+        if any(existing.user_id == user.user_id for existing in users):
+            return
 
         users.append(user)
 
