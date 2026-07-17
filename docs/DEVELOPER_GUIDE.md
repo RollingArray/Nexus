@@ -267,7 +267,7 @@ pip install -r requirements.txt
 Before launching this platform, verify that the development environment is correctly configured.
 
 ```bash
-python scripts/validate_datalense_environment.py
+python scripts/validate_environment.py
 ```
 The validation performs the following checks:
 

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Welcome to DataLense.
+Welcome to Nexus.
 
 An AI-powered enterprise platform that helps organizations classify metadata, automate review workflows, and measure operational efficiency using machine learning.
 

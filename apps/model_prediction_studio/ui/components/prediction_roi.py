@@ -176,7 +176,7 @@ def render_prediction_roi(summary):
 
         manual_cost = roi["five_year_manual_cost"]
 
-        datalense_cost = roi["five_year_ai_cost"]
+        platform_cost = roi["five_year_ai_cost"]
 
         savings = roi["five_year_savings"]
 
@@ -204,9 +204,9 @@ def render_prediction_roi(summary):
         fig.add_trace(
             go.Bar(
                 y=[f"Using {APP_NAME}"],
-                x=[datalense_cost],
+                x=[platform_cost],
                 orientation="h",
-                text=[f"${datalense_cost:,.0f}"],
+                text=[f"${platform_cost:,.0f}"],
                 textposition="inside",
                 name="Governed Review Cost",
                 marker=dict(color="#3B82F6"),

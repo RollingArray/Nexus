@@ -41,7 +41,7 @@ RELEASE_NOTES_DOCS_DIR = os.path.join(DOCS_DIR, "release_notes")
 # APP METADATA
 # ============================================================
 
-APP_NAME = "DataLense"
+APP_NAME = "Nexus"
 
 APP_KEY = APP_NAME.lower().replace(" ", "_")
 
@@ -49,7 +49,7 @@ APP_DESCRIPTION = "Cognitive Data Classification Suit"
 
 APP_VERSION = "v1.0.0"
 
-COPYRIGHT_TEXT = f"{APP_NAME} AI Platform © 2026 Collins Aerospace"
+COPYRIGHT_TEXT = f"{APP_NAME} AI Platform © 2026 RollingArray"
 
 # ============================================================
 # LOGOS

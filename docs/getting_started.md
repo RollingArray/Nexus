@@ -1,13 +1,13 @@
 
 ### Getting Started
 
-> Welcome to DataLense.
+> Welcome to Nexus.
 >
 > This guide introduces the platform and helps new users navigate the metadata classification lifecycle.
 
 ---
 
-#### What is DataLense?
+#### What is Nexus?
 
 An AI-powered metadata classification platform designed to automate metadata discovery, classification, validation, and governance.
 

@@ -1,4 +1,4 @@
-# DataLense Platform
+# Nexus Platform
 
 Enterprise AI-Powered Data Classification and Model Operations Platform
 
@@ -210,6 +210,6 @@ Predictions should be validated through appropriate governance and review proces
 
 ## Copyright
 
-© 2026 Collins Aerospace
+© 2026 RollingArray
 
 All rights reserved.

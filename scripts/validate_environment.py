@@ -8,7 +8,7 @@ for the platform.
 
 Usage:
 ------
-python validate_datalense_environment.py
+python validate_environment.py
 """
 
 import sys
