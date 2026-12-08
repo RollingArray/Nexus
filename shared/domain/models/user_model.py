@@ -35,3 +35,6 @@ class UserModel:
     created_on: datetime | None = None
 
     last_login: datetime | None = None
+
+    # Optional verified corporate directory profile.
+    ad_profile: dict[str, str] | None = None

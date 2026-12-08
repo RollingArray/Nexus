@@ -1,154 +1,122 @@
-"""
-User Context Service
+"""Resolve application identity exclusively from a verified JWT."""
 
-Author:
--------
-Ranjoy Sen
-
-Purpose:
---------
-Provides the current platform
-user context.
-
-Responsible for restoring,
-creating and clearing the
-current user.
-"""
-
-from datetime import datetime
-import uuid
-
-from shared.services.browser_storage_service import BrowserStorageService
-
-from shared.domain.models.user_model import UserModel
-
-from shared.domain.models.user_context_model import UserContextModel
-
+from shared.security.auth_session import AuthSession
+from shared.security.authenticated_user_repository import AuthenticatedUserRepository
+from shared.security.authentication_provider import get_token_service
 from shared.services.session_service import SessionService
-
-from shared.services.user_repository import UserRepository
-
-# ============================================================
-# USER CONTEXT SERVICE
-# ============================================================
 
 
 class UserContextService:
+    def __init__(self, session_service=None):
+        self._repository = AuthenticatedUserRepository()
+        self._session_service = (
+            session_service
+            if session_service is not None
+            else SessionService()
+        )
+        self._token_service = None
 
-    def __init__(self):
+    def _get_token_service(self):
+        if self._token_service is None:
+            self._token_service = get_token_service()
+        return self._token_service
 
-        self._repository = UserRepository()
+    def initialize_browser_session(self):
+        """Load browser cookie state before processing authentication."""
+        initialize = getattr(
+            self._session_service,
+            "initialize_browser_cookie",
+            None,
+        )
+        if initialize is not None:
+            initialize()
 
-        self._session_service = SessionService()
+    def start_authenticated_session(self, auth_session: AuthSession):
+        if auth_session is None:
+            raise ValueError("An authenticated session is required.")
 
-        self._browser_storage = BrowserStorageService()
+        identity = self._get_token_service().validate_access_token(
+            auth_session.access_token
+        )
 
-    # ========================================================
-    # CURRENT USER
-    # ========================================================
+        if (
+            identity.user_id != auth_session.user.user_id
+            or identity.email.strip().lower()
+            != auth_session.user.email.strip().lower()
+        ):
+            raise ValueError("The authenticated identity does not match its token.")
 
-    def get_current_user(self) -> UserModel | None:
-
-        session = self._session_service.get_current_session()
-
-        if session is None:
-
-            return None
-
-        return self._repository.find_by_user_id(session.user_id)
-
-    # ============================================================
-    # START SESSION
-    # ============================================================
-
-    def start_session(self, request: UserContextModel) -> UserModel:
-
-        user = self._repository.find_by_email(request.email)
+        user = self._repository.find_by_user_id(identity.user_id)
 
         if user is None:
+            raise ValueError("The authenticated user no longer exists.")
 
-            user = UserModel(
-                user_id=f"USR_{uuid.uuid4()}",
-                email=request.email.lower(),
-                display_name=self._build_display_name(request.email),
-                created_on=datetime.now(),
-                last_login=datetime.now(),
+        if user.email.strip().lower() != identity.email.strip().lower():
+            raise ValueError("The authenticated user record does not match.")
+
+        self._session_service.start_session(
+            user_id=user.user_id,
+            access_token=auth_session.access_token,
+        )
+        return user
+
+    def get_current_user(self):
+        return self.resolve_current_user()
+
+    def resolve_current_user(self):
+        session = self._session_service.get_current_session()
+        access_token = self._session_service.get_access_token()
+
+        # After a browser refresh, Streamlit session state is empty.
+        # Recover the JWT from the browser cookie in that case.
+        if not access_token:
+            get_persistent_token = getattr(
+                self._session_service,
+                "get_persistent_access_token",
+                None,
+            )
+            if get_persistent_token is not None:
+                access_token = get_persistent_token()
+
+        if not access_token:
+            clear_state = getattr(
+                self._session_service,
+                "clear_session_state",
+                self._session_service.end_session,
+            )
+            clear_state()
+            return None
+
+        try:
+            identity = self._get_token_service().validate_access_token(
+                access_token
             )
 
-            self._repository.add(user)
+            if session is not None and identity.user_id != session.user_id:
+                raise ValueError("Session identity mismatch.")
 
-        else:
+            user = self._repository.find_by_user_id(identity.user_id)
 
-            user.last_login = datetime.now()
+            if user is None:
+                raise ValueError("Authenticated user was not found.")
 
-            self._repository.update(user)
+            if user.email.strip().lower() != identity.email.strip().lower():
+                raise ValueError("Authenticated email does not match.")
 
-        self._session_service.start_session(user.user_id)
+            if session is None:
+                # Only restore after successful JWT and repository validation.
+                self._session_service.restore_session(
+                    user_id=user.user_id,
+                    access_token=access_token,
+                )
+            else:
+                self._session_service.update_last_activity()
 
-        return user
+            return user
 
-    # ========================================================
-    # RESOLVE CURRENT USER
-    # ========================================================
-
-    def resolve_current_user(self) -> UserModel | None:
-
-        # ====================================================
-        # EXISTING SESSION
-        # ====================================================
-
-        session = self._session_service.get_current_session()
-
-        if session:
-
-            return self._repository.find_by_user_id(session.user_id)
-
-        # ====================================================
-        # BROWSER STORAGE
-        # ====================================================
-
-        user_id = self._browser_storage.get_user_id()
-
-        if not user_id:
-
+        except Exception:
+            self._session_service.end_session()
             return None
-
-        # ====================================================
-        # LOAD USER
-        # ====================================================
-
-        user = self._repository.find_by_user_id(user_id)
-
-        if user is None:
-
-            self._browser_storage.clear_user_id()
-
-            return None
-
-        # ====================================================
-        # NEW APPLICATION SESSION
-        # ====================================================
-
-        self._session_service.start_session(user.user_id)
-
-        return user
-
-    # ============================================================
-    # END SESSION
-    # ============================================================
 
     def end_session(self):
-
         self._session_service.end_session()
-
-        self._browser_storage.clear_user_id()
-
-    # ========================================================
-    # BUILD DISPLAY NAME
-    # ========================================================
-
-    def _build_display_name(self, email: str) -> str:
-
-        local_part = email.split("@")[0]
-
-        return local_part.replace(".", " ").replace("_", " ").title()

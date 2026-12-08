@@ -1,0 +1,13 @@
+{
+  "smtp": {
+    "host": "mailhub.utc.com",
+    "port": 25,
+    "username": "",
+    "sender": "datalense@collins.com",
+    "use_starttls": false,
+    "timeout_seconds": 15
+  },
+  "magic_link": {
+    "expiration_minutes": 5
+  }
+}

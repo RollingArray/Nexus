@@ -1,0 +1,14 @@
+{
+  "allowed_domains": [
+    "collins.com",
+    "prattwhitney.com",
+    "rtx.com"
+  ],
+  "token": {
+    "algorithm": "HS256",
+    "expiration_minutes": 10080
+  },
+  "magic_link": {
+    "expiration_minutes": 5
+  }
+}

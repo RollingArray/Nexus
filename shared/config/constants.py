@@ -3,6 +3,7 @@ Global constants used across platform
 """
 
 import os
+from datetime import datetime
 
 # ============================================================
 # PROJECT PATHS
@@ -41,15 +42,25 @@ RELEASE_NOTES_DOCS_DIR = os.path.join(DOCS_DIR, "release_notes")
 # APP METADATA
 # ============================================================
 
-APP_NAME = "Nexus"
+import json
 
+APP_CONFIG_PATH = os.path.join(PROJECT_ROOT, "config", "app.json")
+
+with open(APP_CONFIG_PATH, "r", encoding="utf-8") as file:
+    _APP_CONFIG = json.load(file)
+
+for _key in ("app_name", "app_description", "app_version", "org_name"):
+    if not isinstance(_APP_CONFIG.get(_key), str) or not _APP_CONFIG[_key].strip():
+        raise ValueError(f"Invalid or missing application setting: {_key}")
+
+APP_NAME = _APP_CONFIG["app_name"].strip()
 APP_KEY = APP_NAME.lower().replace(" ", "_")
+APP_DESCRIPTION = _APP_CONFIG["app_description"].strip()
+APP_VERSION = _APP_CONFIG["app_version"].strip()
+ORG_NAME = _APP_CONFIG["org_name"].strip()
 
-APP_DESCRIPTION = "Cognitive Data Classification Suit"
-
-APP_VERSION = "v1.0.0"
-
-COPYRIGHT_TEXT = f"{APP_NAME} AI Platform © 2026 RollingArray"
+CURRENT_YEAR = datetime.now().year
+COPYRIGHT_TEXT = f"{APP_NAME} AI Platform © {CURRENT_YEAR} {ORG_NAME}"
 
 # ============================================================
 # LOGOS
