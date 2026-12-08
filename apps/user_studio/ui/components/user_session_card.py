@@ -1,49 +1,29 @@
-"""
-User Session Card
-
-Author:
--------
-Ranjoy Sen
-
-Purpose:
---------
-Collects user information
-required to start a
-platform session.
-"""
+"""Collect an email address to request a passwordless sign-in link."""
 
 import streamlit as st
 
-from shared.config.constants import APP_NAME
-from shared.domain.models.user_context_model import UserContextModel
-
-# ============================================================
-# USER SESSION CARD
-# ============================================================
-
 
 def render_user_session_card():
+    """Render the minimal email form inside the parent login panel."""
 
-    with st.container(border=True):
-
-        st.subheader("Welcome")
-
-        st.caption(("Enter your details to " f"start a {APP_NAME} session."))
-
+    with st.form("magic_link_request_form", border=False, enter_to_submit=False):
         email = st.text_input(
-            label="Email address", placeholder="firstname.lastname@domain.com"
+            "Corporate email address",
+            placeholder="firstname.lastname@collins.com",
+        )
+        submitted = st.form_submit_button(
+            "Send secure sign-in link",
+            use_container_width=True,
+            type="primary",
         )
 
-        submitted = st.button("Start Session", use_container_width=True, type="primary")
-
     if not submitted:
-
         return None
 
-    if not email.strip():
+    normalized_email = email.strip().lower()
 
-        st.warning("Display Name is required.")
-
+    if normalized_email.count("@") != 1:
+        st.warning("Please enter a valid email address.")
         return None
 
-    return UserContextModel(email=email.strip())
+    return normalized_email
