@@ -1,66 +1,54 @@
+"""Display the authenticated user and provide sign-out."""
+
 import streamlit as st
 
-from shared.services.browser_storage_service import BrowserStorageService
-from shared.services.user_context_service import (
-    UserContextService
-)
+from shared.services.user_context_service import UserContextService
+from shared.services.activity_logger import log_activity
 
 
-# ============================================================
-# SIDEBAR USER PROFILE
-# ============================================================
-
-def render_sidebar_user_profile(
-    container
-):
-
-    user = (
-        UserContextService()
-        .get_current_user()
-    )
-
-    # Save user_id to localstorage if not already available 
-    if user:
-
-        browser = BrowserStorageService()
-
-        if browser.get_user_id() != user.user_id:
-
-            browser.set_user_id(
-                user.user_id
-            )
+def render_sidebar_user_profile(container):
+    service = UserContextService()
+    user = service.get_current_user()
 
     if not user:
-
         return
 
     initials = "".join(
-
         word[0].upper()
-
-        for word in user.display_name.split()
-
+        for word in (user.display_name or user.email).split()
         if word
-
     )[:2]
 
-    avatar_column, details_column = container.columns(
-        [1, 3]
-    )
+    avatar_column, details_column = container.columns([1, 3])
 
     with avatar_column:
-
-        st.button(
-            initials, 
-            disabled=True
-        )
+        st.button(initials or "U", disabled=True)
 
     with details_column:
-
-        st.button( 
-            f"**{user.display_name}**" , 
-            disabled=True, 
-            use_container_width=True
+        st.button(
+            f"**{user.display_name or user.email}**",
+            disabled=True,
+            use_container_width=True,
         )
+
+    if container.button("Sign out", use_container_width=True):
+        try:
+            log_activity(
+                event_type="user_signed_out",
+                entity_type="user",
+                entity_id=user.user_id,
+                message=f"{user.display_name or user.email} signed out",
+                actor_user_id=user.user_id,
+            )
+        except Exception:
+            st.session_state["auth_audit_warning"] = (
+                "The sign-out event could not be recorded. "
+                "Please notify the application administrator."
+            )
+
+        # Mark logout before clearing state so JWT restoration is skipped.
+        st.session_state["auth_logout_pending"] = True
+        service.end_session()
+        st.session_state["auth_notice"] = "You have signed out."
 
     container.divider()
