@@ -1,4 +1,4 @@
-# Nexus Platform
+# AI Platform
 
 Enterprise AI-Powered Data Classification and Model Operations Platform
 

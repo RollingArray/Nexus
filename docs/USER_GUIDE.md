@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Welcome to Nexus.
+Welcome to the platform.
 
 An AI-powered enterprise platform that helps organizations classify metadata, automate review workflows, and measure operational efficiency using machine learning.
 

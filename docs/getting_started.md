@@ -1,13 +1,13 @@
 
 ### Getting Started
 
-> Welcome to Nexus.
+> Welcome to the platform.
 >
 > This guide introduces the platform and helps new users navigate the metadata classification lifecycle.
 
 ---
 
-#### What is Nexus?
+#### What is the platform?
 
 An AI-powered metadata classification platform designed to automate metadata discovery, classification, validation, and governance.
 
