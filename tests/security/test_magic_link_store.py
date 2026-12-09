@@ -94,3 +94,32 @@ def test_rejects_non_positive_expiration():
         pass
     else:
         raise AssertionError("Non-positive expiration should be rejected.")
+
+
+
+def test_consumed_token_is_identified_as_used():
+    store = MagicLinkStore(expiration_minutes=5)
+    token = store.create("person@collins.com")
+
+    assert store.get_status(token) == "active"
+    assert store.consume(token) == "person@collins.com"
+    assert store.get_status(token) == "used"
+
+
+def test_expired_token_is_identified_as_expired():
+    store = MagicLinkStore(expiration_minutes=5)
+    token = store.create("person@collins.com")
+    token_hash = store._hash_token(token)
+
+    store._records[token_hash] = MagicLinkRecord(
+        email="person@collins.com",
+        expires_at=datetime.now(timezone.utc) - timedelta(seconds=1),
+    )
+
+    assert store.get_status(token) == "expired"
+
+
+def test_unknown_token_is_identified_as_invalid():
+    store = MagicLinkStore(expiration_minutes=5)
+
+    assert store.get_status("unknown-token") == "invalid"

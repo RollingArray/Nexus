@@ -8,6 +8,8 @@ from shared.security.authenticated_user_repository import (
 )
 from shared.security.authentication_errors import (
     DomainNotAllowedError,
+    MagicLinkAlreadyUsedError,
+    MagicLinkExpiredError,
     MagicLinkInvalidError,
 )
 from shared.security.authentication_settings import AuthenticationSettings
@@ -197,3 +199,33 @@ def test_invalid_token_cannot_create_user(tmp_path):
     import json
     records = json.loads(users_path.read_text(encoding="utf-8"))
     assert len(records) == 1
+
+
+
+def test_reused_token_raises_already_used_error(tmp_path):
+    service, store, _, _, _, _ = make_service(tmp_path)
+    token = store.create("person@collins.com")
+
+    service.verify_magic_link(token)
+
+    with pytest.raises(MagicLinkAlreadyUsedError):
+        service.verify_magic_link(token)
+
+
+def test_expired_token_raises_expired_error(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    from shared.security.magic_link_store import MagicLinkRecord
+
+    service, store, _, ad, _, _ = make_service(tmp_path)
+    token = store.create("person@collins.com")
+    token_hash = store._hash_token(token)
+
+    store._records[token_hash] = MagicLinkRecord(
+        email="person@collins.com",
+        expires_at=datetime.now(timezone.utc) - timedelta(seconds=1),
+    )
+
+    with pytest.raises(MagicLinkExpiredError):
+        service.verify_magic_link(token)
+
+    ad.get_user_profile.assert_not_called()

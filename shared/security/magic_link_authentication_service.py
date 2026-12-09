@@ -10,6 +10,8 @@ from shared.security.authenticated_user_repository import (
 )
 from shared.security.authentication_errors import (
     DomainNotAllowedError,
+    MagicLinkAlreadyUsedError,
+    MagicLinkExpiredError,
     MagicLinkInvalidError,
 )
 from shared.security.authentication_settings import AuthenticationSettings
@@ -81,11 +83,37 @@ class MagicLinkAuthenticationService:
     def verify_magic_link(self, token: str) -> AuthSession:
         """Verify AD identity, consume link, preserve user ID and issue JWT."""
 
+        status = self._magic_link_store.get_status(token)
+
+        if status == "used":
+            raise MagicLinkAlreadyUsedError(
+                "This sign-in link has already been used."
+            )
+
+        if status == "expired":
+            raise MagicLinkExpiredError(
+                "This sign-in link has expired."
+            )
+
+        if status != "active":
+            raise MagicLinkInvalidError(
+                "This sign-in link is invalid."
+            )
+
         email = self._magic_link_store.get_email(token)
 
         if email is None:
+            status = self._magic_link_store.get_status(token)
+            if status == "used":
+                raise MagicLinkAlreadyUsedError(
+                    "This sign-in link has already been used."
+                )
+            if status == "expired":
+                raise MagicLinkExpiredError(
+                    "This sign-in link has expired."
+                )
             raise MagicLinkInvalidError(
-                "The sign-in link is invalid, expired or already used."
+                "This sign-in link is invalid."
             )
 
         # Look up AD before consuming the token. A transient AD failure
@@ -102,8 +130,17 @@ class MagicLinkAuthenticationService:
         consumed_email = self._magic_link_store.consume(token)
 
         if consumed_email != email:
+            status = self._magic_link_store.get_status(token)
+            if status == "used":
+                raise MagicLinkAlreadyUsedError(
+                    "This sign-in link has already been used."
+                )
+            if status == "expired":
+                raise MagicLinkExpiredError(
+                    "This sign-in link has expired."
+                )
             raise MagicLinkInvalidError(
-                "The sign-in link is invalid, expired or already used."
+                "This sign-in link is invalid."
             )
 
         user = self._user_repository.find_or_create_verified_user(
