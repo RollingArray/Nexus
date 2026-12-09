@@ -1,6 +1,5 @@
 """
 Login Form Section
--------
 
 Author:
 -------
@@ -8,11 +7,10 @@ Ranjoy Sen
 
 Purpose:
 --------
-Renders the passwordless authentication panel and handles magic-link requests.
+Renders the passwordless sign-in form and handles magic-link requests.
 
 Responsibilities:
 -----------------
-- Display authentication notices and errors
 - Render the corporate email form
 - Validate authentication configuration
 - Request a passwordless sign-in link
@@ -25,20 +23,23 @@ import streamlit as st
 
 from shared.config.constants import APP_KEY, APP_NAME
 from shared.security.authentication_provider import get_authentication_service
-from apps.user_studio.ui.components.user_session_card import render_user_session_card
+from apps.user_studio.ui.components.user_session_card import (
+    render_user_session_card,
+)
 
 
-def render_login_form_section(notice=None, error=None):
-    """Render the render login form section."""
+def render_login_form_section(notice=None):
+    """Render the normal passwordless sign-in form."""
 
     with st.container(key=f"{APP_KEY}-auth-card"):
         st.markdown(
-            '<div class="app-auth-overline">' "SECURE WORKSPACE ACCESS</div>",
+            '<div class="app-auth-overline">'
+            "SECURE WORKSPACE ACCESS</div>",
             unsafe_allow_html=True,
         )
 
         st.markdown(
-            '<h2 class="app-auth-title">Welcome back.</h2>',
+            f'<h2 class="app-auth-title">Sign in to {APP_NAME}.</h2>',
             unsafe_allow_html=True,
         )
 
@@ -53,13 +54,12 @@ def render_login_form_section(notice=None, error=None):
         if notice:
             st.info(notice)
 
-        if error:
-            st.error(error)
-
         email = render_user_session_card()
 
         if email:
-            public_base_url = os.environ.get("AUTH_PUBLIC_BASE_URL", "").strip()
+            public_base_url = os.environ.get(
+                "AUTH_PUBLIC_BASE_URL", ""
+            ).strip()
 
             if not public_base_url:
                 st.error(
