@@ -66,6 +66,10 @@ def process_magic_link_callback(
     # A prior run may already have completed this exact callback.
     if fingerprint in COMPLETED_FINGERPRINTS:
         _remove_magic_token_from_url(token)
+        st.session_state["auth_error_state"] = "already_used"
+        st.session_state["auth_error"] = (
+            "This sign-in link has already been used."
+        )
         return
 
     # Wait briefly for an overlapping execution to finish. The second
@@ -76,6 +80,11 @@ def process_magic_link_callback(
         logging.getLogger(__name__).warning(
             "A concurrent magic-link callback is still in progress."
         )
+        st.session_state["auth_error_state"] = "verification_failed"
+        st.session_state["auth_error"] = (
+            "Your sign-in verification is already in progress. "
+            "Please return to sign in and try again."
+        )
         return
 
     try:
@@ -83,6 +92,10 @@ def process_magic_link_callback(
         # while this execution was waiting.
         if fingerprint in COMPLETED_FINGERPRINTS:
             _remove_magic_token_from_url(token)
+            st.session_state["auth_error_state"] = "already_used"
+            st.session_state["auth_error"] = (
+                "This sign-in link has already been used."
+            )
             return
 
         stage = "authentication service initialization"
@@ -101,15 +114,53 @@ def process_magic_link_callback(
             user = user_service.start_authenticated_session(auth_session)
 
         except Exception as error:
-            logging.getLogger(__name__).exception(
-                "Magic-link callback failed during %s (%s)",
-                stage,
-                type(error).__name__,
+            from shared.security.ad_profile_service import ADProfileLookupError
+            from shared.security.authentication_errors import (
+                MagicLinkAlreadyUsedError,
+                MagicLinkExpiredError,
+                MagicLinkInvalidError,
             )
-            st.session_state["auth_error"] = (
-                "This sign-in link is invalid, expired, or could not be verified. "
-                "Please request a new link."
-            )
+
+            if isinstance(error, MagicLinkInvalidError):
+                logging.getLogger(__name__).warning(
+                    "Magic-link callback rejected during %s (%s)",
+                    stage,
+                    type(error).__name__,
+                )
+            else:
+                logging.getLogger(__name__).exception(
+                    "Magic-link callback failed during %s (%s)",
+                    stage,
+                    type(error).__name__,
+                )
+
+            if isinstance(error, ADProfileLookupError):
+                st.session_state["auth_error_state"] = "ad_unavailable"
+                st.session_state["auth_error"] = (
+                    "The corporate directory is temporarily unavailable. "
+                    "Your sign-in link has not been consumed."
+                )
+            elif isinstance(error, MagicLinkAlreadyUsedError):
+                st.session_state["auth_error_state"] = "already_used"
+                st.session_state["auth_error"] = (
+                    "This sign-in link has already been used."
+                )
+            elif isinstance(error, MagicLinkExpiredError):
+                st.session_state["auth_error_state"] = "expired"
+                st.session_state["auth_error"] = (
+                    "This sign-in link has expired."
+                )
+            elif isinstance(error, MagicLinkInvalidError):
+                st.session_state["auth_error_state"] = "invalid"
+                st.session_state["auth_error"] = (
+                    "This sign-in link is invalid."
+                )
+            else:
+                st.session_state["auth_error_state"] = "verification_failed"
+                st.session_state["auth_error"] = (
+                    "We could not complete your sign-in. Please try again "
+                    "or request a new sign-in link."
+                )
             return
 
         COMPLETED_FINGERPRINTS.add(fingerprint)
@@ -162,7 +213,16 @@ def main():
     user_service = UserContextService()
 
     if token:
-        process_magic_link_callback(token, user_service)
+        # Render the familiar login page before the potentially slow AD lookup.
+        # Streamlit can display this state while the callback is executing.
+        render_user_screen(verifying=True)
+
+        with st.spinner("Verifying your corporate identity..."):
+            process_magic_link_callback(token, user_service)
+
+        # Resolve the newly created session, or display the login page with
+        # the appropriate error after a failed verification.
+        st.rerun()
 
     user = user_service.resolve_current_user()
 
