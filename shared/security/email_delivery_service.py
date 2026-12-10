@@ -101,6 +101,24 @@ class EmailDeliveryService:
         message.set_content(text_body)
         message.add_alternative(html_body, subtype="html")
 
+        html_part = message.get_payload()[-1]
+        logo_directory = Path(__file__).resolve().parents[2] / "assets" / "logos"
+
+        for filename, content_id in (
+            ("app_logo.png", "nexus-logo"),
+            ("org_logo.png", "collins-logo"),
+        ):
+            logo_path = logo_directory / filename
+            with logo_path.open("rb") as logo_file:
+                html_part.add_related(
+                    logo_file.read(),
+                    maintype="image",
+                    subtype="png",
+                    cid=f"<{content_id}>",
+                    disposition="inline",
+                    filename=filename,
+                )
+
         with self._smtp_factory(
             host,
             port,

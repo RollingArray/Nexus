@@ -83,7 +83,13 @@ def test_sends_email_using_configured_smtp(tmp_path):
     assert isinstance(smtp.message, EmailMessage)
     assert smtp.message["To"] == "person@collins.com"
     assert APP_NAME in smtp.message["Subject"]
-    assert smtp.message.get_body().get_content()
+    plain_body = smtp.message.get_body(preferencelist=("plain",))
+    assert plain_body is not None
+    assert plain_body.get_content()
+
+    html_body = smtp.message.get_body(preferencelist=("html",))
+    assert html_body is not None
+    assert html_body.get_content()
 
 
 def test_rejects_invalid_recipient(tmp_path):
