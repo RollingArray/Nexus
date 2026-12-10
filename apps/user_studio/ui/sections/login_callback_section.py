@@ -43,13 +43,13 @@ def render_login_callback_section():
         st.html(
             """
             <style>
-                @keyframes nexus-auth-spin {
+                @keyframes app-auth-spin {
                     to {
                         transform: rotate(360deg);
                     }
                 }
 
-                .nexus-auth-loader {
+                .app-auth-loader {
                     width: 34px;
                     height: 34px;
                     margin: 0 auto 1.2rem auto;
@@ -57,11 +57,11 @@ def render_login_callback_section():
                     border-top-color: #62A8FF;
                     border-right-color: #62A8FF;
                     border-radius: 50%;
-                    animation: nexus-auth-spin 0.85s linear infinite;
+                    animation: app-auth-spin 0.85s linear infinite;
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .nexus-auth-loader {
+                    .app-auth-loader {
                         animation-duration: 2.5s;
                     }
                 }
@@ -69,7 +69,7 @@ def render_login_callback_section():
 
             <div style="margin-top: 2.5rem; text-align: center;">
                 <div
-                    class="nexus-auth-loader"
+                    class="app-auth-loader"
                     role="status"
                     aria-label="Verification in progress">
                 </div>

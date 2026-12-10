@@ -105,7 +105,7 @@ class EmailDeliveryService:
         logo_directory = Path(__file__).resolve().parents[2] / "assets" / "logos"
 
         for filename, content_id in (
-            ("app_logo.png", "nexus-logo"),
+            ("app_logo.png", "app-logo"),
             ("org_logo.png", "collins-logo"),
         ):
             logo_path = logo_directory / filename
