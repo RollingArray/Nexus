@@ -24,6 +24,7 @@ from shared.config.constants import (
     APP_NAME,
     APP_LOGO_PATH,
     ORG_LOGO_PATH,
+    APP_DESCRIPTION,
 )
 
 
@@ -34,9 +35,7 @@ def render_login_hero_section():
         st.image(APP_LOGO_PATH, width=185)
 
         st.markdown(
-            '<div class="app-overline">'
-            "AI-POWERED METADATA CLASSIFICATION"
-            "</div>",
+            '<div class="app-overline">' f"{APP_DESCRIPTION}" "</div>",
             unsafe_allow_html=True,
         )
 
@@ -59,8 +58,7 @@ def render_login_hero_section():
         )
 
         st.markdown(
-            '<div class="app-capabilities-heading">'
-            "CORE CAPABILITIES</div>",
+            '<div class="app-capabilities-heading">' "CORE CAPABILITIES</div>",
             unsafe_allow_html=True,
         )
 

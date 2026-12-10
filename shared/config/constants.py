@@ -5,11 +5,16 @@ Global constants used across platform
 import os
 from datetime import datetime
 
+from dotenv import load_dotenv
+
 # ============================================================
 # PROJECT PATHS
 # ============================================================
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
+
+# Load project environment variables before application initialization.
+load_dotenv(dotenv_path=os.path.join(PROJECT_ROOT, ".env"), override=False)
 
 ASSETS_DIR = os.path.join(PROJECT_ROOT, "assets")
 

@@ -17,6 +17,7 @@ Responsibilities:
 - Display authentication feedback
 """
 
+import logging
 import os
 
 import streamlit as st
@@ -79,6 +80,9 @@ def render_login_form_section(notice=None):
                         "link has been sent. Check your inbox."
                     )
                 except Exception:
+                    logging.getLogger(__name__).exception(
+                        "Failed to request or deliver magic sign-in link."
+                    )
                     st.error(
                         "We could not send the sign-in link. "
                         "Please check the address or try again later."
