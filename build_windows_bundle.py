@@ -23,6 +23,7 @@ Responsibilities:
 import hashlib
 import json
 import secrets
+import subprocess
 import zipfile
 
 from datetime import datetime, timezone
@@ -175,6 +176,27 @@ def should_exclude(relative_path):
     return False
 
 
+def generate_deployment_identity():
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+    result = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    commit_hash = result.stdout.strip().lower()[:8]
+
+    if len(commit_hash) != 8 or any(
+        character not in "0123456789abcdef" for character in commit_hash
+    ):
+        raise RuntimeError("Could not determine a valid Git commit hash.")
+
+    build_id = secrets.token_hex(3)
+    return f"{timestamp}.{commit_hash}.{build_id}"
+
+
 def make_production_env(auth_mode_variable):
     jwt_secret = secrets.token_urlsafe(48)
 
@@ -270,7 +292,7 @@ def collect_files():
     return sorted(set(files))
 
 
-def verify_bundle(zip_path, app_key):
+def verify_bundle(zip_path, app_key, deployment_identity):
     root_name = ROOT.name
 
     with zipfile.ZipFile(zip_path, "r") as archive:
@@ -335,6 +357,14 @@ def verify_bundle(zip_path, app_key):
         if missing:
             raise RuntimeError("Required files missing from ZIP: " + ", ".join(missing))
 
+        packaged_config = json.loads(
+            archive.read(f"{root_name}/config/app.json").decode("utf-8")
+        )
+        if packaged_config.get("app_version") != deployment_identity:
+            raise RuntimeError(
+                "Packaged app_version does not match deployment identity."
+            )
+
         env_content = archive.read(f"{root_name}/.env").decode("utf-8")
 
         expected_mode = f"{app_key.upper()}_AUTH_MODE=enterprise"
@@ -363,6 +393,9 @@ def main():
     app_key = app_config["app_key"].strip().lower()
     auth_mode_variable = f"{app_key.upper()}_AUTH_MODE"
 
+    deployment_identity = generate_deployment_identity()
+    app_config["app_version"] = deployment_identity
+
     source_files = collect_files()
 
     if not source_files:
@@ -382,8 +415,7 @@ def main():
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    zip_path = DIST_DIR / f"Nexus_windows_deploy_{timestamp}.zip"
+    zip_path = DIST_DIR / f"{app_key}_{deployment_identity}.zip"
 
     total_bytes = 0
 
@@ -408,8 +440,15 @@ def main():
                 PurePosixPath(ROOT.name) / package_relative.as_posix()
             ).as_posix()
 
-            archive.write(path, archive_name)
-            total_bytes += path.stat().st_size
+            if relative == Path("deployable_assets/config/app.json"):
+                encoded = (
+                    json.dumps(app_config, indent=2, ensure_ascii=False) + "\n"
+                ).encode("utf-8")
+                archive.writestr(archive_name, encoded)
+                total_bytes += len(encoded)
+            else:
+                archive.write(path, archive_name)
+                total_bytes += path.stat().st_size
 
         for relative_name, content in sorted(generated.items()):
             archive_name = (PurePosixPath(ROOT.name) / relative_name).as_posix()
@@ -418,13 +457,14 @@ def main():
             archive.writestr(archive_name, encoded)
             total_bytes += len(encoded)
 
-    verify_bundle(zip_path, app_key)
+    verify_bundle(zip_path, app_key, deployment_identity)
 
     with zipfile.ZipFile(zip_path, "r") as archive:
         member_count = len(archive.namelist())
 
     print("\n========== NEXUS WINDOWS BUNDLE ==========")
     print(f"Application        : {app_config['app_name']}")
+    print(f"Deployment Identity: {deployment_identity}")
     print("Authentication     : enterprise")
     print(f"Environment key    : {auth_mode_variable}")
     print(f"Production URL     : {PUBLIC_URL}")
