@@ -17,7 +17,7 @@ Responsibilities:
 
 import streamlit as st
 
-from shared.config.constants import COPYRIGHT_TEXT
+from shared.config.constants import APP_VERSION, COPYRIGHT_TEXT
 
 
 def render_login_footer_section():
@@ -27,6 +27,11 @@ def render_login_footer_section():
 
     with footer_center:
         st.markdown(
-            f'<div class="app-footer">{COPYRIGHT_TEXT}</div>',
+            (
+                f'<div class="app-footer">'
+                f'<div class="app-version">{APP_VERSION}</div>'
+                f"<div>{COPYRIGHT_TEXT}</div>"
+                f"</div>"
+            ),
             unsafe_allow_html=True,
         )
