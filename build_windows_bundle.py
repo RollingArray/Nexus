@@ -83,7 +83,6 @@ EXCLUDED_FILES = {
     "LICENSE",
     "DEPLOYMENT_MANIFEST.txt",
     "install_windows.ps1",
-    "start_nexus.ps1",
     "validate_deployment.ps1",
     "validate_deployment.py",
     "WINDOWS_DEPLOYMENT.md",
@@ -197,11 +196,11 @@ def generate_deployment_identity():
     return f"{timestamp}.{commit_hash}.{build_id}"
 
 
-def make_production_env(auth_mode_variable):
+def make_production_env(auth_mode_variable, app_name):
     jwt_secret = secrets.token_urlsafe(48)
 
     return (
-        "# Nexus production environment\n"
+        f"# {app_name} production environment\n"
         f"AUTH_JWT_SECRET={jwt_secret}\n"
         f"AUTH_PUBLIC_BASE_URL={PUBLIC_URL}\n"
         f"{auth_mode_variable}=enterprise\n"
@@ -228,8 +227,83 @@ enableXsrfProtection = true
 """
 
 
-def make_readme():
-    return "# App Deployment\n\nApplication URL: https://datalense.ai.in.collins.com/\n\n## Important\n\n- Use Python 3.11 (64-bit).\n- Ensure the machine can access the configured Python package index.\n- The deployment package does not include or replace the production storage directory.\n- Preserve the existing production storage directory and its contents.\n- The `.env` file contains the production JWT secret. Do not share it.\n\n## Create an isolated environment\n\n### macOS / Linux\n\n```bash\npython3.11 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt\n```\n\n### Windows PowerShell\n\n```powershell\npy -3.11 -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install -r requirements.txt\n```\n\n## Load environment variables\n\nLoad the variables from `.env` in the same terminal session before starting the application.\n\n### macOS / Linux\n\n```bash\nset -a\nsource .env\nset +a\n```\n\n### Windows PowerShell\n\n```powershell\nGet-Content .env | ForEach-Object {\n    $line = $_.Trim()\n    if ($line -and -not $line.StartsWith('#') -and $line.Contains('=')) {\n        $parts = $line.Split('=', 2)\n        [Environment]::SetEnvironmentVariable($parts[0].Trim(), $parts[1].Trim(), 'Process')\n    }\n}\n```\n\n## Start the application\n\n```bash\npython -m streamlit run apps/platform_studio/app.py\n```\n\nKeep the terminal session open while the application is running.\n"
+def make_readme(app_name, auth_mode_variable):
+    return f"""# {app_name} Deployment
+
+Application: {app_name}
+
+Application URL: {PUBLIC_URL}/
+
+## Important
+
+- Use Python 3.11 (64-bit).
+- Ensure the machine can access the configured Python package index.
+- The deployment package does not include or replace the production storage directory.
+- Preserve the existing production storage directory and its contents.
+- The `.env` file contains the production JWT secret. Keep it confidential.
+- Never commit, share, or expose the `.env` file.
+- The deployment package includes a generated production `.env` file.
+- `.env.example` is a configuration reference, not the production environment file.
+
+## Create an isolated environment
+
+### macOS / Linux
+
+Create the environment using `python3.11 -m venv .venv`.
+
+Activate it using `source .venv/bin/activate`.
+
+Install dependencies using `python -m pip install -r requirements.txt`.
+
+### Windows PowerShell
+
+Create the environment using `py -3.11 -m venv .venv`.
+
+Activate it using `.\\.venv\\Scripts\\Activate.ps1`.
+
+Install dependencies using `python -m pip install -r requirements.txt`.
+
+## Environment configuration
+
+The application automatically loads environment variables from the `.env` file
+at startup using `python-dotenv`.
+
+No manual environment-variable loading or PowerShell configuration is required.
+
+The production configuration includes:
+
+- `AUTH_JWT_SECRET`: A unique JWT signing secret generated for this deployment.
+- `AUTH_PUBLIC_BASE_URL`: The public application URL used to construct sign-in links.
+- `{auth_mode_variable}=enterprise`: Selects enterprise authentication.
+
+### Environment variable precedence
+
+Operating-system environment variables take precedence over values in `.env`.
+Deployment infrastructure can override individual settings when required.
+
+### Configuration changes
+
+If `.env` is modified, restart the application for changes to take effect.
+
+Do not regenerate or replace the production JWT secret during routine restarts.
+Replacing it invalidates tokens signed with the previous secret.
+
+## Production data
+
+The deployment package deliberately excludes the `storage` directory.
+
+Preserve the existing production storage directory and its contents during
+deployment. Application deployment must not overwrite or initialize production data.
+
+## Application startup
+
+### Local or manual startup (macOS / Linux / Windows)
+
+Activate the virtual environment, then run:
+
+```bash
+python -m streamlit run apps/platform_studio/app.py
+"""
 
 
 def collect_files():
@@ -310,7 +384,6 @@ def verify_bundle(zip_path, app_key, deployment_identity):
             "LICENSE",
             "DEPLOYMENT_MANIFEST.txt",
             "install_windows.ps1",
-            "start_nexus.ps1",
             "validate_deployment.ps1",
             "validate_deployment.py",
             "WINDOWS_DEPLOYMENT.md",
@@ -402,7 +475,7 @@ def main():
         raise RuntimeError("No application source files found.")
 
     generated = {
-        ".env": make_production_env(auth_mode_variable),
+        ".env": make_production_env(auth_mode_variable, app_config["app_name"]),
         ".env.example": (
             "# Template only. Production .env is generated separately.\n"
             f"AUTH_PUBLIC_BASE_URL={PUBLIC_URL}\n"
@@ -410,7 +483,7 @@ def main():
             "AUTH_JWT_SECRET=<GENERATED_FOR_THIS_DEPLOYMENT>\n"
         ),
         ".streamlit/config.toml": make_streamlit_config(),
-        "README.md": make_readme(),
+        "README.md": make_readme(app_config["app_name"], auth_mode_variable),
     }
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
@@ -462,7 +535,7 @@ def main():
     with zipfile.ZipFile(zip_path, "r") as archive:
         member_count = len(archive.namelist())
 
-    print("\n========== NEXUS WINDOWS BUNDLE ==========")
+    print("\n========== APPLICATION WINDOWS BUNDLE ==========")
     print(f"Application        : {app_config['app_name']}")
     print(f"Deployment Identity: {deployment_identity}")
     print("Authentication     : enterprise")
