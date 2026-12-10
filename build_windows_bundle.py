@@ -26,14 +26,15 @@ import secrets
 import subprocess
 import zipfile
 
+from dotenv import dotenv_values
+
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent
 DIST_DIR = ROOT / "dist"
 
-PUBLIC_URL = "https://datalense.ai.in.collins.com"
-PORT = 8501
+PRODUCTION_ENV_FILE = ROOT / ".env.prod"
 
 SOURCE_DIRS = (
     "apps",
@@ -106,6 +107,65 @@ EXCLUDED_SUFFIXES = {
 def load_json(relative_path):
     with (ROOT / relative_path).open("r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def load_production_config(app_key):
+    """Load production deployment settings from .env.prod."""
+
+    if not PRODUCTION_ENV_FILE.is_file():
+        raise FileNotFoundError(
+            f"Production configuration not found: {PRODUCTION_ENV_FILE}"
+        )
+
+    values = dotenv_values(PRODUCTION_ENV_FILE)
+    auth_mode_variable = f"{app_key.upper()}_AUTH_MODE"
+
+    required = (
+        "AUTH_PUBLIC_BASE_URL",
+        auth_mode_variable,
+        "DEPLOYMENT_PORT",
+    )
+
+    missing = [
+        key for key in required
+        if values.get(key) is None or not str(values[key]).strip()
+    ]
+
+    if missing:
+        raise ValueError(
+            "Missing production settings in .env.prod: "
+            + ", ".join(missing)
+        )
+
+    public_url = str(values["AUTH_PUBLIC_BASE_URL"]).strip()
+    auth_mode = str(values[auth_mode_variable]).strip().lower()
+
+    if not public_url.startswith("https://"):
+        raise ValueError("AUTH_PUBLIC_BASE_URL must use HTTPS.")
+
+    if auth_mode != "enterprise":
+        raise ValueError(
+            "Production authentication mode must be enterprise."
+        )
+
+    try:
+        port = int(values["DEPLOYMENT_PORT"])
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            "DEPLOYMENT_PORT must be an integer."
+        ) from exc
+
+    if not 1 <= port <= 65535:
+        raise ValueError(
+            "DEPLOYMENT_PORT must be between 1 and 65535."
+        )
+
+    return {
+        "AUTH_PUBLIC_BASE_URL": public_url,
+        "AUTH_MODE_VARIABLE": auth_mode_variable,
+        "AUTH_MODE": auth_mode,
+        "DEPLOYMENT_PORT": port,
+    }
 
 
 def validate_source():
@@ -196,18 +256,17 @@ def generate_deployment_identity():
     return f"{timestamp}.{commit_hash}.{build_id}"
 
 
-def make_production_env(auth_mode_variable, app_name):
+def make_production_env(config, app_name):
     jwt_secret = secrets.token_urlsafe(48)
 
     return (
         f"# {app_name} production environment\n"
         f"AUTH_JWT_SECRET={jwt_secret}\n"
-        f"AUTH_PUBLIC_BASE_URL={PUBLIC_URL}\n"
-        f"{auth_mode_variable}=enterprise\n"
+        f"AUTH_PUBLIC_BASE_URL={config['AUTH_PUBLIC_BASE_URL']}\n"
+        f"{config['AUTH_MODE_VARIABLE']}={config['AUTH_MODE']}\n"
     )
 
-
-def make_streamlit_config():
+def make_streamlit_config(config):
     return f"""[theme]
 base = "dark"
 primaryColor = "#CE1126"
@@ -219,20 +278,21 @@ font = "sans serif"
 [server]
 headless = true
 address = "0.0.0.0"
-port = {PORT}
+port = {config['DEPLOYMENT_PORT']}
 runOnSave = false
 fileWatcherType = "none"
 enableCORS = true
 enableXsrfProtection = true
 """
 
-
-def make_readme(app_name, auth_mode_variable):
+def make_readme(app_name, auth_mode_variable, config):
     return f"""# {app_name} Deployment
 
 Application: {app_name}
 
-Application URL: {PUBLIC_URL}/
+Application URL: {config['AUTH_PUBLIC_BASE_URL']}/
+
+Deployment port: {config['DEPLOYMENT_PORT']}
 
 ## Important
 
@@ -259,7 +319,7 @@ Install dependencies using `python -m pip install -r requirements.txt`.
 
 Create the environment using `py -3.11 -m venv .venv`.
 
-Activate it using `.\\.venv\\Scripts\\Activate.ps1`.
+Activate it using `.\.venv\Scripts\Activate.ps1`.
 
 Install dependencies using `python -m pip install -r requirements.txt`.
 
@@ -268,25 +328,16 @@ Install dependencies using `python -m pip install -r requirements.txt`.
 The application automatically loads environment variables from the `.env` file
 at startup using `python-dotenv`.
 
-No manual environment-variable loading or PowerShell configuration is required.
-
 The production configuration includes:
 
 - `AUTH_JWT_SECRET`: A unique JWT signing secret generated for this deployment.
 - `AUTH_PUBLIC_BASE_URL`: The public application URL used to construct sign-in links.
 - `{auth_mode_variable}=enterprise`: Selects enterprise authentication.
 
-### Environment variable precedence
-
 Operating-system environment variables take precedence over values in `.env`.
-Deployment infrastructure can override individual settings when required.
-
-### Configuration changes
 
 If `.env` is modified, restart the application for changes to take effect.
-
 Do not regenerate or replace the production JWT secret during routine restarts.
-Replacing it invalidates tokens signed with the previous secret.
 
 ## Production data
 
@@ -297,14 +348,8 @@ deployment. Application deployment must not overwrite or initialize production d
 
 ## Application startup
 
-### Local or manual startup (macOS / Linux / Windows)
-
-Activate the virtual environment, then run:
-
-```bash
-python -m streamlit run apps/platform_studio/app.py
+The deployment team should use its approved application startup procedure.
 """
-
 
 def collect_files():
     files = []
@@ -366,7 +411,7 @@ def collect_files():
     return sorted(set(files))
 
 
-def verify_bundle(zip_path, app_key, deployment_identity):
+def verify_bundle(zip_path, app_key, deployment_identity, config):
     root_name = ROOT.name
 
     with zipfile.ZipFile(zip_path, "r") as archive:
@@ -402,6 +447,9 @@ def verify_bundle(zip_path, app_key, deployment_identity):
                 forbidden.append(name)
 
             if filename in forbidden_names:
+                forbidden.append(name)
+
+            if filename == ".env.prod":
                 forbidden.append(name)
 
             if filename == ".env" and name != f"{root_name}/.env":
@@ -440,7 +488,7 @@ def verify_bundle(zip_path, app_key, deployment_identity):
 
         env_content = archive.read(f"{root_name}/.env").decode("utf-8")
 
-        expected_mode = f"{app_key.upper()}_AUTH_MODE=enterprise"
+        expected_mode = f"{config['AUTH_MODE_VARIABLE']}={config['AUTH_MODE']}"
 
         if "AUTH_JWT_SECRET=" not in env_content:
             raise RuntimeError("Generated .env has no JWT secret.")
@@ -457,14 +505,16 @@ def verify_bundle(zip_path, app_key, deployment_identity):
         if expected_mode not in env_content:
             raise RuntimeError("Generated .env is not in enterprise mode.")
 
-        if PUBLIC_URL not in env_content:
+        if config["AUTH_PUBLIC_BASE_URL"] not in env_content:
             raise RuntimeError("Production URL missing from generated .env.")
 
 
 def main():
     app_config = validate_source()
     app_key = app_config["app_key"].strip().lower()
-    auth_mode_variable = f"{app_key.upper()}_AUTH_MODE"
+
+    production_config = load_production_config(app_key)
+    auth_mode_variable = production_config["AUTH_MODE_VARIABLE"]
 
     deployment_identity = generate_deployment_identity()
     app_config["app_version"] = deployment_identity
@@ -475,21 +525,27 @@ def main():
         raise RuntimeError("No application source files found.")
 
     generated = {
-        ".env": make_production_env(auth_mode_variable, app_config["app_name"]),
+        ".env": make_production_env(
+            production_config,
+            app_config["app_name"],
+        ),
         ".env.example": (
             "# Template only. Production .env is generated separately.\n"
-            f"AUTH_PUBLIC_BASE_URL={PUBLIC_URL}\n"
-            f"{auth_mode_variable}=enterprise\n"
+            f"AUTH_PUBLIC_BASE_URL={production_config['AUTH_PUBLIC_BASE_URL']}\n"
+            f"{auth_mode_variable}={production_config['AUTH_MODE']}\n"
             "AUTH_JWT_SECRET=<GENERATED_FOR_THIS_DEPLOYMENT>\n"
         ),
-        ".streamlit/config.toml": make_streamlit_config(),
-        "README.md": make_readme(app_config["app_name"], auth_mode_variable),
+        ".streamlit/config.toml": make_streamlit_config(production_config),
+        "README.md": make_readme(
+            app_config["app_name"],
+            auth_mode_variable,
+            production_config,
+        ),
     }
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
     zip_path = DIST_DIR / f"{app_key}_{deployment_identity}.zip"
-
     total_bytes = 0
 
     with zipfile.ZipFile(
@@ -524,13 +580,20 @@ def main():
                 total_bytes += path.stat().st_size
 
         for relative_name, content in sorted(generated.items()):
-            archive_name = (PurePosixPath(ROOT.name) / relative_name).as_posix()
+            archive_name = (
+                PurePosixPath(ROOT.name) / relative_name
+            ).as_posix()
 
             encoded = content.encode("utf-8")
             archive.writestr(archive_name, encoded)
             total_bytes += len(encoded)
 
-    verify_bundle(zip_path, app_key, deployment_identity)
+    verify_bundle(
+        zip_path,
+        app_key,
+        deployment_identity,
+        production_config,
+    )
 
     with zipfile.ZipFile(zip_path, "r") as archive:
         member_count = len(archive.namelist())
@@ -538,9 +601,10 @@ def main():
     print("\n========== APPLICATION WINDOWS BUNDLE ==========")
     print(f"Application        : {app_config['app_name']}")
     print(f"Deployment Identity: {deployment_identity}")
-    print("Authentication     : enterprise")
+    print(f"Authentication     : {production_config['AUTH_MODE']}")
     print(f"Environment key    : {auth_mode_variable}")
-    print(f"Production URL     : {PUBLIC_URL}")
+    print(f"Production URL     : {production_config['AUTH_PUBLIC_BASE_URL']}")
+    print(f"Deployment port    : {production_config['DEPLOYMENT_PORT']}")
     print(f"Source files       : {len(source_files)}")
     print(f"Generated files    : {len(generated)}")
     print(f"Total ZIP members  : {member_count}")
@@ -553,8 +617,8 @@ def main():
     print("Production .env    : INCLUDED")
     print("JWT secret         : GENERATED (value hidden)")
     print("Local .env         : EXCLUDED")
+    print("Production config  : .env.prod (not packaged)")
     print("\nBundle build completed.")
-
 
 if __name__ == "__main__":
     main()
